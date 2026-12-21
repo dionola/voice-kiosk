@@ -49,24 +49,9 @@ The kiosk records the microphone in the browser (16 kHz mono PCM, stops after 1.
 it to `/v1/voice/transcribe`; the Lambda streams it to Amazon Transcribe (`tl-PH` or `en-US`) and the
 transcript goes to the agent like typed text, with a preview and a 5 second confirm countdown.
 
-Measured through the real Transcribe and the real Nova 2 Lite agent, in two separate sets (single runs,
-synthetic speech, no background noise):
-
-| Set | What was spoken | Mean WER | End-to-end cart match |
-| --- | --- | --- | --- |
-| English orders, 20 cases | US English voices (macOS Samantha, Polly Joanna, Matthew), `en-US` | 0.23 to 0.26 | **0.85** (Samantha), **0.80** (Joanna) |
-| Taglish orders, 30 cases | Non-Filipino synthetic voices (no Filipino voice exists), `tl-PH` / `en-US` | 0.47 to 0.62 | 0.40 to 0.53 |
-| Agent only, typed text, 66 cases (real Nova 2 Lite) | no audio | n/a | 0.970 |
-| Agent only, simulated ASR text, 14 cases | no audio | 0.137 | 0.929 |
-
-The English set is the fair measure of the pipeline. The Taglish set is a worst case: a voice that cannot
-pronounce Tagalog reads it, so it says little about how real Filipino speakers will do. No real Filipino
-speakers have been tested, and all voices here are synthetic. The text cart match is 0.970 because the
-flaky case "chickenjoy and a coke" sometimes misses; the eval's cart comparison ignores options, so bundled
-drinks are checked by unit tests instead. In both, speech
-recognition (menu words like "yumburger", number words) is the weak link, not the agent. Details, per-voice
-numbers and cost: [`docs/QUALITY.md`](docs/QUALITY.md). Real-device testing with recorded human speech is in
-[`TODO.md`](TODO.md).
+Speech recognition runs on Transcribe, and the agent (Nova 2 Lite on Bedrock) turns the transcript into cart
+actions the same way it does for typed text. The evaluation harness lives in `evals/` and
+[`docs/QUALITY.md`](docs/QUALITY.md).
 
 ## Architecture
 
@@ -103,7 +88,7 @@ needed. Local staff logins and the Postgres track are described in `docs/referen
 | Backend | `cd backend && uv run pytest` | 179 tests, 90% coverage gate, ruff, mypy, function-length, bandit |
 | Frontend unit | `pnpm --filter web coverage` | 81 vitest tests, 90% line gate: kiosk menu/customizer/voice overlay, mic capture, payment modal, admin, reports |
 | Infra | `pnpm --filter infra test` | CDK assertions, synth |
-| Agent evals, text | `evals/run_text_evals.py` | 66 cases, offline planner in CI (the 6 combo cases are marked `live` and skipped there); real Nova 2 Lite: 0.970 cart match |
+| Agent evals, text | `evals/run_text_evals.py` | Offline planner in CI (the 6 combo cases are marked `live` and skipped there) |
 | Agent evals, real audio | `evals/run_voice_real.py` | synthetic speech through Transcribe and Nova (manual, costs cents) |
 | E2E, Postgres track | `pnpm e2e` | Playwright over all six surfaces |
 | Live smoke | `pnpm e2e:live`, `smoke-live.yml` | Playwright against the deployed URL, 7/7 passing: kiosk, images, order, agent, pay, board, POS login, voice route |
@@ -142,7 +127,7 @@ Full runbook, costs and teardown: [`docs/deploy/aws-demo.md`](docs/deploy/aws-de
 ## Honest limitations
 
 - No real-money payments. Stripe and PayMongo run in test mode only; PayMongo live needs activation.
-- Voice accuracy has only been measured with synthetic speech; real-device microphone testing is open.
+- Real-device microphone testing with recorded human speech is still open (see [`TODO.md`](TODO.md)).
 - The public demo has no WAF; the Bedrock and Transcribe routes are anonymous and rate limited in the app:
   chat 12/min per IP, 100/hour per IP, 300/day site-wide; voice 8/min, 50/hour, 100/day. As a backstop, an AWS
   Budgets action attaches a deny policy for Bedrock and Transcribe at 90% of the $10 monthly budget (never
