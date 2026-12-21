@@ -22,7 +22,7 @@ dev = [
   "moto[server,dynamodb]>=5.0.0",
   "mypy>=1.13.0",
   "pytest>=9.2.0",
-  "pytest-cov>=6.0.0",
+  "pytest-cov>=7.1.0",
   "ruff>=0.8.0",
   "uvicorn>=0.32.0",
 ]
