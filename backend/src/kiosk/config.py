@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import AliasChoices, Field
+from pydantic import AliasChoices, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 AppEnv = Literal["local", "test", "dev", "prod"]
@@ -43,6 +43,16 @@ class Settings(BaseSettings):
     seed_demo_staff: bool = False  # public demo only: creates manager/cashier logins
     agent_provider: str = "offline"  # "bedrock" turns on the tool-using model agent
     agent_model_id: str = "global.amazon.nova-2-lite-v1:0"
+
+    @model_validator(mode="after")
+    def _no_default_secrets_when_deployed(self) -> "Settings":
+        """A deployed environment must not sign sessions with the well-known local secrets."""
+        defaults = {"local-dev-secret-change-me", "local-auth-secret-change-me"}
+        if not self.is_local and {self.order_token_secret, self.auth_secret} & defaults:
+            raise ValueError(
+                "ORDER_TOKEN_SECRET and AUTH_SECRET must be set when APP_ENV is not local"
+            )
+        return self
 
     @property
     def cors_origin_list(self) -> list[str]:

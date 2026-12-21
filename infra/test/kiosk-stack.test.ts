@@ -25,4 +25,13 @@ describe("KioskStack", () => {
       DistributionConfig: { CacheBehaviors: [{ PathPattern: "/v1/*" }] },
     });
   });
+
+  it("refuses to synthesize without signing secrets", () => {
+    expect(
+      () =>
+        new KioskStack(new App(), "NoSecrets", {
+          env: { account: "123456789012", region: "ap-southeast-1" },
+        }),
+    ).toThrow(/AUTH_SECRET must be set/);
+  });
 });

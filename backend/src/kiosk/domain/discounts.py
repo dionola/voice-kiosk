@@ -11,7 +11,8 @@ from kiosk.domain.base import CamelModel
 
 class DiscountType(StrEnum):
     SENIOR = "senior"
-    PWD = "pwd"  # noqa: S105 - a discount type, not a password
+    # A discount type, not a password.
+    PWD = "pwd"  # noqa: S105  # nosec B105
 
 
 class DiscountGrant(CamelModel):

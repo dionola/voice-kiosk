@@ -31,6 +31,13 @@ export interface KioskStackProps extends cdk.StackProps {
  * Nothing here bills while idle except a few cents of S3 storage. CloudFront serves the site and the
  * API from one origin, so cookies and CORS are not a concern.
  */
+/** Refuse to deploy with a guessable signing secret; only unit tests (skipAssets) may omit it. */
+function requireSecret(name: string, value: string | undefined, testOnly = false): string {
+  if (value && value.length >= 16) return value;
+  if (testOnly) return "unit-test-only-not-a-secret";
+  throw new Error(`${name} must be set to at least 16 characters, e.g. export ${name}=$(openssl rand -hex 24)`);
+}
+
 export class KioskStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props: KioskStackProps = {}) {
     super(scope, id, props);
@@ -71,8 +78,8 @@ export class KioskStack extends cdk.Stack {
         KIOSK_TABLE_NAME: table.tableName,
         AUTH_REQUIRED: "true",
         SEED_DEMO_STAFF: "true",
-        AUTH_SECRET: props.authSecret ?? "set-at-deploy",
-        ORDER_TOKEN_SECRET: props.orderTokenSecret ?? "set-at-deploy",
+        AUTH_SECRET: requireSecret("AUTH_SECRET", props.authSecret, props.skipAssets),
+        ORDER_TOKEN_SECRET: requireSecret("ORDER_TOKEN_SECRET", props.orderTokenSecret, props.skipAssets),
         AGENT_PROVIDER: "bedrock",
         AGENT_MODEL_ID: modelId,
         MENU_DATA_PATH: "/var/task/data/menu.json",
