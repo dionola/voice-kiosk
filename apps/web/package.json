@@ -14,25 +14,25 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@kiosk/admin": "workspace:*",
+    "@kiosk/agent": "workspace:*",
+    "@kiosk/audit": "workspace:*",
+    "@kiosk/auth": "workspace:*",
+    "@kiosk/board": "workspace:*",
     "@kiosk/contracts": "workspace:*",
-    "@kiosk/ui": "workspace:*",
-    "next": "15.5.15",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
     "@kiosk/kiosk": "workspace:*",
     "@kiosk/pos": "workspace:*",
-    "@kiosk/board": "workspace:*",
-    "@kiosk/admin": "workspace:*",
-    "@kiosk/status": "workspace:*",
-    "@kiosk/receipt": "workspace:*",
     "@kiosk/realtime": "workspace:*",
+    "@kiosk/receipt": "workspace:*",
     "@kiosk/reports": "workspace:*",
-    "@kiosk/agent": "workspace:*",
-    "@kiosk/voice": "workspace:*",
     "@kiosk/shifts": "workspace:*",
-    "@kiosk/auth": "workspace:*",
-    "@kiosk/audit": "workspace:*",
-    "@kiosk/staff": "workspace:*"
+    "@kiosk/staff": "workspace:*",
+    "@kiosk/status": "workspace:*",
+    "@kiosk/ui": "workspace:*",
+    "@kiosk/voice": "workspace:*",
+    "next": "15.5.31",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
@@ -42,15 +42,16 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^5.0.0",
-    "@vitest/coverage-v8": "4.0.15",
+    "@vitest/coverage-v8": "4.1.12",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.17.0",
-    "eslint-config-next": "15.5.15",
+    "eslint-config-next": "15.5.31",
     "jsdom": "^26.0.0",
     "postcss": "^8.4.49",
     "prettier": "^3.4.2",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2",
-    "vitest": "^4.0.15"
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
   }
 }

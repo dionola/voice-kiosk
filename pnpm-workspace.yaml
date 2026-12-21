@@ -3,3 +3,7 @@ packages:
   - "apps/conventional"
   - "infra"
   - "packages/*"
+
+# Supply-chain hardening (pnpm >= 10.26)
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
