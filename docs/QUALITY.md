@@ -112,7 +112,7 @@ Accepted with reason (also in `SECURITY.md` and `.trivyignore`): public Lambda f
 (`AuthType: NONE`, intentional for the demo), no WAF (AVD-AWS-0011), CloudFront default certificate
 TLS minimum (AVD-AWS-0013), S3 AWS-managed keys instead of a CMK (AVD-AWS-0132), no DynamoDB
 point-in-time recovery or access logging (all cost), seeded demo staff accounts with documented
-passwords, no rate limiting on the Bedrock and Transcribe routes.
+passwords. Rate limiting on the Bedrock and Transcribe routes is app-level only (see `SECURITY.md`).
 
 ## Deployment
 
@@ -125,11 +125,19 @@ cashier demo account logged in and listed orders; `/v1/board` returned the board
 reachable (a sub-minimum body returns an empty transcript without calling Transcribe, so a real transcription
 was not re-run in this pass). The smoke order 011 was cancelled afterwards with the manager demo account (orders are never deleted; it is kept as a cancelled record). The stack was redeployed a second time for the final prompt.
 
+## Rate limits
+
+`backend/tests/unit/test_rate_limit.py` (10 tests, moto DynamoDB, fixed clock): client IP selection and forged
+`X-Forwarded-For` prefixes, per-minute and per-hour windows and their reset, isolation between IPs, the global
+daily cap and its reset, refused requests not charged to the cap, and the 429 envelope and `Retry-After`
+header through `/v1/agent/chat` and `/v1/voice/transcribe`. Limits are switched off in the other tests by
+`RATE_LIMIT_ENABLED=false` in `tests/conftest.py`.
+
 ## Known gaps
 
 - Real-model eval scores are from single runs (see above). Voice evals use simulated ASR text, not audio, so Transcribe accuracy is unmeasured.
 - There are no browser end-to-end tests for the serverless track; Playwright covers the Postgres (conventional) track.
-- Anonymous cost-abuse is possible on the public demo (Bedrock/Transcribe) until a WAF or auth is added.
+- Anonymous cost-abuse is bounded, not prevented: per-IP and daily caps in the app plus a budget action (`SECURITY.md`). A caller who bypasses CloudFront can pick their own IP bucket; the daily cap and the budget action still apply. The budget action has not been triggered for real (it would need $9 of spend); it is verified by `describe-budget-actions-for-budget` and the CDK test only.
 - Frontend coverage covers `packages/ui` and the core logic files listed above; the remaining feature-package
   components (menu grid, customizer, voice overlay, payment modals, reports, admin screens) have no unit tests.
 - Dev-only deprecation warnings remain (`eslint` 9.36, `@testing-library/jest-dom`, `@esbuild-kit`).

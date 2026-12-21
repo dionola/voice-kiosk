@@ -43,6 +43,14 @@ class Settings(BaseSettings):
     seed_demo_staff: bool = False  # public demo only: creates manager/cashier logins
     agent_provider: str = "offline"  # "bedrock" turns on the tool-using model agent
     agent_model_id: str = "global.amazon.nova-2-lite-v1:0"
+    # Abuse limits on the costly endpoints (api/rate_limit.py); daily caps guard the wallet.
+    rate_limit_enabled: bool = True
+    rate_chat_per_ip_minute: int = 12
+    rate_chat_per_ip_hour: int = 100
+    rate_chat_per_day: int = 300
+    rate_voice_per_ip_minute: int = 8
+    rate_voice_per_ip_hour: int = 50
+    rate_voice_per_day: int = 100
 
     @model_validator(mode="after")
     def _no_default_secrets_when_deployed(self) -> "Settings":

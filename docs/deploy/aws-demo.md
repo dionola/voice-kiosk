@@ -84,9 +84,9 @@ the account owner (set via the budget alert email).
 ## Not done yet
 
 - **Evals.** Run against the model on 2026-12-21: see `docs/QUALITY.md` (about $0.27 per full 74-case pass).
-- **Lambda concurrency cap.** The account quota is 10, which leaves no room to reserve any. A runaway client can
-  run up Bedrock calls until the budget alert fires. Add API throttling or a CloudFront WAF rate rule if the URL is
-  shared widely.
+- **Lambda concurrency cap.** The account quota is 10, which leaves no room to reserve any. Abuse is limited by
+  per-IP and daily caps in the app and a budget action that denies Bedrock and Transcribe at 90% of the budget
+  (`SECURITY.md`, "Cost abuse controls").
 - **Secrets** are Lambda environment variables, not Secrets Manager (saves $0.80 per month).
 - **Staff logins are public demo accounts** (`SEED_DEMO_STAFF=true`): manager and cashier, passwords in the README.
 - **Realtime.** The serverless event stream is in-process, so the board and kitchen screens need polling or

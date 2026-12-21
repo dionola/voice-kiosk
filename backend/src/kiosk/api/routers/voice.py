@@ -7,8 +7,10 @@ from typing import Annotated, Any
 
 from amazon_transcribe.client import TranscribeStreamingClient
 from amazon_transcribe.handlers import TranscriptResultStreamHandler
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel
+
+from kiosk.api.rate_limit import rate_limited
 
 router = APIRouter(prefix="/v1/voice", tags=["voice"])
 
@@ -50,7 +52,9 @@ async def _transcribe(audio: bytes, language: str, region: str) -> str:
     return " ".join(handler.parts).strip()
 
 
-@router.post("/transcribe", response_model=Transcript)
+@router.post(
+    "/transcribe", response_model=Transcript, dependencies=[Depends(rate_limited("voice"))]
+)
 async def transcribe(
     request: Request,
     lang: Annotated[str, Query()] = "tl-PH",

@@ -53,6 +53,7 @@ def install_error_handlers(app: FastAPI) -> None:
         return JSONResponse(
             status_code=exc.status_code,
             content=error_body(request, code, message),
+            headers=exc.headers,
         )
 
     @app.exception_handler(DomainError)

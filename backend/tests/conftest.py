@@ -45,6 +45,7 @@ def _environment(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.setenv("BRANCH_ID", BRANCH_ID)
     monkeypatch.setenv("MENU_DATA_PATH", str(MENU_PATH))
     monkeypatch.setenv("LOG_LEVEL", "WARNING")
+    monkeypatch.setenv("RATE_LIMIT_ENABLED", "false")  # tests/unit/test_rate_limit.py turns it on
     get_settings.cache_clear()
     get_table.cache_clear()
     yield

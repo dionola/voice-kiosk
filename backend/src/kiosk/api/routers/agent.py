@@ -6,6 +6,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 from kiosk.api.deps import get_agent_service
+from kiosk.api.rate_limit import rate_limited
 from kiosk.api.schemas import AgentChatRequest, AgentPreviewItem, AgentReply, CartView, OrderView
 from kiosk.domain.agent.service import AgentService
 from kiosk.domain.errors import NotFoundError
@@ -38,7 +39,7 @@ def _empty_cart(session_id: str, order: object | None) -> CartView:
     )
 
 
-@router.post("/chat", response_model=AgentReply)
+@router.post("/chat", response_model=AgentReply, dependencies=[Depends(rate_limited("chat"))])
 def chat(body: AgentChatRequest, service: AgentServiceDep) -> AgentReply:
     """Handle one conversational turn against the server-owned cart."""
     outcome = service.handle(

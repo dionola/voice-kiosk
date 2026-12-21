@@ -66,6 +66,11 @@ export function listenViaServer(
         headers: { "Content-Type": "application/octet-stream" },
         body: pcm as unknown as BodyInit,
       });
+      if (response.status === 429) {
+        const body = (await response.json().catch(() => null)) as { error?: { message?: string } } | null;
+        onError(body?.error?.message ?? "Too many voice requests. Please wait a minute and try again.");
+        return;
+      }
       if (!response.ok) throw new Error(`transcribe ${response.status}`);
       const { text } = (await response.json()) as { text: string };
       if (cancelled) return;
