@@ -3,17 +3,16 @@
 ## Open items (what is actually left)
 
 - [ ] **PayMongo live settlement.** Needs PayMongo business activation and approval (business info and
-  documents; QR Ph / live GCash and Maya settle only after approval). PayMongo and Stripe **test mode already
-  work** in the app: set `PAYMENT_PROVIDER` to `paymongo` or `stripe` with `sk_test_` keys (env, or SSM
+  documents; QR Ph / live GCash and Maya settle only after approval). The PayMongo and Stripe
+  **test-mode adapters are built** and unit tested against fakes, but neither has run against its real sandbox
+  from this app yet. To try one: set `PAYMENT_PROVIDER` to `paymongo` or `stripe` with `sk_test_` keys (env, or SSM
   parameters under `/kiosk/payments`, see `docs/deploy/aws-demo.md`), and add the webhook endpoint
-  `/v1/payments/webhook/<provider>`. The adapters are unit tested against fakes but still need a first run with
-  real test keys. Going live then only means swapping in `sk_live_` keys.
+  `/v1/payments/webhook/<provider>`. Do that first run before swapping in `sk_live_` keys.
 - [ ] **Real-device microphone test.** Only synthetic speech has been measured (`docs/QUALITY.md`). Record a
   few real Taglish orders (kiosk speaker/microphone, phone browser, noisy room), add them to the real-audio
   eval and compare. Expect to tune: Transcribe custom vocabulary or language-model hints for menu words
   ("yumburger", "palabok", "chickenjoy"), number words, and a spoken confirm step.
-- [ ] Voice accuracy: English orders by US English voices reach 0.80 to 0.85 cart match end to end; synthetic Taglish
-  reaches only 0.40 to 0.53 (WER 0.47 to 0.62). No real Filipino speakers tested. Measure `lang=auto` on Taglish before making it the default.
+- [ ] Measure `lang=auto` on Taglish before making it the default.
 - [ ] Eval cart comparison ignores options, so bundled combo drinks are not scored; compare options too. Make the
   flaky "chickenjoy and a coke" case (asks which chickenjoy) stable.
 - [ ] Browser end-to-end tests of the serverless track in CI (today: unit tests plus the manual/weekly live smoke).
@@ -81,7 +80,7 @@ manager, abuse protection beyond the app-level rate limits, stack renaming.
 - [ ] Cognito user pool + hosted UI in AWS (blocked: deployment)
 - [x] Offline POS queue + replay + conflict UI (localStorage)
 - [ ] Semaphore/AWS End User Messaging live provider
-- [x] PayMongo and Stripe hosted checkout, test mode (webhook, server-side verify, refund)
+- [x] PayMongo and Stripe hosted checkout adapters (webhook, server-side verify, refund), unit tested with fakes
 - [ ] PayMongo live settlement (see Open items)
 
 ### Phase 7 — production

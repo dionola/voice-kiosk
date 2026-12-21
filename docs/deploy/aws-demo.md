@@ -108,7 +108,7 @@ aws ssm put-parameter --name $P/paymongo_webhook_secret --type SecureString --ov
 
 Webhook URLs to register in the provider dashboards: `https://<site>/v1/payments/webhook/paymongo` (event
 `checkout_session.payment.paid`) and `https://<site>/v1/payments/webhook/stripe` (`checkout.session.completed`).
-Test keys work immediately (PayMongo and Stripe sandboxes, no money moves). PayMongo **live** settlement needs
+Test keys move no money. Neither provider has been run against its real sandbox from this app yet. PayMongo **live** settlement needs
 business activation; see `TODO.md`.
 
 ## Abuse limits and budget action
