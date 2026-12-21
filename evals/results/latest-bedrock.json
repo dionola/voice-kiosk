@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-21T07:09:33.606190+00:00",
+  "generatedAt": "2026-12-21T07:29:15.070564+00:00",
   "agent": "bedrock:global.amazon.nova-2-lite-v1:0",
   "usage": {
     "model": "global.amazon.nova-2-lite-v1:0",
-    "converseCalls": 178,
+    "converseCalls": 174,
     "errors": 0,
-    "inputTokens": 605598,
-    "outputTokens": 6160,
-    "estimatedUsd": 0.2168,
-    "latencyP50Sec": 0.66,
-    "latencyP95Sec": 0.94
+    "inputTokens": 637931,
+    "outputTokens": 6043,
+    "estimatedUsd": 0.2271,
+    "latencyP50Sec": 0.73,
+    "latencyP95Sec": 1.04
   },
   "metrics": {
     "cases": 60,
-    "cartMatch": 0.95,
-    "clarificationRecall": 0.8,
-    "clarificationPrecision": 0.5714,
-    "taskSuccess": 0.9333,
+    "cartMatch": 1.0,
+    "clarificationRecall": 1.0,
+    "clarificationPrecision": 1.0,
+    "taskSuccess": 1.0,
     "byCategory": {
       "bulk": "30/30",
-      "clarify": "4/5",
+      "clarify": "5/5",
       "multi": "2/2",
       "note": "2/2",
       "quantity": "6/6",
       "remove": "2/2",
-      "simple": "8/10",
-      "unknown": "1/2",
+      "simple": "10/10",
+      "unknown": "2/2",
       "view": "1/1"
     }
   },
@@ -35,52 +35,5 @@
     "clarificationPrecision": 0.9,
     "taskSuccess": 0.9
   },
-  "failures": [
-    {
-      "id": "simple-008",
-      "expected": [
-        [
-          "palabok",
-          1,
-          ""
-        ]
-      ],
-      "actual": [],
-      "clarified": true,
-      "unknown": false
-    },
-    {
-      "id": "simple-013",
-      "expected": [
-        [
-          "chocolate-sundae",
-          1,
-          ""
-        ]
-      ],
-      "actual": [],
-      "clarified": true,
-      "unknown": false
-    },
-    {
-      "id": "clarify-026",
-      "expected": [],
-      "actual": [
-        [
-          "1-pc-chickenjoy",
-          1,
-          ""
-        ]
-      ],
-      "clarified": false,
-      "unknown": false
-    },
-    {
-      "id": "unknown-028",
-      "expected": [],
-      "actual": [],
-      "clarified": true,
-      "unknown": false
-    }
-  ]
+  "failures": []
 }

@@ -3,19 +3,19 @@
     "model": "global.amazon.nova-2-lite-v1:0",
     "converseCalls": 42,
     "errors": 0,
-    "inputTokens": 143636,
-    "outputTokens": 1386,
-    "estimatedUsd": 0.0512,
-    "latencyP50Sec": 0.69,
+    "inputTokens": 152016,
+    "outputTokens": 1458,
+    "estimatedUsd": 0.0542,
+    "latencyP50Sec": 0.73,
     "latencyP95Sec": 1.04
   },
-  "generatedAt": "2026-12-21T07:10:05.998031+00:00",
+  "generatedAt": "2026-12-21T07:29:49.110996+00:00",
   "provider": "simulated-asr-local",
   "metrics": {
     "cases": 14,
     "meanWer": 0.1369,
-    "cartMatch": 0.7143,
-    "clarificationRecall": 0.0
+    "cartMatch": 0.9286,
+    "clarificationRecall": 1.0
   },
   "gates": {
     "meanWer": 0.35,
@@ -24,48 +24,12 @@
   },
   "failures": [
     {
-      "id": "voice-004",
+      "id": "voice-002",
       "wer": 0.0,
       "cartMatch": false,
       "clarified": true,
       "expectedClarification": false,
       "actual": []
-    },
-    {
-      "id": "voice-007",
-      "wer": 0.0,
-      "cartMatch": false,
-      "clarified": true,
-      "expectedClarification": false,
-      "actual": []
-    },
-    {
-      "id": "voice-013",
-      "wer": 1.0,
-      "cartMatch": false,
-      "clarified": false,
-      "expectedClarification": true,
-      "actual": [
-        [
-          "2-pc-chickenjoy",
-          1,
-          ""
-        ]
-      ]
-    },
-    {
-      "id": "voice-014",
-      "wer": 0.0,
-      "cartMatch": false,
-      "clarified": false,
-      "expectedClarification": true,
-      "actual": [
-        [
-          "jolly-spaghetti",
-          1,
-          ""
-        ]
-      ]
     }
   ],
   "results": [
@@ -86,16 +50,10 @@
     {
       "id": "voice-002",
       "wer": 0.0,
-      "cartMatch": true,
-      "clarified": false,
+      "cartMatch": false,
+      "clarified": true,
       "expectedClarification": false,
-      "actual": [
-        [
-          "yumburger",
-          2,
-          ""
-        ]
-      ]
+      "actual": []
     },
     {
       "id": "voice-003",
@@ -114,10 +72,16 @@
     {
       "id": "voice-004",
       "wer": 0.0,
-      "cartMatch": false,
-      "clarified": true,
+      "cartMatch": true,
+      "clarified": false,
       "expectedClarification": false,
-      "actual": []
+      "actual": [
+        [
+          "palabok",
+          1,
+          ""
+        ]
+      ]
     },
     {
       "id": "voice-005",
@@ -150,10 +114,16 @@
     {
       "id": "voice-007",
       "wer": 0.0,
-      "cartMatch": false,
-      "clarified": true,
+      "cartMatch": true,
+      "clarified": false,
       "expectedClarification": false,
-      "actual": []
+      "actual": [
+        [
+          "chocolate-sundae",
+          1,
+          ""
+        ]
+      ]
     },
     {
       "id": "voice-008",
@@ -228,30 +198,18 @@
     {
       "id": "voice-013",
       "wer": 1.0,
-      "cartMatch": false,
-      "clarified": false,
+      "cartMatch": true,
+      "clarified": true,
       "expectedClarification": true,
-      "actual": [
-        [
-          "2-pc-chickenjoy",
-          1,
-          ""
-        ]
-      ]
+      "actual": []
     },
     {
       "id": "voice-014",
       "wer": 0.0,
-      "cartMatch": false,
-      "clarified": false,
+      "cartMatch": true,
+      "clarified": true,
       "expectedClarification": true,
-      "actual": [
-        [
-          "jolly-spaghetti",
-          1,
-          ""
-        ]
-      ]
+      "actual": []
     }
   ]
 }

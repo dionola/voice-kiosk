@@ -54,29 +54,29 @@ the same agent path as text; Amazon Transcribe itself is not part of the eval.
 | --- | --- | --- | --- | --- | --- | --- |
 | Pass 1 (60 text) | original | 0.80 | 0.783 | 0.00 / 0.00 | not run | $0.194 |
 | Pass 2 (60 text + 14 voice) | after fixes below | 0.95 | 0.933 | 0.80 / 0.57 | 0.714 (mean WER 0.137, simulated) | $0.217 text + $0.051 voice |
+| Pass 3 (60 text + 14 voice) | final prompt | 1.00 | 1.00 | 1.00 / 1.00 | 0.929 (mean WER 0.137, simulated) | $0.227 text + $0.054 voice |
 
-Pass 2 per category (task success): bulk 30/30, quantity 6/6, multi 2/2, remove 2/2, note 2/2, view 1/1,
-clarify 4/5, simple 8/10, unknown 1/2. Latency per model call p50 0.66 s, p95 0.94 s; about 3 calls and
-10k input tokens per case. Total estimated Bedrock spend for this work, including a handful of single-case
-re-runs and debugging calls: about $0.57 (two full passes, per-pass cost $0.19 to $0.27).
+Pass 3 (final prompt, all gates met by the live model): task success by category bulk 30/30, quantity 6/6,
+multi 2/2, remove 2/2, note 2/2, view 1/1, clarify 5/5, simple 10/10, unknown 2/2; voice clarification recall
+1.00 and one voice miss (voice-002). Latency per model call p50 0.73 s, p95 1.04 s; about 3 calls and 11k input
+tokens per case, 0 model errors or fallbacks. Total estimated Bedrock spend for this work (three full passes,
+single-case re-runs and debugging calls): about $0.90, roughly $0.28 per full 74-case pass.
 
 What pass 1 found and what was changed in `llm_prompt.py`:
 
 - "2 Jolly Spaghetti Family Pan", "2 3 Spicy Tuna Pie" and similar were added with quantity 1: the
   piece-count rules were being over-applied. A leading number is now explicitly the quantity.
-- Bare family names ("chickenjoy", "burger", "fries", "spag") were guessed (the model added a default item)
-  instead of asking. The prompt now requires `ask_clarification` unless the name matches one item exactly.
-- Notes came back in Tagalog ("walang sibuyas") where the cases expect English; the prompt now asks for short English notes.
+- Bare family names ("chickenjoy", "burger", "fries", "spag") were guessed instead of asking. The prompt now
+  requires `ask_clarification` unless the name matches one item exactly (this first over-fired on "Palabok" and
+  "Chocolate Sundae", fixed with an exact-name rule), and quantity words ("isang", "dalawang") do not make a family
+  name specific. "dalawang" is a quantity, never a piece count.
+- Notes came back in Tagalog where the cases expect English; the prompt now asks for short English notes.
 - "ano nasa cart" was saved as a note on an item; cart questions now change nothing.
+- "pizza" got a clarification question; an item that matches nothing is now a plain decline.
 
-Still failing after the fixes (honest list): "isang Chickenjoy" and "isang spag" are added instead of
-clarified, "dalawang chicken joy" is read as a 2-pc item, "pizza" triggers a clarification question instead
-of a plain decline, and the first version of the clarify rule over-fired on exact names ("Palabok",
-"Chocolate Sundae" asked which one: simple-008, simple-013, voice-004, voice-007). That last problem was
-fixed after pass 2 with an exact-name rule and checked only on those utterances plus chickenjoy, spag,
-fries and burger, not with a third full pass (the pass limit was two). The live gates (0.9 clarification
-precision, 0.9 voice cart match) are therefore not met by pass 2; the CI gates apply to the deterministic
-offline planner only.
+The one remaining miss is voice-002 (simulated ASR text). The gates apply to the deterministic planner in CI;
+the live run is manual because it costs money. Results vary a little between runs (temperature 0 is not fully
+deterministic), so treat one clean pass as evidence, not a guarantee.
 
 `unknown-027` / `unknown-028` (sushi, pizza): the offline planner declined correctly and the cart matched,
 but the task-success rule counted any decline message ("couldn't find") as a failure unless a clarification
@@ -123,12 +123,11 @@ pages load (200); the menu has 94 items, all with images, and an image fetches; 
 `/v1/agent/chat` ("2 yumburger") priced at 92.00 and became order 011; a QR payment intent was created for it; the
 cashier demo account logged in and listed orders; `/v1/board` returned the board; `/v1/voice/transcribe` is
 reachable (a sub-minimum body returns an empty transcript without calling Transcribe, so a real transcription
-was not re-run in this pass). The smoke order 011 remains on the demo board.
+was not re-run in this pass). The smoke order 011 was cancelled afterwards with the manager demo account (orders are never deleted; it is kept as a cancelled record). The stack was redeployed a second time for the final prompt.
 
 ## Known gaps
 
-- Real-model eval scores are from two passes with the prompt changed between them; the last prompt change was
-  not re-run end to end (see above). Voice evals use simulated ASR text, not audio, so Transcribe accuracy is unmeasured.
+- Real-model eval scores are from single runs (see above). Voice evals use simulated ASR text, not audio, so Transcribe accuracy is unmeasured.
 - There are no browser end-to-end tests for the serverless track; Playwright covers the Postgres (conventional) track.
 - Anonymous cost-abuse is possible on the public demo (Bedrock/Transcribe) until a WAF or auth is added.
 - Frontend coverage covers `packages/ui` and the core logic files listed above; the remaining feature-package

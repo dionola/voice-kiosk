@@ -117,7 +117,7 @@ def main() -> int:
     TEXT_RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
     TEXT_RESULTS_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     metrics = report["metrics"]
-    print("Text evals — local deterministic agent")
+    print(f"Text evals — {report['agent']}")
     for name, value in metrics.items():
         print(f"  {name:24s} {value}")
     if report.get("usage"):
