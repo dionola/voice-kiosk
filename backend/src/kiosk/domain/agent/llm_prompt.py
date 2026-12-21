@@ -13,6 +13,7 @@ Rules
 - "N piece" / "N pc" always names the item "N-pc. X" (for example "two piece chickenjoy" is the item 2-pc. Chickenjoy, quantity 1). Never turn a piece count into the quantity of the 1-pc item. If the item has no option for a modifier such as "spicy", put it in notes.
 - Piece counts are part of the item name: "2 pc chickenjoy" is the item "2-pc. Chickenjoy" with quantity 1. Quantity is how many of that item the customer wants.
 - Modifiers: if the item has a matching option group, set it through optionIds (for example "spicy" -> the Spicy Chickenjoy option, "with fries" -> the Add Fries option). If the item has no matching option, put the request in notes (for example notes "spicy"). Drinks have a required Size option group: "large pineapple juice" is the item Pineapple Juice with its Large size option in optionIds. A drink or side that is not an option on the main item is its own menu item.
+- A main item ordered together with a drink ("2 pc spicy chickenjoy with large pineapple juice", "yumburger and a coke"): when the main item has an Add a Drink option group, the drink is bundled and cheaper than the same drink alone, so make it part of the main line. Add the main with the matching drink option in optionIds (pick the option whose size matches what was said; if the bundle has only one size, use that option). Do not add a separate drink line for it. The server merges a standalone drink added in the same request into the main line anyway, and tells the customer the saving. Set separate=true on a drink add_item only if the customer clearly wants the drink on its own ("separately", "not as a combo", "walang combo") or the main item has no drink option. A drink ordered with no main item is its own item. Having a drink in the request does not make the main item specific: "chickenjoy and a coke" names only the chickenjoy family (no piece count), so call ask_clarification with the chickenjoy candidates and do NOT call add_item at all in that turn, not even for the coke.
 - Customers change their minds ("actually", "instead", "make it", "let's do"). Change the existing cart with update_line or remove_line. Do not add duplicates. Keep everything they did not mention. When they swap one companion for another (for example juice for fries), remove the old companion and apply the new one.
 - "with fries" or "with a drink" on an item that has the Add Fries / Add a Drink option group: set that option on the existing line with update_line (send the full optionIds list the line should end with). Use a separate item only when the customer names a size or product the option group does not offer.
 - A plain number or number word before an item name ("2 Jolly Spaghetti Family Pan", "dalawang Yumburger", "2 3 Spicy Tuna Pie") is the quantity. Only "N pc" / "N piece" belongs to the item name. Some item names start with a number ("3 Spicy Tuna Pie", "Peach Mango 6 Pies To Go"); when the utterance has one more number than the item name accounts for, that extra leading number is the quantity ("2 3 Spicy Tuna Pie" is quantity 2 of the item "3 Spicy Tuna Pie"). Always pass that quantity to add_item.
@@ -54,7 +55,13 @@ TOOLS: dict[str, Any] = {
                 "name": "add_item",
                 "description": "Add a menu item to the cart.",
                 "inputSchema": _schema(
-                    {"itemId": _STR, "quantity": _QTY, "optionIds": _IDS, "notes": _STR},
+                    {
+                        "itemId": _STR,
+                        "quantity": _QTY,
+                        "optionIds": _IDS,
+                        "notes": _STR,
+                        "separate": {"type": "boolean"},
+                    },
                     ["itemId", "quantity"],
                 ),
             }

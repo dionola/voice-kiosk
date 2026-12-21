@@ -1,5 +1,5 @@
 {"id": "en-001", "spoken": "I would like one Yumburger please", "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": null}], "clarification": false}}
-{"id": "en-002", "spoken": "two piece spicy chickenjoy with large pineapple juice", "expected": {"items": [{"itemId": "2-pc-chickenjoy", "quantity": 1, "notes": null}, {"itemId": "pineapple-juice", "quantity": 1, "notes": null}], "clarification": false, "altItems": [{"itemId": "2-pc-chickenjoy", "quantity": 1, "notes": null}]}}
+{"id": "en-002", "spoken": "two piece spicy chickenjoy with large pineapple juice", "expected": {"items": [{"itemId": "2-pc-chickenjoy", "quantity": 1, "notes": null}], "clarification": false}}
 {"id": "en-003", "spoken": "three Jolly Spaghetti", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 3, "notes": null}], "clarification": false}}
 {"id": "en-004", "spoken": "one chocolate sundae and one cookies and cream sundae", "expected": {"items": [{"itemId": "chocolate-sundae", "quantity": 1, "notes": null}, {"itemId": "cookies-and-cream-sundae", "quantity": 1, "notes": null}], "clarification": false}}
 {"id": "en-005", "spoken": "two large Jolly Crispy Fries", "expected": {"items": [{"itemId": "jolly-crispy-fries-large", "quantity": 2, "notes": null}], "clarification": false}}

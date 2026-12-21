@@ -73,7 +73,9 @@ NUMBERS = {
 
 
 def load_cases() -> list[dict[str, Any]]:
-    return [json.loads(line) for line in CASES.read_text(encoding="utf-8").splitlines() if line]
+    cases = [json.loads(line) for line in CASES.read_text(encoding="utf-8").splitlines() if line]
+    only = os.environ.get("EVAL_ONLY")  # comma-separated case ids, to re-run a few cases cheaply
+    return [c for c in cases if c["id"] in only.split(",")] if only else cases
 
 
 def normalize(text: str) -> list[str]:
@@ -228,6 +230,8 @@ def score() -> int:
         "configs": configs,
     }
     prefix = "voice-english" if ENGLISH else "voice-real"
+    if os.environ.get("EVAL_ONLY"):
+        prefix += "-partial"
     name = f"{prefix}-bedrock.json" if live else f"{prefix}-offline.json"
     (RESULTS / name).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"{'voice':10s} {'lang':6s} {'n':>3s} {'meanWER':>8s} {'exact':>6s} {'cart':>6s}")

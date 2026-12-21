@@ -15,7 +15,7 @@
 {"id": "note-015", "utterance": "Yumburger walang sibuyas", "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": "no onions"}], "clarification": false}}
 {"id": "note-016", "utterance": "Jolly Spaghetti walang cheese", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 1, "notes": "no cheese"}], "clarification": false}}
 {"id": "multi-017", "utterance": "dalawang Yumburger tapos isang Jolly Spaghetti", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 1, "notes": null}, {"itemId": "yumburger", "quantity": 2, "notes": null}], "clarification": false}}
-{"id": "multi-018", "utterance": "Palabok at Coke Regular", "expected": {"items": [{"itemId": "coke", "quantity": 1, "notes": null}, {"itemId": "palabok", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "multi-018", "utterance": "Palabok at Coke Regular", "expected": {"items": [{"itemId": "palabok", "quantity": 1, "notes": null}], "clarification": false}, "note": "Coke Regular is bundled onto the Palabok as its Add a Drink option (cheaper than a separate drink)"}
 {"id": "remove-019", "utterance": "tanggalin ang Yumburger", "initial_cart": [{"itemId": "yumburger", "quantity": 1}], "expected": {"items": [], "clarification": false}}
 {"id": "remove-020", "utterance": "tanggalin ang Jolly Spaghetti", "initial_cart": [{"itemId": "jolly-spaghetti", "quantity": 2}], "expected": {"items": [], "clarification": false}}
 {"id": "view-021", "utterance": "ano nasa cart", "initial_cart": [{"itemId": "yumburger", "quantity": 1}], "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": null}], "clarification": false}}
@@ -58,3 +58,9 @@
 {"id": "bulk-058", "utterance": "2 2-pc. Chickenjoy", "expected": {"items": [{"itemId": "2-pc-chickenjoy", "quantity": 2, "notes": null}], "clarification": false}}
 {"id": "bulk-059", "utterance": "2 Jolly Spaghetti Family Pan", "expected": {"items": [{"itemId": "jolly-spaghetti-family-pan", "quantity": 2, "notes": null}], "clarification": false}}
 {"id": "bulk-060", "utterance": "2 6-pc. Chickenjoy Solo", "expected": {"items": [{"itemId": "6-pc-chickenjoy-solo", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "combo-061", "utterance": "two piece spicy chickenjoy with large pineapple juice", "live": true, "expected": {"items": [{"itemId": "2-pc-chickenjoy", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "combo-062", "utterance": "2 pc chickenjoy with pineapple juice", "live": true, "expected": {"items": [{"itemId": "2-pc-chickenjoy", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "combo-063", "utterance": "1 pc chickenjoy and a coke", "live": true, "expected": {"items": [{"itemId": "1-pc-chickenjoy", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "combo-064", "utterance": "yumburger and a coke", "live": true, "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "combo-065", "utterance": "chickenjoy and a coke", "live": true, "expected": {"items": [], "clarification": true}}
+{"id": "combo-066", "utterance": "yumburger and a pineapple juice, separately", "live": true, "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": null}, {"itemId": "pineapple-juice", "quantity": 1, "notes": null}], "clarification": false}}

@@ -226,6 +226,7 @@ class OptionInput(CamelModel):
     id: str | None = Field(default=None, max_length=80)
     name: str = Field(min_length=1, max_length=120)
     price_delta: int = Field(default=0, ge=0)
+    image: str | None = Field(default=None, max_length=300)
 
 
 class OptionGroupUpdate(CamelModel):

@@ -43,7 +43,10 @@ class CaseResult:
 def _load_cases() -> list[dict]:
     cases = [json.loads(line) for line in TEXT_CASES_PATH.read_text(encoding="utf-8").splitlines() if line]
     only = os.environ.get("EVAL_ONLY")  # comma-separated case ids, to re-run a few cases cheaply
-    return [case for case in cases if case["id"] in only.split(",")] if only else cases
+    if only:
+        return [case for case in cases if case["id"] in only.split(",")]
+    # "live" cases need the model (the offline planner has no combo logic); skipped in CI
+    return [case for case in cases if harness.LIVE or not case.get("live")]
 
 
 def run() -> dict:

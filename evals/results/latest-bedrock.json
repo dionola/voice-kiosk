@@ -1,26 +1,27 @@
 {
-  "generatedAt": "2026-12-21T07:29:15.070564+00:00",
+  "generatedAt": "2026-12-21T12:26:09.101701+00:00",
   "agent": "bedrock:global.amazon.nova-2-lite-v1:0",
   "usage": {
     "model": "global.amazon.nova-2-lite-v1:0",
-    "converseCalls": 174,
+    "converseCalls": 200,
     "errors": 0,
-    "inputTokens": 637931,
-    "outputTokens": 6043,
-    "estimatedUsd": 0.2271,
-    "latencyP50Sec": 0.73,
-    "latencyP95Sec": 1.04
+    "inputTokens": 818122,
+    "outputTokens": 7024,
+    "estimatedUsd": 0.2893,
+    "latencyP50Sec": 0.78,
+    "latencyP95Sec": 1.41
   },
   "metrics": {
-    "cases": 60,
-    "cartMatch": 1.0,
+    "cases": 66,
+    "cartMatch": 0.9697,
     "clarificationRecall": 1.0,
     "clarificationPrecision": 1.0,
-    "taskSuccess": 1.0,
+    "taskSuccess": 0.9697,
     "byCategory": {
       "bulk": "30/30",
       "clarify": "5/5",
-      "multi": "2/2",
+      "combo": "5/6",
+      "multi": "1/2",
       "note": "2/2",
       "quantity": "6/6",
       "remove": "2/2",
@@ -35,5 +36,43 @@
     "clarificationPrecision": 0.9,
     "taskSuccess": 0.9
   },
-  "failures": []
+  "failures": [
+    {
+      "id": "multi-018",
+      "expected": [
+        [
+          "coke",
+          1,
+          ""
+        ],
+        [
+          "palabok",
+          1,
+          ""
+        ]
+      ],
+      "actual": [
+        [
+          "palabok",
+          1,
+          ""
+        ]
+      ],
+      "clarified": false,
+      "unknown": false
+    },
+    {
+      "id": "combo-065",
+      "expected": [],
+      "actual": [
+        [
+          "1-pc-chickenjoy",
+          1,
+          ""
+        ]
+      ],
+      "clarified": true,
+      "unknown": false
+    }
+  ]
 }

@@ -13,6 +13,7 @@ class Option(CamelModel):
     id: str
     name: str
     price_delta: int = 0
+    image: str | None = None
 
 
 class OptionGroup(CamelModel):

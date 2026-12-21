@@ -81,12 +81,14 @@
         {
           "id": "coke-regular",
           "name": "Coke - Regular",
-          "priceDelta": 2000
+          "priceDelta": 2000,
+          "image": "/menu/coke-regular.png"
         },
         {
           "id": "coke-large",
           "name": "Coke - Large",
-          "priceDelta": 3000
+          "priceDelta": 3000,
+          "image": "/menu/coke-larger.png"
         },
         {
           "id": "pepsi-regular",
@@ -101,42 +103,50 @@
         {
           "id": "sprite-regular",
           "name": "Sprite - Regular",
-          "priceDelta": 2000
+          "priceDelta": 2000,
+          "image": "/menu/sprite-regular.png"
         },
         {
           "id": "sprite-large",
           "name": "Sprite - Large",
-          "priceDelta": 3000
+          "priceDelta": 3000,
+          "image": "/menu/sprite-large.png"
         },
         {
           "id": "iced-tea-regular",
           "name": "Iced Tea - Regular",
-          "priceDelta": 2000
+          "priceDelta": 2000,
+          "image": "/menu/iced-tea-regular.png"
         },
         {
           "id": "iced-tea-large",
           "name": "Iced Tea - Large",
-          "priceDelta": 3000
+          "priceDelta": 3000,
+          "image": "/menu/iced-tea-regular.png"
         },
         {
           "id": "pineapple-juice",
           "name": "Pineapple Juice",
-          "priceDelta": 2500
+          "priceDelta": 2500,
+          "image": "/menu/pineapple-juice-regular.png"
         },
         {
           "id": "orange-juice",
           "name": "Orange Juice",
-          "priceDelta": 2500
+          "priceDelta": 2500,
+          "image": "/menu/minute-maid-orange-juice-drink-regular.png"
         },
         {
           "id": "coke-float",
           "name": "Coke Float",
-          "priceDelta": 4900
+          "priceDelta": 4900,
+          "image": "/menu/soda-floats.png"
         },
         {
           "id": "pepsi-float",
           "name": "Pepsi Float",
-          "priceDelta": 4900
+          "priceDelta": 4900,
+          "image": "/menu/soda-floats.png"
         }
       ]
     },
@@ -151,7 +161,8 @@
         {
           "id": "coke-regular",
           "name": "Coke - Regular",
-          "priceDelta": 0
+          "priceDelta": 0,
+          "image": "/menu/coke-regular.png"
         },
         {
           "id": "pepsi-regular",
@@ -161,12 +172,14 @@
         {
           "id": "sprite-regular",
           "name": "Sprite - Regular",
-          "priceDelta": 0
+          "priceDelta": 0,
+          "image": "/menu/sprite-regular.png"
         },
         {
           "id": "iced-tea-regular",
           "name": "Iced Tea - Regular",
-          "priceDelta": 0
+          "priceDelta": 0,
+          "image": "/menu/iced-tea-regular.png"
         }
       ]
     },
@@ -196,12 +209,14 @@
         {
           "id": "regular-fries",
           "name": "Regular Fries",
-          "priceDelta": 4000
+          "priceDelta": 4000,
+          "image": "/menu/jolly-crispy-fries-regular.png"
         },
         {
           "id": "large-fries",
           "name": "Large Fries",
-          "priceDelta": 6000
+          "priceDelta": 6000,
+          "image": "/menu/jolly-crispy-fries-large.png"
         }
       ]
     },
@@ -217,7 +232,8 @@
         {
           "id": "regular-chickenjoy",
           "name": "Regular Chickenjoy",
-          "priceDelta": 0
+          "priceDelta": 0,
+          "image": "/menu/1-pc-chickenjoy.png"
         },
         {
           "id": "spicy-chickenjoy",

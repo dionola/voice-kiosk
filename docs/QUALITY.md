@@ -104,9 +104,9 @@ Samantha, Polly neural Joanna and Matthew), sent through the same `_transcribe` 
 What the numbers mean: clean synthetic US English speech about English orders. The agent turns a correct
 transcript into the right cart; what remains is recognition of menu words ("Yumburger" heard as "Jamburger" or
 "hamburger", "Palabok" as "palabo", "one piece" as "11 piece") and one WER artifact ("Chickenjoy" vs
-"chicken joy" counts as WER 2.0 on a one-word utterance although the cart is right). One case,
-"two piece spicy chickenjoy with large pineapple juice", is scored correct if the drink is either a separate line
-or a drink option on the chicken line. These are single runs, synthetic voices, no noise and no accent
+"chicken joy" counts as WER 2.0 on a one-word utterance although the cart is right). "two piece spicy chickenjoy with large pineapple juice" is now scored correct only when the juice is bundled on
+the chicken line as its Add a Drink option (cheaper than a separate drink; see "Combo drinks" below).
+These are single runs, synthetic voices, no noise and no accent
 variety, so real kiosk accuracy will differ. The floors (mean WER <= 0.65, cart match >= 0.35) are far exceeded
 here.
 
@@ -193,6 +193,30 @@ stale and wrong-signature rejection) and refunds are unit tested against a fake 
 They have NOT been exercised against the real Stripe or PayMongo test APIs: no working test key was
 available (the Stripe key found in an old env file was a placeholder, and no PayMongo key exists), so the shapes
 follow the providers' documentation and need a first run with real test keys.
+
+## Combo drinks and option images
+
+A drink ordered together with a main item that has an "Add a Drink" option group (chickenjoy, burgers,
+burger steak, spaghetti combos) is now put on the main line as the bundled option instead of a separate drink
+line: "2 pc spicy chickenjoy with large pineapple juice" costs 169.00 + 25.00 (bundled Pineapple Juice) instead
+of 169.00 + 87.00. The prompt tells the model to do this and the server enforces it (`_ToolRun._try_combo_drink`
+and `_absorb_drink`): a standalone drink added in the same request is folded into a main line of equal
+quantity when that is cheaper; `separate=true` (customer says "separately") or no drink option keeps it
+separate. The confirmation text states the saving, for example "Pineapple Juice (combo, standard size, saves
+₱41)"; the bundled juice has one size, so a requested "large" is bundled as the standard size and says so.
+The saving is the standalone price of the same product at the bundled size minus the option price. Tests:
+`backend/tests/unit/test_llm_agent.py` (4 new tests with a scripted model). Live Nova 2 Lite, text set now 66
+cases (6 new `combo-*` cases, marked `live` so the offline CI planner skips them): cart match 0.970, task
+success 0.970, clarification recall 1.00 and precision 1.00, all gates met, about $0.29. The failures were
+`combo-065` ("chickenjoy and a coke" should ask which chickenjoy; it passed in three of five runs, so it is
+flaky at temperature 0) and `multi-018` ("Palabok at Coke Regular"), whose expectation changed on purpose: the
+Coke is now bundled onto the Palabok. The eval's cart comparison ignores options, so it cannot see that the
+bundled drink is present; the unit tests and the live agent check cover that.
+
+Option buttons in the customizer (drinks and fries, the Chickenjoy type) now show a photo (`Option.image`
+in the menu data, `LoadingImage` with a drink or fries icon fallback when there is none, for example Pepsi). The
+live menu table was reseeded to carry the images; admin edits of a modifier group keep existing option
+images.
 
 ## Security and supply chain
 

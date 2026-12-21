@@ -158,6 +158,39 @@ describe("ItemCustomizer", () => {
     });
   });
 
+  it("shows a photo on drink and fries options and an icon fallback when there is none", () => {
+    const drinks: OptionGroup = {
+      id: "drinks",
+      name: "Add a Drink",
+      kind: "drink",
+      required: false,
+      minSelect: 0,
+      maxSelect: 1,
+      defaultOptionId: null,
+      options: [
+        { id: "coke", name: "Coke - Regular", priceDelta: 2000, image: "/menu/coke-regular.png" },
+        { id: "pepsi", name: "Pepsi - Regular", priceDelta: 2000 },
+      ],
+    };
+    const fries: OptionGroup = { ...drinks, id: "fries", name: "Add Fries", kind: "fries", options: [{ id: "f", name: "Regular Fries", priceDelta: 4000 }] };
+    render(
+      <ItemCustomizer
+        item={item({ optionGroupIds: ["drinks", "fries", "size"] })}
+        groups={{ drinks, fries, size: sizeGroup }}
+        onAdd={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    const coke = screen.getByRole("button", { name: /Coke - Regular/ });
+    expect(coke.querySelector("img")).toHaveAttribute("src", "/menu/coke-regular.png");
+    const pepsi = screen.getByRole("button", { name: /Pepsi - Regular/ });
+    expect(pepsi.querySelector("img")).toBeNull();
+    expect(pepsi).toHaveTextContent("🥤");
+    expect(screen.getByRole("button", { name: /Regular Fries/ })).toHaveTextContent("🍟");
+    // plain groups (size) have no thumbnails
+    expect(screen.getByRole("button", { name: /Large/ }).querySelector('[data-testid="option-thumb"]')).toBeNull();
+  });
+
   it("closes from the close button", () => {
     const onClose = vi.fn();
     render(<ItemCustomizer item={item()} groups={groups} onAdd={vi.fn()} onClose={onClose} />);

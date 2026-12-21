@@ -341,3 +341,99 @@ def test_bedrock_client_is_created_lazily(
     llm = LlmAgent(catalog, cart_service, order_service, "m")
     assert llm._bedrock() is llm._bedrock()
     assert created == ["bedrock-runtime"]
+
+
+def _lines(cart_service: CartService, sid: str) -> list[tuple[str, int, list[str]]]:
+    return [(x.item_id, x.quantity, list(x.option_ids)) for x in cart_service.get(sid).lines]
+
+
+def test_drink_with_a_main_becomes_the_bundled_option_and_states_the_saving(
+    cart_service: CartService, order_service: OrderService, catalog: Catalog
+) -> None:
+    fake = FakeBedrock(
+        tool_turn(
+            use(
+                "add_item",
+                "a",
+                itemId="2-pc-chickenjoy",
+                quantity=1,
+                optionIds=["spicy-chickenjoy"],
+            )
+        ),
+        # the model still adds the juice as its own item (large): the server folds it into the combo
+        tool_turn(
+            use(
+                "add_item",
+                "b",
+                itemId="pineapple-juice",
+                quantity=1,
+                optionIds=["pineapple-juice-large-size"],
+            )
+        ),
+        final("Done."),
+    )
+    agent, sid = build(cart_service, order_service, catalog, fake)
+
+    outcome = agent.handle(
+        session_id=sid, message="two piece spicy chickenjoy with large pineapple juice"
+    )
+
+    assert _lines(cart_service, sid) == [
+        ("2-pc-chickenjoy", 1, ["spicy-chickenjoy", "pineapple-juice"])
+    ]
+    assert "Pineapple Juice (combo, standard size, saves ₱41)" in outcome.message
+    # 169.00 + 25.00 bundled, not 169.00 + 87.00
+    assert cart_service.price(cart_service.get(sid)).total == 16900 + 2500
+
+
+def test_drink_named_before_the_main_is_still_bundled(
+    cart_service: CartService, order_service: OrderService, catalog: Catalog
+) -> None:
+    fake = FakeBedrock(
+        tool_turn(use("add_item", "a", itemId="coke", quantity=1, optionIds=["coke-large-size"])),
+        tool_turn(use("add_item", "b", itemId="yumburger", quantity=1)),
+        final("Done."),
+    )
+    agent, sid = build(cart_service, order_service, catalog, fake)
+
+    outcome = agent.handle(session_id=sid, message="a large coke and a yumburger")
+
+    assert _lines(cart_service, sid) == [("yumburger", 1, ["coke-large"])]
+    assert "Coke - Large (combo, saves" in outcome.message
+
+
+def test_separate_flag_quantity_mismatch_and_no_main_keep_the_drink_on_its_own(
+    cart_service: CartService, order_service: OrderService, catalog: Catalog
+) -> None:
+    fake = FakeBedrock(
+        tool_turn(use("add_item", "a", itemId="pineapple-juice", quantity=1)),
+        tool_turn(use("add_item", "b", itemId="yumburger", quantity=2)),
+        tool_turn(use("add_item", "c", itemId="coke", quantity=1, separate=True)),
+        final("Done."),
+    )
+    agent, sid = build(cart_service, order_service, catalog, fake)
+
+    agent.handle(session_id=sid, message="a pineapple juice, 2 yumburgers and a coke separately")
+
+    assert sorted(i for i, _, _ in _lines(cart_service, sid)) == [
+        "coke",
+        "pineapple-juice",
+        "yumburger",
+    ]
+
+
+def test_combo_preview_text_for_the_voice_screen(
+    cart_service: CartService, order_service: OrderService, catalog: Catalog
+) -> None:
+    fake = FakeBedrock(
+        tool_turn(use("add_item", "a", itemId="1-pc-chickenjoy", quantity=1)),
+        tool_turn(use("add_item", "b", itemId="coke", quantity=1)),
+        final("Done."),
+    )
+    agent, sid = build(cart_service, order_service, catalog, fake)
+
+    outcome = agent.handle(session_id=sid, message="chickenjoy and a coke", preview=True)
+
+    assert len(outcome.preview) == 1
+    assert outcome.preview[0].options[-1].startswith("Coke - Regular (combo, saves ₱")
+    assert cart_service.get(sid).lines == []  # preview does not touch the cart

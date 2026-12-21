@@ -76,6 +76,7 @@ class _ToolRun:
         self.plan = _Plan()
         self._preview = preview_cls
         self._counter = 0
+        self._previews: dict[str, Any] = {}
 
     def _item(self, item_id: str) -> MenuItem:
         item = self.catalog.get_item(item_id)
@@ -164,14 +165,157 @@ class _ToolRun:
     def _validated(self, item: MenuItem, option_ids: list[str]) -> list[str]:
         return [o.id for o in resolve_options(item, self.catalog.menu.option_groups, option_ids)]
 
+    def _drink_group(self, item: MenuItem) -> Any:
+        groups = self.catalog.menu.option_groups
+        for gid in item.option_group_ids:
+            group = groups.get(gid)
+            if group is not None and group.kind == "drink" and not group.required:
+                return group
+        return None
+
+    def _combo_option(
+        self, main: MenuItem, drink: MenuItem, drink_option_ids: list[str]
+    ) -> tuple[Any, int] | None:
+        """The bundled drink option on `main` matching the standalone `drink`, and the saving."""
+        group = self._drink_group(main)
+        if group is None or drink.category_id != "beverages":
+            return None
+        groups = self.catalog.menu.option_groups
+        size = next(
+            (
+                o
+                for gid in drink.option_group_ids
+                if groups[gid].kind == "size"
+                for o in groups[gid].options
+                if o.id in drink_option_ids
+            ),
+            None,
+        )
+        wanted = (size.name if size else "Regular").lower()
+        base = drink.name.lower()
+        candidates = [o for o in group.options if o.name.lower().split(" - ")[0] == base]
+        sized = [o for o in candidates if " - " in o.name]
+        pick = next((o for o in sized if o.name.lower().endswith(f" - {wanted}")), None)
+        pick = pick or next((o for o in candidates if " - " not in o.name), None)
+        pick = pick or (next((o for o in sized if o.name.lower().endswith(" - regular")), None))
+        if pick is None:
+            return None
+        bundled_size = pick.name.rsplit(" - ", 1)[1] if " - " in pick.name else "Regular"
+        delta = next(
+            (
+                o.price_delta
+                for gid in drink.option_group_ids
+                if groups[gid].kind == "size"
+                for o in groups[gid].options
+                if o.name.lower() == bundled_size.lower()
+            ),
+            0,
+        )
+        saving = drink.price + delta - pick.price_delta
+        return (pick, saving) if saving > 0 else None
+
+    def _combo_text(self, option: Any, saving: int, asked_size: str | None) -> str:
+        size_note = ""
+        if (
+            asked_size
+            and asked_size.lower() not in option.name.lower()
+            and " - " not in option.name
+        ):
+            size_note = ", standard size"
+        return f"{option.name} (combo{size_note}, saves ₱{saving / 100:,.0f})"
+
+    def _merge_drink_into(self, line: _Line, option: Any, saving: int, size: str | None) -> None:
+        line.option_ids = [*line.option_ids, option.id]
+        text = self._combo_text(option, saving, size)
+        line.option_names = [*line.option_names, text]
+        for op in self.plan.ops:
+            if op["t"] == "add" and op["ref"] == line.ref:
+                op["option_ids"] = line.option_ids
+        if line.ref in self._previews:
+            self._previews[line.ref].options = line.option_names
+        else:
+            self.plan.ops.append({"t": "update", "ref": line.ref, "option_ids": line.option_ids})
+            self.plan.preview.append(
+                self._preview(
+                    action="change",
+                    item_id=line.item_id,
+                    name=line.name,
+                    quantity=line.quantity,
+                    notes=line.notes,
+                    options=line.option_names,
+                )
+            )
+
+    def _size_name(self, drink: MenuItem, option_ids: list[str]) -> str | None:
+        groups = self.catalog.menu.option_groups
+        for gid in drink.option_group_ids:
+            for o in groups[gid].options:
+                if groups[gid].kind == "size" and o.id in option_ids:
+                    return o.name
+        return None
+
+    def _try_combo_drink(self, drink: MenuItem, qty: int, options: list[str]) -> bool:
+        """A drink ordered with a main in this request goes on the main as the bundled option."""
+        size = self._size_name(drink, options)
+        for line in self.sim:
+            main = self.catalog.get_item(line.item_id)
+            if main is None or not line.ref.startswith("new-") or line.quantity != qty:
+                continue
+            group = self._drink_group(main)
+            if group is None or any(o.id in line.option_ids for o in group.options):
+                continue
+            found = self._combo_option(main, drink, options)
+            if found:
+                self._merge_drink_into(line, found[0], found[1], size)
+                return True
+        return False
+
+    def _drop_line(self, line: _Line) -> None:
+        self.sim.remove(line)
+        self.plan.ops = [o for o in self.plan.ops if o.get("ref") != line.ref]
+        gone = self._previews.pop(line.ref, None)
+        if gone in self.plan.preview:
+            self.plan.preview.remove(gone)
+
+    def _absorb_drink(
+        self, main: MenuItem, qty: int, options: list[str]
+    ) -> tuple[list[str], str | None, str | None]:
+        """A main added after a standalone drink in this request takes that drink as its option."""
+        group = self._drink_group(main)
+        if group is None or {o.id for o in group.options} & set(options):
+            return options, None, None
+        for line in list(self.sim):
+            drink = self.catalog.get_item(line.item_id)
+            if drink is None or not line.ref.startswith("new-") or line.quantity != qty:
+                continue
+            found = self._combo_option(main, drink, line.option_ids)
+            if found:
+                self._drop_line(line)
+                size = self._size_name(drink, line.option_ids)
+                text = self._combo_text(found[0], found[1], size)
+                return [*options, found[0].id], found[0].id, text
+        return options, None, None
+
     def _t_add_item(self, args: dict[str, Any]) -> Any:
         item = self._item(str(args.get("itemId") or ""))
         qty = min(20, max(1, int(args.get("quantity") or 1)))
         options = self._validated(item, [str(o) for o in args.get("optionIds") or []])
         notes = str(args["notes"])[:80] if args.get("notes") else None
+        absorbed: str | None = None
+        combo_text: str | None = None
+        if not args.get("separate"):
+            if self._try_combo_drink(item, qty, options):
+                return {
+                    "ok": True,
+                    "note": "Added as the bundled drink option on the main item (cheaper).",
+                    "cart": self.cart_for_model(),
+                }
+            options, absorbed, combo_text = self._absorb_drink(item, qty, options)
         self._counter += 1
         ref = f"new-{self._counter}"
-        names = self._names(item, options)
+        names = self._names(item, [o for o in options if o != absorbed])
+        if combo_text:
+            names.append(combo_text)
         self.sim.append(_Line(ref, item.id, item.name, qty, options, names, notes))
         self.plan.ops.append(
             {
@@ -183,16 +327,16 @@ class _ToolRun:
                 "notes": notes,
             }
         )
-        self.plan.preview.append(
-            self._preview(
-                action="add",
-                item_id=item.id,
-                name=item.name,
-                quantity=qty,
-                notes=notes,
-                options=names,
-            )
+        shown = self._preview(
+            action="add",
+            item_id=item.id,
+            name=item.name,
+            quantity=qty,
+            notes=notes,
+            options=names,
         )
+        self._previews[ref] = shown
+        self.plan.preview.append(shown)
         return {"ok": True, "lineId": ref, "cart": self.cart_for_model()}
 
     def _t_update_line(self, args: dict[str, Any]) -> Any:

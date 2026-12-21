@@ -218,11 +218,13 @@ class MenuRepository:
     def _updated_options(self, group: OptionGroup, raw_options: object) -> list[Option]:
         if not isinstance(raw_options, list):
             return group.options
+        known = {option.id: option.image for option in group.options}
         return [
             Option(
                 id=str(raw.get("id") or new_id("opt")),
                 name=str(raw["name"]),
                 price_delta=int(raw.get("price_delta", 0)),
+                image=raw.get("image") or known.get(str(raw.get("id") or "")),
             )
             for raw in raw_options
         ]

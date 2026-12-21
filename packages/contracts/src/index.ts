@@ -6,6 +6,8 @@ export interface Option {
   id: string;
   name: string;
   priceDelta: number;
+  /** Small photo of the drink, side or variant; the UI falls back to an icon when absent. */
+  image?: string | null;
 }
 
 export interface OptionGroup {
@@ -23,6 +25,7 @@ export interface OptionInput {
   id?: string;
   name: string;
   priceDelta: number;
+  image?: string | null;
 }
 
 export interface OptionGroupPatch {

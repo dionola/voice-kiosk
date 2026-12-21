@@ -4,6 +4,31 @@ import { useEffect, useMemo, useState } from "react";
 import type { MenuItem, Option, OptionGroup } from "@kiosk/contracts";
 import { Button, LoadingImage, QuantityStepper, cn, formatMoney } from "@kiosk/ui";
 
+const KIND_ICON: Record<string, string> = {
+  drink: "🥤",
+  "drink-size": "🥤",
+  fries: "🍟",
+  chicken: "🍗",
+};
+
+/** Thumbnail for an option button: the option photo, or an icon for its kind when there is none. */
+function OptionThumb({ option, group }: { option: Option; group: OptionGroup }) {
+  if (!option.image && !KIND_ICON[group.kind]) return null;
+  return (
+    <span
+      data-testid="option-thumb"
+      className="mr-3 h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-neutral-100 md:mr-5 md:h-20 md:w-20 md:rounded-xl"
+    >
+      <LoadingImage
+        src={option.image}
+        alt=""
+        className="h-full w-full object-cover"
+        fallback={<span className="text-2xl md:text-4xl">{KIND_ICON[group.kind] ?? "🍽️"}</span>}
+      />
+    </span>
+  );
+}
+
 export interface CustomizerResult {
   itemId: string;
   quantity: number;
@@ -108,7 +133,8 @@ export function ItemCustomizer({
                           : "border-neutral-200 bg-white text-neutral-800 hover:bg-neutral-50",
                       )}
                     >
-                      <span>{option.name}</span>
+                      <OptionThumb option={option} group={group} />
+                      <span className="flex-1">{option.name}</span>
                       <span>{option.priceDelta ? `+${formatMoney(option.priceDelta)}` : ""}</span>
                     </button>
                   );
