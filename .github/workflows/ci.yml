@@ -2,8 +2,9 @@ name: CI
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'clean/**']
 
 concurrency:
   group: ci-${{ github.ref }}
