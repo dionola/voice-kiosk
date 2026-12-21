@@ -8,6 +8,7 @@ import type {
 } from "@kiosk/contracts";
 
 import { addLine, cartChoices, getCart, removeLine } from "./cart";
+import { agentChatLlm } from "./agent-llm";
 import { loadMenu } from "./menu";
 import { createOrder, getOrderRecord } from "./orders";
 import { plan, type AgentAction } from "../domain/agent";
@@ -204,7 +205,22 @@ function chatOptions(input: AgentChatInput): { orderId: string | null; confirm: 
   return { orderId: input.orderId ?? null, confirm: input.confirm ?? false };
 }
 
+/** Model-driven (Bedrock tool use) when AGENT_PROVIDER=bedrock; otherwise the offline planner. */
 export async function agentChat(input: AgentChatInput): Promise<AgentReply> {
+  if (process.env.AGENT_PROVIDER === "bedrock") {
+    try {
+      return await agentChatLlm(input, {
+        recover: (sessionId) => recoverCart(sessionId, null),
+        empty: emptyCart,
+      });
+    } catch (error) {
+      console.error("agent: model unavailable, using the offline planner", error);
+    }
+  }
+  return agentChatOffline(input);
+}
+
+async function agentChatOffline(input: AgentChatInput): Promise<AgentReply> {
   const menu = await loadMenu();
   const state: ChatState = {
     sessionId: input.sessionId,

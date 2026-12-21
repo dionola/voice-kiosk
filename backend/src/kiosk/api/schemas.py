@@ -193,11 +193,12 @@ class AgentChatRequest(CamelModel):
 
 
 class AgentPreviewItem(CamelModel):
-    action: str
+    action: str  # "add" | "remove" | "change"
     item_id: str
     name: str
     quantity: int
     notes: str | None = None
+    options: list[str] = Field(default_factory=list)
 
 
 class AgentReply(CamelModel):

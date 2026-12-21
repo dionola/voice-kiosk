@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-04T22:17:37.676310+00:00",
+  "generatedAt": "2026-12-21T05:32:48.631309+00:00",
   "provider": "simulated-asr-local",
   "metrics": {
     "cases": 14,
     "meanWer": 0.1369,
-    "cartMatch": 1.0,
+    "cartMatch": 0.9286,
     "clarificationRecall": 1.0
   },
   "gates": {
@@ -12,7 +12,16 @@
     "cartMatch": 0.9,
     "clarificationRecall": 0.9
   },
-  "failures": [],
+  "failures": [
+    {
+      "id": "voice-011",
+      "wer": 0.3333,
+      "cartMatch": false,
+      "clarified": true,
+      "expectedClarification": false,
+      "actual": []
+    }
+  ],
   "results": [
     {
       "id": "voice-001",
@@ -92,7 +101,7 @@
       "expectedClarification": false,
       "actual": [
         [
-          "coke-regular",
+          "coke",
           1,
           ""
         ]
@@ -157,16 +166,10 @@
     {
       "id": "voice-011",
       "wer": 0.3333,
-      "cartMatch": true,
-      "clarified": false,
+      "cartMatch": false,
+      "clarified": true,
       "expectedClarification": false,
-      "actual": [
-        [
-          "coke-medium",
-          2,
-          ""
-        ]
-      ]
+      "actual": []
     },
     {
       "id": "voice-012",

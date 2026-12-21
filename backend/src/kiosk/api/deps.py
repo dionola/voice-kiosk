@@ -16,6 +16,7 @@ from kiosk.adapters.dynamodb.table import get_table
 from kiosk.adapters.events_bus import InMemoryEventPublisher
 from kiosk.adapters.tokens import OrderTokenCodec
 from kiosk.config import get_settings
+from kiosk.domain.agent.llm import LlmAgent
 from kiosk.domain.agent.service import AgentService
 from kiosk.domain.auth.service import AuthService
 from kiosk.domain.cart.service import CartService
@@ -126,7 +127,13 @@ def get_agent_service(
     carts: Annotated[CartService, Depends(get_cart_service)],
     orders: Annotated[OrderService, Depends(get_order_service)],
 ) -> AgentService:
-    return AgentService(carts, orders, catalog)
+    settings = get_settings()
+    llm = (
+        LlmAgent(catalog, carts, orders, settings.agent_model_id)
+        if settings.agent_provider == "bedrock"
+        else None
+    )
+    return AgentService(carts, orders, catalog, llm)
 
 
 def get_auth_service() -> AuthService:
@@ -135,5 +142,5 @@ def get_auth_service() -> AuthService:
         StaffRepository(get_table(), settings.branch_id),
         settings.auth_secret,
         settings.branch_id,
-        seed_defaults=settings.is_local,
+        seed_defaults=settings.is_local or settings.seed_demo_staff,
     )

@@ -40,6 +40,9 @@ class Settings(BaseSettings):
     order_token_ttl_hours: int = 168
     auth_secret: str = "local-auth-secret-change-me"  # noqa: S105 - local only
     auth_required: bool = False
+    seed_demo_staff: bool = False  # public demo only: creates manager/cashier logins
+    agent_provider: str = "offline"  # "bedrock" turns on the tool-using model agent
+    agent_model_id: str = "global.amazon.nova-2-lite-v1:0"
 
     @property
     def cors_origin_list(self) -> list[str]:

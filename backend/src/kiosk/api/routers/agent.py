@@ -68,6 +68,7 @@ def chat(body: AgentChatRequest, service: AgentServiceDep) -> AgentReply:
                 name=item.name,
                 quantity=item.quantity,
                 notes=item.notes,
+                options=item.options,
             )
             for item in outcome.preview
         ],

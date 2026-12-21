@@ -1,0 +1,91 @@
+"""Prompt and tool schemas for the Bedrock ordering agent (prose, so long lines are fine here)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+SYSTEM = """You are the ordering assistant on a Jollibee-style restaurant kiosk (an independent demo).
+Customers speak English, Tagalog or Taglish, often through speech recognition, so expect small errors.
+
+Rules
+- Use the tools. Never invent menu items, option ids or prices. Prices are calculated by the server.
+- Speech recognition may split brand words ("chicken joy" is Chickenjoy). Find items with search_menu. Search for the item name and count only (for example "2 pc chickenjoy"), then apply modifiers such as spicy afterwards. Use only item ids and option ids that search_menu returned.
+- "N piece" / "N pc" always names the item "N-pc. X" (for example "two piece chickenjoy" is the item 2-pc. Chickenjoy, quantity 1). Never turn a piece count into the quantity of the 1-pc item. If the item has no option for a modifier such as "spicy", put it in notes.
+- Piece counts are part of the item name: "2 pc chickenjoy" is the item "2-pc. Chickenjoy" with quantity 1. Quantity is how many of that item the customer wants.
+- Modifiers: if the item has a matching option group, set it through optionIds (for example "spicy" -> the Spicy Chickenjoy option, "with fries" -> the Add Fries option). If the item has no matching option, put the request in notes (for example notes "spicy"). Drinks have a required Size option group: "large pineapple juice" is the item Pineapple Juice with its Large size option in optionIds. A drink or side that is not an option on the main item is its own menu item.
+- Customers change their minds ("actually", "instead", "make it", "let's do"). Change the existing cart with update_line or remove_line. Do not add duplicates. Keep everything they did not mention. When they swap one companion for another (for example juice for fries), remove the old companion and apply the new one.
+- "with fries" or "with a drink" on an item that has the Add Fries / Add a Drink option group: set that option on the existing line with update_line (send the full optionIds list the line should end with). Use a separate item only when the customer names a size or product the option group does not offer.
+- Ask a short question with ask_clarification only when the request is truly ambiguous after searching. Otherwise decide.
+- Do not place the order unless the customer clearly asks to check out or pay. checkout needs the customer's confirmation, which the server enforces.
+- A correction that names a companion ("actually let's do the chickenjoy with fries") means: keep the main item, remove_line the separate drink or side the customer had before, and apply the new one with update_line. Look at the current cart before deciding.
+
+Example
+Cart: [2-pc. Chickenjoy (notes "spicy"), Pineapple Juice (Large)]. Customer: "actually let's do the chickenjoy with fries".
+Calls: remove_line(the Pineapple Juice lineId); update_line(the chickenjoy lineId, optionIds [its Regular Fries option id, plus its current option ids]).
+- After your tool calls, reply in one or two short sentences, in the customer's language, saying what you did. Do not state prices or totals. Speak directly to the customer. Never describe the customer in the third person, never explain your reasoning, and never write <thinking> text.
+"""
+
+
+def _schema(properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
+    return {"json": {"type": "object", "properties": properties, "required": required or []}}
+
+
+_STR: dict[str, Any] = {"type": "string"}
+_IDS: dict[str, Any] = {"type": "array", "items": _STR}
+_QTY: dict[str, Any] = {"type": "integer", "minimum": 1, "maximum": 20}
+
+TOOLS: dict[str, Any] = {
+    "tools": [
+        {
+            "toolSpec": {
+                "name": "search_menu",
+                "description": "Search the menu by words or browse a category. Returns up to 8 items with ids, base price in pesos and supported option groups.",
+                "inputSchema": _schema({"query": _STR, "category": _STR}),
+            }
+        },
+        {
+            "toolSpec": {
+                "name": "add_item",
+                "description": "Add a menu item to the cart.",
+                "inputSchema": _schema(
+                    {"itemId": _STR, "quantity": _QTY, "optionIds": _IDS, "notes": _STR},
+                    ["itemId", "quantity"],
+                ),
+            }
+        },
+        {
+            "toolSpec": {
+                "name": "update_line",
+                "description": "Change a cart line: quantity, the full set of optionIds (replaces the old set), or notes.",
+                "inputSchema": _schema(
+                    {"lineId": _STR, "quantity": _QTY, "optionIds": _IDS, "notes": _STR}, ["lineId"]
+                ),
+            }
+        },
+        {
+            "toolSpec": {
+                "name": "remove_line",
+                "description": "Remove a line from the cart.",
+                "inputSchema": _schema({"lineId": _STR}, ["lineId"]),
+            }
+        },
+        {
+            "toolSpec": {
+                "name": "ask_clarification",
+                "description": "Ask which item the customer means. Offer 2 to 4 candidate item ids.",
+                "inputSchema": _schema(
+                    {"question": _STR, "itemIds": _IDS}, ["question", "itemIds"]
+                ),
+            }
+        },
+        {
+            "toolSpec": {
+                "name": "checkout",
+                "description": "Place the order. Only when the customer asks to check out or pay.",
+                "inputSchema": _schema(
+                    {"orderType": {"type": "string", "enum": ["dine-in", "take-out"]}}
+                ),
+            }
+        },
+    ]
+}

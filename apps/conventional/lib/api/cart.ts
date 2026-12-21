@@ -1,4 +1,4 @@
-/* eslint-disable complexity, max-params, max-lines-per-function -- first slice; tighten in phase 3 */
+/* eslint-disable complexity -- first slice; tighten in phase 3 */
 import { and, eq, inArray, sql } from "drizzle-orm";
 import type { CartView, Menu } from "@kiosk/contracts";
 
@@ -117,7 +117,7 @@ async function bumpVersion(tx: typeof db, cart: CartRow): Promise<void> {
   if (updated.length === 0) throw new ConflictError("Cart changed concurrently");
 }
 
-function validateSelection(menu: Menu, itemId: string, optionIds: string[]): string[] {
+export function validateSelection(menu: Menu, itemId: string, optionIds: string[]): string[] {
   const item = menu.items.find((candidate) => candidate.id === itemId);
   if (!item) throw new ValidationError("Menu item does not exist");
   if (!item.available) throw new ValidationError("Menu item is unavailable");

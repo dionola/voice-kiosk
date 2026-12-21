@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "AWS-native restaurant ordering backend"
 requires-python = ">=3.12"
 dependencies = [
+  "amazon-transcribe>=0.6.2",
   "aws-lambda-powertools>=3.3.0",
   "boto3>=1.35.0",
   "fastapi>=0.115.0",
@@ -53,6 +54,8 @@ max-statements = 40
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "PLR0913", "PLR0915"]
 "scripts/**" = ["S101", "T201"]
+# System prompt and tool descriptions are prose that is easier to review unwrapped.
+"src/kiosk/domain/agent/llm_prompt.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"

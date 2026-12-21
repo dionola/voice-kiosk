@@ -336,11 +336,13 @@ export interface AgentChatInput {
 }
 
 export interface AgentPreviewItem {
-  action: "add" | "remove";
+  action: "add" | "remove" | "change";
   itemId: string;
   name: string;
   quantity: number;
   notes: string | null;
+  /** Human-readable modifiers, e.g. "Spicy Chickenjoy", "Regular Fries". */
+  options?: string[];
 }
 
 export interface AgentReply {

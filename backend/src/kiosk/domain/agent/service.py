@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 
 from kiosk.adapters.ids import new_id
+from kiosk.domain.agent.llm import LlmAgent
 from kiosk.domain.agent.planner import (
     Action,
     AddItem,
@@ -33,6 +35,7 @@ class PreviewItem:
     name: str
     quantity: int
     notes: str | None = None
+    options: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -58,7 +61,9 @@ class AgentService:
         carts: CartService,
         orders: OrderService,
         catalog: Catalog,
+        llm: LlmAgent | None = None,
     ) -> None:
+        self._llm = llm
         self._carts = carts
         self._orders = orders
         self._catalog = catalog
@@ -73,7 +78,9 @@ class AgentService:
         return cart, self._carts.price(cart)
 
     def _add(self, session_id: str, action: AddItem, mutations: list[str]) -> None:
-        self._carts.add_line(session_id, action.item_id, action.quantity, [], action.notes)
+        self._carts.add_line(
+            session_id, action.item_id, action.quantity, list(action.option_ids), action.notes
+        )
         item = self._catalog.get_item(action.item_id)
         name = item.name if item else action.item_id
         mutations.append(f"added {action.quantity} x {name}")
@@ -247,6 +254,25 @@ class AgentService:
             preview=items,
         )
 
+    def _try_llm(
+        self, *, session_id: str, message: str, confirm: bool, preview: bool, order_id: str | None
+    ) -> AgentOutcome | None:
+        """The model's outcome, or None when there is no model or it failed (offline fallback)."""
+        if self._llm is None:
+            return None
+        try:
+            return self._llm.handle(
+                session_id=session_id,
+                message=message,
+                confirm=confirm,
+                preview=preview,
+                order_id=order_id,
+                agent=self,
+            )
+        except Exception:
+            logging.getLogger(__name__).exception("agent model failed; using offline planner")
+            return None
+
     def handle(
         self,
         *,
@@ -255,6 +281,26 @@ class AgentService:
         confirm: bool = False,
         preview: bool = False,
         order_id: str | None = None,
+    ) -> AgentOutcome:
+        outcome = self._try_llm(
+            session_id=session_id,
+            message=message,
+            confirm=confirm,
+            preview=preview,
+            order_id=order_id,
+        )
+        if outcome is not None:
+            return outcome
+        return self._offline(
+            session_id=session_id,
+            message=message,
+            confirm=confirm,
+            preview=preview,
+            order_id=order_id,
+        )
+
+    def _offline(
+        self, *, session_id: str, message: str, confirm: bool, preview: bool, order_id: str | None
     ) -> AgentOutcome:
         actions = plan(message, self._catalog)
         if preview:

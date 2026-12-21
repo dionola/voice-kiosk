@@ -26,6 +26,7 @@ _CART = re.compile(r"\b(?:cart|basket|tingnan|ilan na|ano na)\b")
 _REMOVE = re.compile(r"\b(?:remove|tanggalin|alisin|bawas)\b")
 _TAKEOUT = re.compile(r"\b(?:take ?out|takeaway|take away|to go)\b")
 _CONFIRM = re.compile(r"\b(?:confirm|confirmed|oo|opo|sige|yes)\b")
+_SIZE_WORD = re.compile(r"^(?P<base>.+?)\s+(?P<size>regular|medium|large|larger)$")
 _SPLIT = re.compile(r"\s*(?:,|\+|&|\band\b|\bat\b|\btapos\b)\s*")
 
 
@@ -34,6 +35,7 @@ class AddItem:
     item_id: str
     quantity: int
     notes: str | None = None
+    option_ids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -113,12 +115,31 @@ def _resolve_phrase(text: str, catalog: Catalog, quantity: int, note: str | None
     return _search_action(phrase, catalog, quantity, note)
 
 
+def _sized(phrase: str, catalog: Catalog, quantity: int, note: str | None) -> Action | None:
+    """ "coke medium" -> the Coke item with its Medium size option (drinks use size groups)."""
+    match = _SIZE_WORD.match(normalize(phrase))
+    if match is None:
+        return None
+    wanted = "large" if match["size"] == "larger" else match["size"]
+    found = _resolve_phrase(match["base"], catalog, quantity, note)
+    item = catalog.get_item(found.item_id) if isinstance(found, AddItem) else None
+    for group_id in item.option_group_ids if item else []:
+        group = catalog.menu.option_groups[group_id]
+        option = next((o for o in group.options if normalize(o.name) == wanted), None)
+        if group.kind == "size" and option is not None and isinstance(found, AddItem):
+            return AddItem(found.item_id, quantity, note, (option.id,))
+    return None
+
+
 def _add_action(segment: str, catalog: Catalog) -> Action:
     note, without_note = extract_note(segment)
     exact = _exact_item(without_note, catalog)
     if exact is not None:
         return AddItem(item_id=exact.id, quantity=1, notes=note)
     quantity, without_quantity = extract_quantity(without_note)
+    sized = _sized(without_quantity, catalog, quantity, note)
+    if sized is not None:
+        return sized
     return _resolve_phrase(without_quantity, catalog, quantity, note)
 
 
