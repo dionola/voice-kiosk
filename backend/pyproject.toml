@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "AWS-native restaurant ordering backend"
 requires-python = ">=3.12"
 dependencies = [
-  "amazon-transcribe>=0.6.2",
+  "amazon-transcribe>=0.6.4",
   "aws-lambda-powertools>=3.3.0",
   "boto3>=1.35.0",
   "fastapi>=0.115.0",
