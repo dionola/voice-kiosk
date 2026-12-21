@@ -37,9 +37,10 @@ export function QrPaymentModal({
   // The customer pays on their own phone; watch the order until it flips to paid.
   useEffect(() => {
     if (!qr) return undefined;
+    const verify = qr.provider !== "fake" ? api.verifyPayment : undefined;
     const timer = setInterval(() => {
-      api
-        .listOrders(role)
+      const check = verify ? verify(order.orderId, role).then((view) => [view]) : api.listOrders(role);
+      check
         .then((orders) => {
           const current = orders.find((candidate) => candidate.orderId === order.orderId);
           if (current && current.paymentStatus === "paid") onPaid(current);
@@ -79,13 +80,34 @@ export function QrPaymentModal({
           <>
             <img src={qr.qrImageUrl} alt="Scan to pay with GCash or Maya" className="mx-auto w-64 rounded-2xl border p-2" />
             <p className="text-3xl font-black">{formatMoney(qr.amount)}</p>
-            <p className="text-xs text-neutral-500">
-              Scan with a phone camera. The pay page opens and this screen updates when it is paid. The
-              provider is a demo; PayMongo QR Ph replaces it for real money.
-            </p>
-            <Button size="lg" className="w-full" disabled={busy} onClick={() => void simulate()}>
-              {busy ? "Confirming…" : "Mark as paid (demo, no phone)"}
-            </Button>
+            {qr.provider === "fake" ? (
+              <>
+                <p className="text-xs text-neutral-500">
+                  Scan with a phone camera. The pay page opens and this screen updates when it is paid.
+                  This is the built-in demo provider; no real money moves.
+                </p>
+                <Button size="lg" className="w-full" disabled={busy} onClick={() => void simulate()}>
+                  {busy ? "Confirming…" : "Mark as paid (demo, no phone)"}
+                </Button>
+              </>
+            ) : (
+              <>
+                <p className="text-xs text-neutral-500">
+                  Scan to open the {qr.provider === "stripe" ? "Stripe" : "PayMongo"} checkout (GCash, Maya or card).
+                  This screen updates once the provider confirms the payment.
+                </p>
+                {qr.checkoutUrl && (
+                  <a
+                    href={qr.checkoutUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block rounded-2xl bg-brand-red p-4 text-lg font-black text-white"
+                  >
+                    Open checkout on this device
+                  </a>
+                )}
+              </>
+            )}
           </>
         ) : (
           !error && <p className="py-10 text-neutral-500">Creating QR…</p>

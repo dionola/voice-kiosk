@@ -2,10 +2,12 @@
 
 from datetime import UTC, datetime
 from typing import Annotated
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 
 from kiosk.api.deps import get_actor, get_order_service
+from kiosk.api.routers.payments import refund_gateway_payments, remember_session
 from kiosk.api.schemas import (
     DiscountRequest,
     OrderCreatedResponse,
@@ -18,11 +20,13 @@ from kiosk.api.schemas import (
 )
 from kiosk.config import get_settings
 from kiosk.domain.orders.commands import CreateOrder
-from kiosk.domain.orders.models import OrderStatus, PaymentStatus
+from kiosk.domain.orders.models import Order, OrderEvent, OrderStatus, PaymentStatus
 from kiosk.domain.orders.service import OrderService
 from kiosk.domain.orders.state_machine import Actor, Role
+from kiosk.domain.payment_config import active_provider
+from kiosk.domain.payment_providers import PaymentProvider, ProviderError
 from kiosk.domain.payments import PaymentMethod, PaymentTender
-from kiosk.domain.payments_qr import QrPayment, create_fake_qr, verify_intent
+from kiosk.domain.payments_qr import QrPayment, checkout_qr, create_fake_qr, verify_intent
 
 router = APIRouter(prefix="/v1/orders", tags=["orders"])
 OrderServiceDep = Annotated[OrderService, Depends(get_order_service)]
@@ -131,6 +135,9 @@ def create_qr_payment(
         raise HTTPException(status_code=409, detail="Order is already paid")
     if order.status is OrderStatus.CANCELLED:
         raise HTTPException(status_code=409, detail="Order is cancelled")
+    provider = active_provider()
+    if provider is not None:
+        return _gateway_checkout(provider, order, origin)
     secret = get_settings().order_token_secret
     return create_fake_qr(
         order.order_id,
@@ -139,6 +146,26 @@ def create_qr_payment(
         secret,
         origin=origin or "https://demo.paymongo.local",
         order_number=order.order_number_display,
+    )
+
+
+def _gateway_checkout(provider: PaymentProvider, order: Order, origin: str | None) -> QrPayment:
+    """Hosted Stripe/PayMongo checkout; the QR opens it on the customer's phone."""
+    base = (origin or "").rstrip("/")
+    query = urlencode({"order": order.order_id, "n": order.order_number_display})
+    try:
+        checkout = provider.create_checkout(
+            order_id=order.order_id,
+            order_number=str(order.order_number_display),
+            amount=order.pricing.total,
+            success_url=f"{base}/pay/?{query}&return=1",
+            cancel_url=f"{base}/pay/?{query}&cancelled=1",
+        )
+    except ProviderError as error:
+        raise HTTPException(status_code=502, detail=f"Payment provider error: {error}") from error
+    remember_session(order.order_id, checkout.provider, checkout.session_id)
+    return checkout_qr(
+        checkout.provider, checkout.session_id, checkout.url, order.pricing.total, datetime.now(UTC)
     )
 
 
@@ -179,6 +206,8 @@ def transition_order(
     actor: ActorDep,
 ) -> TransitionResponse:
     """Phase 1 staff endpoint. Cognito replaces the actor header in phase 2."""
+    if body.event is OrderEvent.REFUND:
+        refund_gateway_payments(service.get(order_id))
     order = service.transition(
         order_id=order_id,
         event=body.event,

@@ -36,6 +36,14 @@ class Settings(BaseSettings):
     cart_ttl_hours: int = 2
     event_bus_name: str = "kiosk-events"
     payments_fake_enabled: bool = True
+    payment_provider: Literal["mock", "stripe", "paymongo"] = "mock"
+    stripe_secret_key: str = ""
+    stripe_webhook_secret: str = ""
+    paymongo_secret_key: str = ""
+    paymongo_webhook_secret: str = ""
+    # SSM parameter path (e.g. /kiosk/payments) that overrides the five values above at runtime,
+    # so the live demo switches provider by writing parameters, with no redeploy.
+    payment_ssm_prefix: str = ""
     order_token_secret: str = "local-dev-secret-change-me"  # noqa: S105 - local only
     order_token_ttl_hours: int = 168
     auth_secret: str = "local-auth-secret-change-me"  # noqa: S105 - local only

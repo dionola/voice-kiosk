@@ -52,6 +52,10 @@ export const posApi: PosApi = {
       method: "POST",
       headers: { "X-Actor-Role": role, "X-Actor-Id": `${role}-pos` },
     }),
+  verifyPayment: (orderId: string, role: Role) =>
+    request<OrderView>(`/v1/orders/${orderId}/payments/verify`, {
+      headers: { "X-Actor-Role": role, "X-Actor-Id": `${role}-pos` },
+    }),
   simulateQrPayment: (orderId: string, intentId: string, role: Role) =>
     request<OrderView>(`/v1/orders/${orderId}/payments/qr/simulate`, {
       method: "POST",

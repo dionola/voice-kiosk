@@ -14,6 +14,8 @@ import * as s3 from "aws-cdk-lib/aws-s3";
 import * as s3deploy from "aws-cdk-lib/aws-s3-deployment";
 import type { Construct } from "constructs";
 
+const PAYMENT_SSM_PREFIX = "/kiosk/payments";
+
 export interface KioskStackProps extends cdk.StackProps {
   /** Bedrock model or inference-profile id the ordering agent calls. */
   agentModelId?: string;
@@ -86,6 +88,9 @@ export class KioskStack extends cdk.Stack {
         AGENT_PROVIDER: "bedrock",
         AGENT_MODEL_ID: modelId,
         MENU_DATA_PATH: "/var/task/data/menu.json",
+        // Payment provider (mock | stripe | paymongo) and its keys live in SSM under this path, so
+        // the demo switches provider by writing parameters (no redeploy). See docs/deploy/aws-demo.md.
+        PAYMENT_SSM_PREFIX: PAYMENT_SSM_PREFIX,
       },
     });
     table.grantReadWriteData(api);
@@ -100,6 +105,15 @@ export class KioskStack extends cdk.Stack {
     );
     api.addToRolePolicy(
       new iam.PolicyStatement({ actions: ["transcribe:StartStreamTranscription"], resources: ["*"] }),
+    );
+    api.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ["ssm:GetParametersByPath"],
+        resources: [
+          `arn:aws:ssm:${this.region}:${this.account}:parameter${PAYMENT_SSM_PREFIX}`,
+          `arn:aws:ssm:${this.region}:${this.account}:parameter${PAYMENT_SSM_PREFIX}/*`,
+        ],
+      }),
     );
     const apiUrl = api.addFunctionUrl({ authType: lambda.FunctionUrlAuthType.NONE });
 

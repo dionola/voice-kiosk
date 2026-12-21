@@ -30,4 +30,6 @@ export interface PosApi {
   ): Promise<OrderView>;
   createQrPayment(orderId: string, role: Role, origin?: string): Promise<QrPayment>;
   simulateQrPayment(orderId: string, intentId: string, role: Role): Promise<OrderView>;
+  /** Asks the server to confirm a hosted checkout (Stripe/PayMongo) with the provider. */
+  verifyPayment?(orderId: string, role: Role): Promise<OrderView>;
 }

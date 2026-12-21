@@ -25,6 +25,7 @@ class QrPayment(CamelModel):
     amount: int
     qr_image_url: str
     expires_at: datetime
+    checkout_url: str | None = None
 
 
 def intent_for(order_id: str, secret: str) -> str:
@@ -35,6 +36,27 @@ def intent_for(order_id: str, secret: str) -> str:
 
 def verify_intent(order_id: str, intent_id: str, secret: str) -> bool:
     return hmac.compare_digest(intent_for(order_id, secret), intent_id)
+
+
+def qr_data_uri(payload: str) -> str:
+    image = qrcode.make(payload, image_factory=qrcode.image.svg.SvgPathImage)
+    buffer = io.BytesIO()
+    image.save(buffer)
+    return f"data:image/svg+xml;base64,{base64.b64encode(buffer.getvalue()).decode()}"
+
+
+def checkout_qr(
+    provider: str, session_id: str, checkout_url: str, amount: int, now: datetime
+) -> QrPayment:
+    """A QR of the provider's hosted checkout page (GCash/Maya/card in test or live mode)."""
+    return QrPayment(
+        intent_id=session_id,
+        provider=provider,
+        amount=amount,
+        qr_image_url=qr_data_uri(checkout_url),
+        expires_at=now + timedelta(minutes=30),
+        checkout_url=checkout_url,
+    )
 
 
 def create_fake_qr(
@@ -49,13 +71,9 @@ def create_fake_qr(
     intent_id = intent_for(order_id, secret)
     query = urlencode({"order": order_id, "intent": intent_id, "amount": amount, "n": order_number})
     payload = f"{origin.rstrip('/')}/pay/?{query}"
-    image = qrcode.make(payload, image_factory=qrcode.image.svg.SvgPathImage)
-    buffer = io.BytesIO()
-    image.save(buffer)
-    encoded = base64.b64encode(buffer.getvalue()).decode()
     return QrPayment(
         intent_id=intent_id,
         amount=amount,
-        qr_image_url=f"data:image/svg+xml;base64,{encoded}",
+        qr_image_url=qr_data_uri(payload),
         expires_at=now + timedelta(minutes=30),
     )

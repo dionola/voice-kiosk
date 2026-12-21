@@ -16,13 +16,43 @@ export default function PayPage() {
     const query = new URLSearchParams(window.location.search);
     const order = query.get("order");
     const intent = query.get("intent");
-    if (order && intent) {
+    if (order && query.get("return")) {
+      // Back from a hosted Stripe/PayMongo checkout: the server asks the provider whether it was paid.
+      setInfo({ order, intent: "", amount: 0, number: query.get("n") ?? "" });
+      setPhase("paying");
+      void verifyHosted(order);
+    } else if (order && query.get("cancelled")) {
+      setInfo({ order, intent: "", amount: 0, number: query.get("n") ?? "" });
+      setPhase("error");
+      setMessage("Payment was cancelled. Scan the QR code again to retry.");
+    } else if (order && intent) {
       setInfo({ order, intent, amount: Number(query.get("amount") ?? 0), number: query.get("n") ?? "" });
     } else {
       setPhase("error");
       setMessage("This payment link is incomplete. Scan the QR code again.");
     }
   }, []);
+
+  const verifyHosted = async (order: string) => {
+    try {
+      // The provider can lag a moment behind the redirect; retry briefly.
+      for (let attempt = 0; attempt < 8; attempt += 1) {
+        const response = await fetch(`${BASE}/v1/orders/${order}/payments/verify`);
+        const view = (await response.json()) as { paymentStatus?: string; pricing?: { total: number } };
+        if (view.paymentStatus === "paid") {
+          setInfo((current) => (current ? { ...current, amount: view.pricing?.total ?? 0 } : current));
+          setPhase("paid");
+          return;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+      }
+      setPhase("error");
+      setMessage("We have not received the payment yet. If you paid, wait a moment and refresh this page.");
+    } catch {
+      setPhase("error");
+      setMessage("Could not confirm the payment. Please ask the cashier.");
+    }
+  };
 
   const pay = async () => {
     if (!info) return;
@@ -56,7 +86,7 @@ export default function PayPage() {
           <h1 className="text-5xl font-black">{pesos}</h1>
           {info?.number && <p className="text-xl text-neutral-600">Order #{info.number}</p>}
           {phase === "error" && <p role="alert" className="rounded-xl bg-red-50 p-3 font-semibold text-red-800">{message}</p>}
-          {info && (
+          {info?.intent && (
             <button
               type="button"
               onClick={() => void pay()}
@@ -66,7 +96,9 @@ export default function PayPage() {
               {phase === "paying" ? "Paying…" : `Pay ${pesos}`}
             </button>
           )}
-          <p className="text-xs text-neutral-500">Demo payment. No real money moves.</p>
+          <p className="text-xs text-neutral-500">
+            {info?.intent ? "Demo payment. No real money moves." : "Payments are confirmed with the payment provider."}
+          </p>
         </>
       )}
     </main>

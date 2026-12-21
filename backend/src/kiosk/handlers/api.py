@@ -26,6 +26,7 @@ from kiosk.api.routers import (
     menu,
     menu_option_groups,
     orders,
+    payments,
     reports,
     shifts,
     staff,
@@ -61,6 +62,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(menu_option_groups.router)
     app.include_router(cart.router)
     app.include_router(orders.router)
+    app.include_router(payments.router)
     app.include_router(board.router)
     app.include_router(events.router)
     app.include_router(reports.router)

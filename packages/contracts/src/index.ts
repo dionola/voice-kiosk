@@ -174,10 +174,12 @@ export interface PaymentTender {
 
 export interface QrPayment {
   intentId: string;
-  provider: "fake" | "paymongo";
+  provider: "fake" | "paymongo" | "stripe";
   amount: number;
   qrImageUrl: string;
   expiresAt: string;
+  /** Hosted checkout page (Stripe or PayMongo); null for the demo QR. */
+  checkoutUrl?: string | null;
 }
 
 export interface NotificationView {
