@@ -12,8 +12,8 @@
   few real Taglish orders (kiosk speaker/microphone, phone browser, noisy room), add them to the real-audio
   eval and compare. Expect to tune: Transcribe custom vocabulary or language-model hints for menu words
   ("yumburger", "palabok", "chickenjoy"), number words, and a spoken confirm step.
-- [ ] Voice accuracy: the best configuration reaches 0.53 cart match end to end on synthetic Taglish (WER
-  0.47); see the failure patterns in `docs/QUALITY.md`.
+- [ ] Voice accuracy: English orders by US English voices reach 0.80 to 0.85 cart match end to end; synthetic Taglish
+  reaches only 0.40 to 0.53 (WER 0.47 best). Measure `lang=auto` on Taglish before making it the default.
 - [ ] Browser end-to-end tests of the serverless track in CI (today: unit tests plus the manual/weekly live smoke).
 - [ ] Unit tests for the POS shell, kitchen display, staff/shift/audit screens and `KioskApp` orchestration.
 - [ ] Remaining gaps listed under "Known gaps" in `docs/QUALITY.md` (budget action never triggered for real,

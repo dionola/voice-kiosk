@@ -83,7 +83,42 @@ but the task-success rule counted any decline message ("couldn't find") as a fai
 was expected. Declining an out-of-menu item is the right behaviour, and a wrongly unrecognised in-menu item
 already fails the cart match, so that clause was removed (task success 0.967 to 1.00). No expectation was changed.
 
-## Real-audio voice evals (Amazon Transcribe streaming, synthetic speech)
+## Real-audio voice evals: English orders, US English voices
+
+This is the cleaner measurement of the kiosk's speech path. 20 plain English orders (quantities, sizes,
+"two piece spicy chickenjoy with large pineapple juice", notes such as "no onions", a modification "make that
+three Yumburgers", a removal, an ambiguous "Chickenjoy") are read by ordinary US English voices (macOS
+Samantha, Polly neural Joanna and Matthew), sent through the same `_transcribe` function as the route with
+`en-US`, and the transcript goes to the real Nova 2 Lite agent. Run:
+`uv run python ../evals/run_voice_real.py synth|transcribe|score --english` (cases in
+`evals/voice/english_cases.jsonl`, committed ASR output in `evals/voice/english_transcripts.json`).
+
+| Voice | Transcribe | Mean WER | Exact transcript | End-to-end cart match (Nova) |
+| --- | --- | --- | --- | --- |
+| Samantha (macOS, US English) | en-US | 0.245 | 9/20 | **0.85** (17/20) |
+| Joanna (Polly neural, US English) | en-US | 0.258 | 8/20 | **0.80** (16/20) |
+| Matthew (Polly neural, US English) | en-US | 0.233 | 9/20 | not run (cost) |
+| Samantha | tl-PH (the kiosk default) | 0.287 | 8/20 | not run |
+| Samantha | auto (en-US or tl-PH per utterance) | 0.245 | 9/20 | not run |
+
+What the numbers mean: clean synthetic US English speech about English orders. The agent turns a correct
+transcript into the right cart; what remains is recognition of menu words ("Yumburger" heard as "Jamburger" or
+"hamburger", "Palabok" as "palabo", "one piece" as "11 piece") and one WER artifact ("Chickenjoy" vs
+"chicken joy" counts as WER 2.0 on a one-word utterance although the cart is right). One case,
+"two piece spicy chickenjoy with large pineapple juice", is scored correct if the drink is either a separate line
+or a drink option on the chicken line. These are single runs, synthetic voices, no noise and no accent
+variety, so real kiosk accuracy will differ. The floors (mean WER <= 0.65, cart match >= 0.35) are far exceeded
+here.
+
+Language selection: the kiosk sends `tl-PH` by default. On English orders `tl-PH` costs a little accuracy
+(WER 0.287 vs 0.245). The route now also accepts `lang=auto` (Transcribe language identification between
+`en-US` and `tl-PH`, `preferred_language=tl-PH`), which matched `en-US` on the English set. It has not been
+measured on Taglish, so the default stays `tl-PH`.
+
+Cost of this English run: Transcribe 200.9 s including the `tl-PH` and `auto` comparison (about $0.08), Polly
+1200 neural characters (about $0.02), Nova 115 Converse calls (about $0.15 estimated). About $0.25.
+
+## Real-audio voice evals: Taglish (Amazon Transcribe streaming, synthetic speech)
 
 `evals/run_voice_real.py` takes 30 ordering utterances (the 14 existing voice cases plus 16 variants:
 Taglish, English, notes, multi-item, remove, ambiguous), synthesizes them with a real TTS, converts to
@@ -93,7 +128,7 @@ was told to say; WER is computed after folding number words (`isang`/`one`/`1`) 
 Audio is generated (about 5 MB, git-ignored); the real Transcribe output is committed in
 `evals/voice/real_transcripts.json`, so scoring is reproducible and free: `uv run python ../evals/run_voice_real.py score`.
 
-Voices: macOS `say` Damayanti (Indonesian, used because Tagalog spelling is close to phonetic
+This is the hard case: no Filipino voice exists, so the Taglish is read by non-Filipino voices. Voices: macOS `say` Damayanti (Indonesian, used because Tagalog spelling is close to phonetic
 Indonesian/Malay; there is no Filipino voice on macOS or Polly), macOS Samantha (US English), and Polly
 neural Kajal (en-IN). All three are synthetic, clean, studio-quiet, single-speaker audio.
 

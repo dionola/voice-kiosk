@@ -16,7 +16,8 @@ router = APIRouter(prefix="/v1/voice", tags=["voice"])
 
 MAX_BYTES = 16_000 * 2 * 15  # 15 seconds of 16-bit audio
 CHUNK = 32_000
-LANGUAGES = {"tl-PH", "en-US"}  # Transcribe streaming has no en-PH
+LANGUAGES = {"tl-PH", "en-US", "auto"}  # Transcribe streaming has no en-PH
+AUTO_OPTIONS = ["en-US", "tl-PH"]
 
 
 class Transcript(BaseModel):
@@ -44,9 +45,19 @@ async def _send(stream: Any, audio: bytes) -> None:
 
 async def _transcribe(audio: bytes, language: str, region: str) -> str:
     client = TranscribeStreamingClient(region=region)
-    stream = await client.start_stream_transcription(
-        language_code=language, media_sample_rate_hz=16000, media_encoding="pcm"
-    )
+    if language == "auto":  # let Transcribe pick between English and Tagalog per utterance
+        stream = await client.start_stream_transcription(
+            language_code=None,  # type: ignore[arg-type]
+            media_sample_rate_hz=16000,
+            media_encoding="pcm",
+            identify_language=True,
+            language_options=AUTO_OPTIONS,
+            preferred_language="tl-PH",
+        )
+    else:
+        stream = await client.start_stream_transcription(
+            language_code=language, media_sample_rate_hz=16000, media_encoding="pcm"
+        )
     handler = _Collect(stream.output_stream)
     await asyncio.gather(_send(stream, audio), handler.handle_events())  # type: ignore[no-untyped-call]
     return " ".join(handler.parts).strip()

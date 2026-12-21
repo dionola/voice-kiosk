@@ -45,19 +45,20 @@ The kiosk records the microphone in the browser (16 kHz mono PCM, stops after 1.
 it to `/v1/voice/transcribe`; the Lambda streams it to Amazon Transcribe (`tl-PH` or `en-US`) and the
 transcript goes to the agent like typed text, with a preview and a 5 second confirm countdown.
 
-Measured on 30 utterances read by synthetic voices (macOS and Polly; no Filipino voice exists, so an
-Indonesian voice reads Taglish) through the real Transcribe and the real Nova 2 Lite agent:
+Measured through the real Transcribe and the real Nova 2 Lite agent, in two separate sets (single runs,
+synthetic speech, no background noise):
 
-| Stage | Result |
-| --- | --- |
-| Agent on typed text (60 cases) | 1.00 cart match |
-| Agent on simulated ASR text (14 cases) | 0.93 cart match |
-| Transcribe `tl-PH`, best voice | mean WER 0.47, 16 of 30 carts correct end to end |
-| Transcribe `en-US` / other voices | mean WER 0.56 to 0.77, 12 to 14 of 30 carts correct |
+| Set | What was spoken | Mean WER | End-to-end cart match |
+| --- | --- | --- | --- |
+| English orders, 20 cases | US English voices (macOS Samantha, Polly Joanna, Matthew), `en-US` | 0.23 to 0.26 | **0.85** (Samantha), **0.80** (Joanna) |
+| Taglish orders, 30 cases | Non-Filipino synthetic voices (no Filipino voice exists), `tl-PH` / `en-US` | 0.47 to 0.77 | 0.40 to 0.53 |
+| Agent only, typed text, 60 cases | no audio | n/a | 1.00 |
 
-Speech recognition, not the agent, is the weak link (menu words like "yumburger" and Tagalog number words
-are misheard), and synthetic speech is not real Taglish, so treat these as a lower-bound proxy. Details,
-per-voice numbers and cost: [`docs/QUALITY.md`](docs/QUALITY.md). Real-device testing is in [`TODO.md`](TODO.md).
+The English set is the fair measure of the pipeline. The Taglish set is a worst case: a voice that cannot
+pronounce Tagalog reads it, so it says little about how real Filipino speakers will do. In both, speech
+recognition (menu words like "yumburger", number words) is the weak link, not the agent. Details, per-voice
+numbers and cost: [`docs/QUALITY.md`](docs/QUALITY.md). Real-device testing with recorded human speech is in
+[`TODO.md`](TODO.md).
 
 ## Architecture
 

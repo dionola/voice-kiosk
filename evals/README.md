@@ -41,3 +41,5 @@ the agent; see "Real-audio voice evals" in `docs/QUALITY.md` for results and lim
 `voice/real_cases.jsonl`, the committed real ASR output in `voice/real_transcripts.json`. Generated audio goes
 to `voice/audio/` (git-ignored, ~5 MB; the clips are not committed because macOS voices cannot be reproduced
 in CI).
+
+`run_voice_real.py ... --english` runs the English-only set (`voice/english_cases.jsonl`, US English voices).

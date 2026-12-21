@@ -1,0 +1,405 @@
+{
+  "clips": {
+    "samantha/en-US/en-001": {
+      "text": "I would like one Jamburger, please.",
+      "seconds": 2.03
+    },
+    "samantha/en-US/en-002": {
+      "text": "Two piece spicy chicken joy with large pineapple juice.",
+      "seconds": 3.47
+    },
+    "samantha/en-US/en-003": {
+      "text": "3 jolly spaghetti.",
+      "seconds": 1.56
+    },
+    "samantha/en-US/en-004": {
+      "text": "One chocolate sundae and one cookies and cream sundae.",
+      "seconds": 3.16
+    },
+    "samantha/en-US/en-005": {
+      "text": "Two large jolly crispy fries.",
+      "seconds": 2.18
+    },
+    "samantha/en-US/en-006": {
+      "text": "Make that 3 hamburgers.",
+      "seconds": 1.72
+    },
+    "samantha/en-US/en-007": {
+      "text": "Give me 4 peach mango pies.",
+      "seconds": 2.22
+    },
+    "samantha/en-US/en-008": {
+      "text": "One palabo and an extra rice.",
+      "seconds": 2.28
+    },
+    "samantha/en-US/en-009": {
+      "text": "2 Sprite regular",
+      "seconds": 1.46
+    },
+    "samantha/en-US/en-010": {
+      "text": "One large iced tea.",
+      "seconds": 1.51
+    },
+    "samantha/en-US/en-011": {
+      "text": "Jam burger with no onions",
+      "seconds": 1.7
+    },
+    "samantha/en-US/en-012": {
+      "text": "Jolly spaghetti without cheese.",
+      "seconds": 2.07
+    },
+    "samantha/en-US/en-013": {
+      "text": "Remove the hamburger",
+      "seconds": 1.39
+    },
+    "samantha/en-US/en-014": {
+      "text": "Add 2 extra rice and 1 extra chicken joy gravy.",
+      "seconds": 3.29
+    },
+    "samantha/en-US/en-015": {
+      "text": "One cheesy hamburger and one bacon cheesy hamburger.",
+      "seconds": 3.24
+    },
+    "samantha/en-US/en-016": {
+      "text": "2 mango jelly sundaes.",
+      "seconds": 1.93
+    },
+    "samantha/en-US/en-017": {
+      "text": "1 medium Coke Zero.",
+      "seconds": 1.73
+    },
+    "samantha/en-US/en-018": {
+      "text": "I will take 11 piece chicken, Joy.",
+      "seconds": 2.39
+    },
+    "samantha/en-US/en-019": {
+      "text": "2 6-piece chicken nuggets.",
+      "seconds": 2.07
+    },
+    "samantha/en-US/en-020": {
+      "text": "Chicken joy.",
+      "seconds": 1.05
+    },
+    "joanna/en-US/en-001": {
+      "text": "I would like one hamburger, please.",
+      "seconds": 1.81
+    },
+    "joanna/en-US/en-002": {
+      "text": "Two piece spicy chicken joy with large pineapple juice.",
+      "seconds": 3.16
+    },
+    "joanna/en-US/en-003": {
+      "text": "3 jelly spaghetti.",
+      "seconds": 1.36
+    },
+    "joanna/en-US/en-004": {
+      "text": "One chocolate sundae and one cookies and cream sundae.",
+      "seconds": 3.04
+    },
+    "joanna/en-US/en-005": {
+      "text": "Two large jolly crispy fries.",
+      "seconds": 2.04
+    },
+    "joanna/en-US/en-006": {
+      "text": "Make that 3 hamburgers.",
+      "seconds": 1.54
+    },
+    "joanna/en-US/en-007": {
+      "text": "Give me 4 peach mango pies.",
+      "seconds": 1.98
+    },
+    "joanna/en-US/en-008": {
+      "text": "One pabboet and extra rice.",
+      "seconds": 2.12
+    },
+    "joanna/en-US/en-009": {
+      "text": "2 Sprite regular.",
+      "seconds": 1.29
+    },
+    "joanna/en-US/en-010": {
+      "text": "One large iced tea.",
+      "seconds": 1.43
+    },
+    "joanna/en-US/en-011": {
+      "text": "Hamburger with no onions.",
+      "seconds": 1.64
+    },
+    "joanna/en-US/en-012": {
+      "text": "Jolly spaghetti without cheese.",
+      "seconds": 1.81
+    },
+    "joanna/en-US/en-013": {
+      "text": "Remove the hamburger.",
+      "seconds": 1.31
+    },
+    "joanna/en-US/en-014": {
+      "text": "Add 2 extra rice and 1 extra chicken joint gravy.",
+      "seconds": 3.26
+    },
+    "joanna/en-US/en-015": {
+      "text": "One cheesy hamburger and one bacon cheesy hamburger.",
+      "seconds": 3.02
+    },
+    "joanna/en-US/en-016": {
+      "text": "2 mango jelly sundaes.",
+      "seconds": 1.71
+    },
+    "joanna/en-US/en-017": {
+      "text": "1 medium Coke Zero.",
+      "seconds": 1.6
+    },
+    "joanna/en-US/en-018": {
+      "text": "I will take 11 piece chicken joy.",
+      "seconds": 2.11
+    },
+    "joanna/en-US/en-019": {
+      "text": "2 6-piece chicken nuggets.",
+      "seconds": 1.89
+    },
+    "joanna/en-US/en-020": {
+      "text": "Chicken joy",
+      "seconds": 0.91
+    },
+    "matthew/en-US/en-001": {
+      "text": "I would like one hamburger, please.",
+      "seconds": 1.54
+    },
+    "matthew/en-US/en-002": {
+      "text": "Two piece spicy chicken joy with large pineapple juice.",
+      "seconds": 2.9
+    },
+    "matthew/en-US/en-003": {
+      "text": "3 jolly spaghetti",
+      "seconds": 1.25
+    },
+    "matthew/en-US/en-004": {
+      "text": "One chocolate sundae and one cookies and cream sundae.",
+      "seconds": 2.76
+    },
+    "matthew/en-US/en-005": {
+      "text": "Two large jolly crispy fries.",
+      "seconds": 1.82
+    },
+    "matthew/en-US/en-006": {
+      "text": "Make that 3 hamburgers.",
+      "seconds": 1.36
+    },
+    "matthew/en-US/en-007": {
+      "text": "Give me 4 peach mango pies.",
+      "seconds": 1.76
+    },
+    "matthew/en-US/en-008": {
+      "text": "One pabak and an extra rice.",
+      "seconds": 1.8
+    },
+    "matthew/en-US/en-009": {
+      "text": "2 Sprite regular",
+      "seconds": 1.09
+    },
+    "matthew/en-US/en-010": {
+      "text": "One large iced tea.",
+      "seconds": 1.26
+    },
+    "matthew/en-US/en-011": {
+      "text": "Hamburger with no onions.",
+      "seconds": 1.44
+    },
+    "matthew/en-US/en-012": {
+      "text": "Jolly spaghetti without cheese.",
+      "seconds": 1.6
+    },
+    "matthew/en-US/en-013": {
+      "text": "Remove the hamburger",
+      "seconds": 1.09
+    },
+    "matthew/en-US/en-014": {
+      "text": "Add 2 extra rice and 1 extra chicken joy gravy.",
+      "seconds": 2.85
+    },
+    "matthew/en-US/en-015": {
+      "text": "One cheesy hamburger and one bacon cheesy hamburger.",
+      "seconds": 2.69
+    },
+    "matthew/en-US/en-016": {
+      "text": "2 mango jelly sundaes.",
+      "seconds": 1.52
+    },
+    "matthew/en-US/en-017": {
+      "text": "1 medium Coke Zero.",
+      "seconds": 1.4
+    },
+    "matthew/en-US/en-018": {
+      "text": "I will take 11 piece chicken joy.",
+      "seconds": 1.99
+    },
+    "matthew/en-US/en-019": {
+      "text": "2 6-piece chicken nuggets.",
+      "seconds": 1.59
+    },
+    "matthew/en-US/en-020": {
+      "text": "Chicken joy",
+      "seconds": 0.8
+    },
+    "samantha/tl-PH/en-001": {
+      "text": "I would like one yamburger please",
+      "seconds": 2.03
+    },
+    "samantha/tl-PH/en-002": {
+      "text": "two piece spicy chicken joy with large pineapple juice.",
+      "seconds": 3.47
+    },
+    "samantha/tl-PH/en-003": {
+      "text": "3 jolly spaghetti",
+      "seconds": 1.56
+    },
+    "samantha/tl-PH/en-004": {
+      "text": "one chocolate sundae and one cookies and cream sundae",
+      "seconds": 3.16
+    },
+    "samantha/tl-PH/en-005": {
+      "text": "Two large jolly crispy fries.",
+      "seconds": 2.18
+    },
+    "samantha/tl-PH/en-006": {
+      "text": "make that three y burgers",
+      "seconds": 1.72
+    },
+    "samantha/tl-PH/en-007": {
+      "text": "Give me 4 peach mango pies.",
+      "seconds": 2.22
+    },
+    "samantha/tl-PH/en-008": {
+      "text": "one paliboc and an extra rice",
+      "seconds": 2.28
+    },
+    "samantha/tl-PH/en-009": {
+      "text": "choose fried regular",
+      "seconds": 1.46
+    },
+    "samantha/tl-PH/en-010": {
+      "text": "one large iced tea.",
+      "seconds": 1.51
+    },
+    "samantha/tl-PH/en-011": {
+      "text": "y burger with no onions",
+      "seconds": 1.7
+    },
+    "samantha/tl-PH/en-012": {
+      "text": "jolly spaghetti without cheese",
+      "seconds": 2.07
+    },
+    "samantha/tl-PH/en-013": {
+      "text": "remove the yamburger",
+      "seconds": 1.39
+    },
+    "samantha/tl-PH/en-014": {
+      "text": "Add 2 extra rice and 1 extra chicken joy gravy.",
+      "seconds": 3.29
+    },
+    "samantha/tl-PH/en-015": {
+      "text": "one cheesy yamburger and one bacon cheesy yamburger",
+      "seconds": 3.24
+    },
+    "samantha/tl-PH/en-016": {
+      "text": "2 mango jelly sundaes.",
+      "seconds": 1.93
+    },
+    "samantha/tl-PH/en-017": {
+      "text": "1 medium Coke Zero",
+      "seconds": 1.73
+    },
+    "samantha/tl-PH/en-018": {
+      "text": "I will take one one piece chicken joy.",
+      "seconds": 2.39
+    },
+    "samantha/tl-PH/en-019": {
+      "text": "26 piece chicken nuggets.",
+      "seconds": 2.07
+    },
+    "samantha/tl-PH/en-020": {
+      "text": "Chicken Joy",
+      "seconds": 1.05
+    },
+    "samantha/auto/en-001": {
+      "text": "I would like one Jamburger, please.",
+      "seconds": 2.03
+    },
+    "samantha/auto/en-002": {
+      "text": "Two piece spicy chicken joy with large pineapple juice.",
+      "seconds": 3.47
+    },
+    "samantha/auto/en-003": {
+      "text": "3 jolly spaghetti.",
+      "seconds": 1.56
+    },
+    "samantha/auto/en-004": {
+      "text": "One chocolate sundae and one cookies and cream sundae.",
+      "seconds": 3.16
+    },
+    "samantha/auto/en-005": {
+      "text": "Two large jolly crispy fries.",
+      "seconds": 2.18
+    },
+    "samantha/auto/en-006": {
+      "text": "Make that 3 hamburgers.",
+      "seconds": 1.72
+    },
+    "samantha/auto/en-007": {
+      "text": "Give me 4 peach mango pies.",
+      "seconds": 2.22
+    },
+    "samantha/auto/en-008": {
+      "text": "One palabo and an extra rice.",
+      "seconds": 2.28
+    },
+    "samantha/auto/en-009": {
+      "text": "2 Sprite regular",
+      "seconds": 1.46
+    },
+    "samantha/auto/en-010": {
+      "text": "One large iced tea.",
+      "seconds": 1.51
+    },
+    "samantha/auto/en-011": {
+      "text": "Jam burger with no onions",
+      "seconds": 1.7
+    },
+    "samantha/auto/en-012": {
+      "text": "Jolly spaghetti without cheese.",
+      "seconds": 2.07
+    },
+    "samantha/auto/en-013": {
+      "text": "Remove the hamburger",
+      "seconds": 1.39
+    },
+    "samantha/auto/en-014": {
+      "text": "Add 2 extra rice and 1 extra chicken joy gravy.",
+      "seconds": 3.29
+    },
+    "samantha/auto/en-015": {
+      "text": "One cheesy hamburger and one bacon cheesy hamburger.",
+      "seconds": 3.24
+    },
+    "samantha/auto/en-016": {
+      "text": "2 mango jelly sundaes.",
+      "seconds": 1.93
+    },
+    "samantha/auto/en-017": {
+      "text": "1 medium Coke Zero.",
+      "seconds": 1.73
+    },
+    "samantha/auto/en-018": {
+      "text": "I will take 11 piece chicken, Joy.",
+      "seconds": 2.39
+    },
+    "samantha/auto/en-019": {
+      "text": "2 6-piece chicken nuggets.",
+      "seconds": 2.07
+    },
+    "samantha/auto/en-020": {
+      "text": "Chicken Joy",
+      "seconds": 1.05
+    }
+  },
+  "transcribeSeconds": 200.91
+}

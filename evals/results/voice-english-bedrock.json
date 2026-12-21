@@ -1,0 +1,705 @@
+{
+  "generatedAt": "2026-12-21T11:28:39.265664+00:00",
+  "agent": "bedrock-nova",
+  "transcribeSeconds": 116.01,
+  "transcribeEstimatedUsd": 0.046,
+  "usage": {
+    "model": "global.amazon.nova-2-lite-v1:0",
+    "converseCalls": 115,
+    "errors": 0,
+    "inputTokens": 425530,
+    "outputTokens": 4806,
+    "estimatedUsd": 0.1536,
+    "latencyP50Sec": 0.8,
+    "latencyP95Sec": 1.33
+  },
+  "gates": {
+    "meanWer": 0.65,
+    "cartMatch": 0.35
+  },
+  "configs": [
+    {
+      "voice": "samantha",
+      "lang": "en-US",
+      "cases": 20,
+      "meanWer": 0.2455,
+      "exactTranscript": 0.45,
+      "rows": [
+        {
+          "id": "en-001",
+          "reference": "I would like one Yumburger please",
+          "hypothesis": "I would like one Jamburger, please.",
+          "wer": 0.1667,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "en-002",
+          "reference": "two piece spicy chickenjoy with large pineapple juice",
+          "hypothesis": "Two piece spicy chicken joy with large pineapple juice.",
+          "wer": 0.25,
+          "cartMatch": true,
+          "actual": [
+            [
+              "2-pc-chickenjoy",
+              1,
+              ""
+            ],
+            [
+              "pineapple-juice",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-003",
+          "reference": "three Jolly Spaghetti",
+          "hypothesis": "3 jolly spaghetti.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              3,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-004",
+          "reference": "one chocolate sundae and one cookies and cream sundae",
+          "hypothesis": "One chocolate sundae and one cookies and cream sundae.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ],
+            [
+              "cookies-and-cream-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-005",
+          "reference": "two large Jolly Crispy Fries",
+          "hypothesis": "Two large jolly crispy fries.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-crispy-fries-large",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-006",
+          "reference": "make that three Yumburgers",
+          "hypothesis": "Make that 3 hamburgers.",
+          "wer": 0.25,
+          "cartMatch": true,
+          "actual": [
+            [
+              "yumburger",
+              3,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-007",
+          "reference": "give me four Peach Mango Pies",
+          "hypothesis": "Give me 4 peach mango pies.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "peach-mango-pie",
+              4,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-008",
+          "reference": "one Palabok and an extra rice",
+          "hypothesis": "One palabo and an extra rice.",
+          "wer": 0.1667,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "en-009",
+          "reference": "two Sprite regular",
+          "hypothesis": "2 Sprite regular",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "sprite",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-010",
+          "reference": "one large Iced Tea",
+          "hypothesis": "One large iced tea.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "iced-tea",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-011",
+          "reference": "Yumburger with no onions",
+          "hypothesis": "Jam burger with no onions",
+          "wer": 0.5,
+          "cartMatch": true,
+          "actual": [
+            [
+              "yumburger",
+              1,
+              "no onions"
+            ]
+          ]
+        },
+        {
+          "id": "en-012",
+          "reference": "Jolly Spaghetti without cheese",
+          "hypothesis": "Jolly spaghetti without cheese.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              "no cheese"
+            ]
+          ]
+        },
+        {
+          "id": "en-013",
+          "reference": "remove the Yumburger",
+          "hypothesis": "Remove the hamburger",
+          "wer": 0.3333,
+          "cartMatch": true,
+          "actual": []
+        },
+        {
+          "id": "en-014",
+          "reference": "add two extra rice and one extra chickenjoy gravy",
+          "hypothesis": "Add 2 extra rice and 1 extra chicken joy gravy.",
+          "wer": 0.2222,
+          "cartMatch": true,
+          "actual": [
+            [
+              "extra-chickenjoy-gravy",
+              1,
+              ""
+            ],
+            [
+              "extra-rice",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-015",
+          "reference": "one Cheesy Yumburger and one Bacon Cheesy Yumburger",
+          "hypothesis": "One cheesy hamburger and one bacon cheesy hamburger.",
+          "wer": 0.25,
+          "cartMatch": true,
+          "actual": [
+            [
+              "bacon-cheesy-yumburger",
+              1,
+              ""
+            ],
+            [
+              "cheesy-yumburger",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-016",
+          "reference": "two Mango Jelly Sundaes",
+          "hypothesis": "2 mango jelly sundaes.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "mango-jelly-sundae",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-017",
+          "reference": "one medium Coke Zero",
+          "hypothesis": "1 medium Coke Zero.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "coke-zero",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-018",
+          "reference": "I will take one one piece Chickenjoy",
+          "hypothesis": "I will take 11 piece chicken, Joy.",
+          "wer": 0.5714,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "en-019",
+          "reference": "two six piece Chicken Nuggets",
+          "hypothesis": "2 6-piece chicken nuggets.",
+          "wer": 0.2,
+          "cartMatch": true,
+          "actual": [
+            [
+              "6-pc-chicken-nuggets",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-020",
+          "reference": "Chickenjoy",
+          "hypothesis": "Chicken joy.",
+          "wer": 2.0,
+          "cartMatch": true,
+          "actual": []
+        }
+      ],
+      "cartMatch": 0.85
+    },
+    {
+      "voice": "joanna",
+      "lang": "en-US",
+      "cases": 20,
+      "meanWer": 0.258,
+      "exactTranscript": 0.4,
+      "rows": [
+        {
+          "id": "en-001",
+          "reference": "I would like one Yumburger please",
+          "hypothesis": "I would like one hamburger, please.",
+          "wer": 0.1667,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "en-002",
+          "reference": "two piece spicy chickenjoy with large pineapple juice",
+          "hypothesis": "Two piece spicy chicken joy with large pineapple juice.",
+          "wer": 0.25,
+          "cartMatch": true,
+          "actual": [
+            [
+              "2-pc-chickenjoy",
+              1,
+              ""
+            ],
+            [
+              "pineapple-juice",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-003",
+          "reference": "three Jolly Spaghetti",
+          "hypothesis": "3 jelly spaghetti.",
+          "wer": 0.3333,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              3,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-004",
+          "reference": "one chocolate sundae and one cookies and cream sundae",
+          "hypothesis": "One chocolate sundae and one cookies and cream sundae.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ],
+            [
+              "cookies-and-cream-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-005",
+          "reference": "two large Jolly Crispy Fries",
+          "hypothesis": "Two large jolly crispy fries.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-crispy-fries-large",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-006",
+          "reference": "make that three Yumburgers",
+          "hypothesis": "Make that 3 hamburgers.",
+          "wer": 0.25,
+          "cartMatch": true,
+          "actual": [
+            [
+              "yumburger",
+              3,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-007",
+          "reference": "give me four Peach Mango Pies",
+          "hypothesis": "Give me 4 peach mango pies.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "peach-mango-pie",
+              4,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-008",
+          "reference": "one Palabok and an extra rice",
+          "hypothesis": "One pabboet and extra rice.",
+          "wer": 0.3333,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "en-009",
+          "reference": "two Sprite regular",
+          "hypothesis": "2 Sprite regular.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "sprite",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-010",
+          "reference": "one large Iced Tea",
+          "hypothesis": "One large iced tea.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "iced-tea",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-011",
+          "reference": "Yumburger with no onions",
+          "hypothesis": "Hamburger with no onions.",
+          "wer": 0.25,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "en-012",
+          "reference": "Jolly Spaghetti without cheese",
+          "hypothesis": "Jolly spaghetti without cheese.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              "no cheese"
+            ]
+          ]
+        },
+        {
+          "id": "en-013",
+          "reference": "remove the Yumburger",
+          "hypothesis": "Remove the hamburger.",
+          "wer": 0.3333,
+          "cartMatch": true,
+          "actual": []
+        },
+        {
+          "id": "en-014",
+          "reference": "add two extra rice and one extra chickenjoy gravy",
+          "hypothesis": "Add 2 extra rice and 1 extra chicken joint gravy.",
+          "wer": 0.2222,
+          "cartMatch": true,
+          "actual": [
+            [
+              "extra-chickenjoy-gravy",
+              1,
+              ""
+            ],
+            [
+              "extra-rice",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-015",
+          "reference": "one Cheesy Yumburger and one Bacon Cheesy Yumburger",
+          "hypothesis": "One cheesy hamburger and one bacon cheesy hamburger.",
+          "wer": 0.25,
+          "cartMatch": true,
+          "actual": [
+            [
+              "bacon-cheesy-yumburger",
+              1,
+              ""
+            ],
+            [
+              "cheesy-yumburger",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-016",
+          "reference": "two Mango Jelly Sundaes",
+          "hypothesis": "2 mango jelly sundaes.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "mango-jelly-sundae",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-017",
+          "reference": "one medium Coke Zero",
+          "hypothesis": "1 medium Coke Zero.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "coke-zero",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-018",
+          "reference": "I will take one one piece Chickenjoy",
+          "hypothesis": "I will take 11 piece chicken joy.",
+          "wer": 0.5714,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "en-019",
+          "reference": "two six piece Chicken Nuggets",
+          "hypothesis": "2 6-piece chicken nuggets.",
+          "wer": 0.2,
+          "cartMatch": true,
+          "actual": [
+            [
+              "6-pc-chicken-nuggets",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "en-020",
+          "reference": "Chickenjoy",
+          "hypothesis": "Chicken joy",
+          "wer": 2.0,
+          "cartMatch": true,
+          "actual": []
+        }
+      ],
+      "cartMatch": 0.8
+    },
+    {
+      "voice": "matthew",
+      "lang": "en-US",
+      "cases": 20,
+      "meanWer": 0.233,
+      "exactTranscript": 0.45,
+      "rows": [
+        {
+          "id": "en-001",
+          "reference": "I would like one Yumburger please",
+          "hypothesis": "I would like one hamburger, please.",
+          "wer": 0.1667
+        },
+        {
+          "id": "en-002",
+          "reference": "two piece spicy chickenjoy with large pineapple juice",
+          "hypothesis": "Two piece spicy chicken joy with large pineapple juice.",
+          "wer": 0.25
+        },
+        {
+          "id": "en-003",
+          "reference": "three Jolly Spaghetti",
+          "hypothesis": "3 jolly spaghetti",
+          "wer": 0.0
+        },
+        {
+          "id": "en-004",
+          "reference": "one chocolate sundae and one cookies and cream sundae",
+          "hypothesis": "One chocolate sundae and one cookies and cream sundae.",
+          "wer": 0.0
+        },
+        {
+          "id": "en-005",
+          "reference": "two large Jolly Crispy Fries",
+          "hypothesis": "Two large jolly crispy fries.",
+          "wer": 0.0
+        },
+        {
+          "id": "en-006",
+          "reference": "make that three Yumburgers",
+          "hypothesis": "Make that 3 hamburgers.",
+          "wer": 0.25
+        },
+        {
+          "id": "en-007",
+          "reference": "give me four Peach Mango Pies",
+          "hypothesis": "Give me 4 peach mango pies.",
+          "wer": 0.0
+        },
+        {
+          "id": "en-008",
+          "reference": "one Palabok and an extra rice",
+          "hypothesis": "One pabak and an extra rice.",
+          "wer": 0.1667
+        },
+        {
+          "id": "en-009",
+          "reference": "two Sprite regular",
+          "hypothesis": "2 Sprite regular",
+          "wer": 0.0
+        },
+        {
+          "id": "en-010",
+          "reference": "one large Iced Tea",
+          "hypothesis": "One large iced tea.",
+          "wer": 0.0
+        },
+        {
+          "id": "en-011",
+          "reference": "Yumburger with no onions",
+          "hypothesis": "Hamburger with no onions.",
+          "wer": 0.25
+        },
+        {
+          "id": "en-012",
+          "reference": "Jolly Spaghetti without cheese",
+          "hypothesis": "Jolly spaghetti without cheese.",
+          "wer": 0.0
+        },
+        {
+          "id": "en-013",
+          "reference": "remove the Yumburger",
+          "hypothesis": "Remove the hamburger",
+          "wer": 0.3333
+        },
+        {
+          "id": "en-014",
+          "reference": "add two extra rice and one extra chickenjoy gravy",
+          "hypothesis": "Add 2 extra rice and 1 extra chicken joy gravy.",
+          "wer": 0.2222
+        },
+        {
+          "id": "en-015",
+          "reference": "one Cheesy Yumburger and one Bacon Cheesy Yumburger",
+          "hypothesis": "One cheesy hamburger and one bacon cheesy hamburger.",
+          "wer": 0.25
+        },
+        {
+          "id": "en-016",
+          "reference": "two Mango Jelly Sundaes",
+          "hypothesis": "2 mango jelly sundaes.",
+          "wer": 0.0
+        },
+        {
+          "id": "en-017",
+          "reference": "one medium Coke Zero",
+          "hypothesis": "1 medium Coke Zero.",
+          "wer": 0.0
+        },
+        {
+          "id": "en-018",
+          "reference": "I will take one one piece Chickenjoy",
+          "hypothesis": "I will take 11 piece chicken joy.",
+          "wer": 0.5714
+        },
+        {
+          "id": "en-019",
+          "reference": "two six piece Chicken Nuggets",
+          "hypothesis": "2 6-piece chicken nuggets.",
+          "wer": 0.2
+        },
+        {
+          "id": "en-020",
+          "reference": "Chickenjoy",
+          "hypothesis": "Chicken joy",
+          "wer": 2.0
+        }
+      ]
+    }
+  ]
+}

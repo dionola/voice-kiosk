@@ -1,0 +1,20 @@
+{"id": "en-001", "spoken": "I would like one Yumburger please", "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "en-002", "spoken": "two piece spicy chickenjoy with large pineapple juice", "expected": {"items": [{"itemId": "2-pc-chickenjoy", "quantity": 1, "notes": null}, {"itemId": "pineapple-juice", "quantity": 1, "notes": null}], "clarification": false, "altItems": [{"itemId": "2-pc-chickenjoy", "quantity": 1, "notes": null}]}}
+{"id": "en-003", "spoken": "three Jolly Spaghetti", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 3, "notes": null}], "clarification": false}}
+{"id": "en-004", "spoken": "one chocolate sundae and one cookies and cream sundae", "expected": {"items": [{"itemId": "chocolate-sundae", "quantity": 1, "notes": null}, {"itemId": "cookies-and-cream-sundae", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "en-005", "spoken": "two large Jolly Crispy Fries", "expected": {"items": [{"itemId": "jolly-crispy-fries-large", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "en-006", "spoken": "make that three Yumburgers", "expected": {"items": [{"itemId": "yumburger", "quantity": 3, "notes": null}], "clarification": false}, "initial_cart": [{"itemId": "yumburger", "quantity": 1}]}
+{"id": "en-007", "spoken": "give me four Peach Mango Pies", "expected": {"items": [{"itemId": "peach-mango-pie", "quantity": 4, "notes": null}], "clarification": false}}
+{"id": "en-008", "spoken": "one Palabok and an extra rice", "expected": {"items": [{"itemId": "palabok", "quantity": 1, "notes": null}, {"itemId": "extra-rice", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "en-009", "spoken": "two Sprite regular", "expected": {"items": [{"itemId": "sprite", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "en-010", "spoken": "one large Iced Tea", "expected": {"items": [{"itemId": "iced-tea", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "en-011", "spoken": "Yumburger with no onions", "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": "no onions"}], "clarification": false}}
+{"id": "en-012", "spoken": "Jolly Spaghetti without cheese", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 1, "notes": "no cheese"}], "clarification": false}}
+{"id": "en-013", "spoken": "remove the Yumburger", "expected": {"items": [], "clarification": false}, "initial_cart": [{"itemId": "yumburger", "quantity": 1}]}
+{"id": "en-014", "spoken": "add two extra rice and one extra chickenjoy gravy", "expected": {"items": [{"itemId": "extra-rice", "quantity": 2, "notes": null}, {"itemId": "extra-chickenjoy-gravy", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "en-015", "spoken": "one Cheesy Yumburger and one Bacon Cheesy Yumburger", "expected": {"items": [{"itemId": "cheesy-yumburger", "quantity": 1, "notes": null}, {"itemId": "bacon-cheesy-yumburger", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "en-016", "spoken": "two Mango Jelly Sundaes", "expected": {"items": [{"itemId": "mango-jelly-sundae", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "en-017", "spoken": "one medium Coke Zero", "expected": {"items": [{"itemId": "coke-zero", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "en-018", "spoken": "I will take one one piece Chickenjoy", "expected": {"items": [{"itemId": "1-pc-chickenjoy", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "en-019", "spoken": "two six piece Chicken Nuggets", "expected": {"items": [{"itemId": "6-pc-chicken-nuggets", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "en-020", "spoken": "Chickenjoy", "expected": {"items": [], "clarification": true}}

@@ -95,3 +95,36 @@ def test_streaming_wrapper_chunks_audio_and_joins_final_segments(  # noqa: C901 
     assert text == "two chickenjoy and fries"
     assert sent == [voice.CHUNK, voice.CHUNK, 10]
     assert ended == [True]
+
+
+def test_auto_language_uses_transcribe_language_identification(  # noqa: C901 - nested fakes
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen: dict[str, Any] = {}
+
+    class Input:
+        async def send_audio_event(self, audio_chunk: bytes) -> None:
+            return None
+
+        async def end_stream(self) -> None:
+            return None
+
+    class FakeHandler(voice._Collect):
+        async def handle_events(self) -> None:
+            return None
+
+    class FakeClient:
+        def __init__(self, region: str) -> None:
+            pass
+
+        async def start_stream_transcription(self, **kwargs: Any) -> SimpleNamespace:
+            seen.update(kwargs)
+            return SimpleNamespace(input_stream=Input(), output_stream=SimpleNamespace())
+
+    monkeypatch.setattr(voice, "TranscribeStreamingClient", FakeClient)
+    monkeypatch.setattr(voice, "_Collect", FakeHandler)
+    asyncio.run(voice._transcribe(b"\x00" * 100, "auto", "ap-southeast-1"))
+
+    assert seen["identify_language"] is True
+    assert seen["language_code"] is None
+    assert seen["language_options"] == ["en-US", "tl-PH"]

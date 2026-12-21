@@ -35,9 +35,12 @@ from typing import Any
 import harness
 from harness import ROOT, canonical, run_utterance, services
 
-CASES = ROOT / "evals" / "voice" / "real_cases.jsonl"
-AUDIO = ROOT / "evals" / "voice" / "audio"  # generated, not committed
-TRANSCRIPTS = ROOT / "evals" / "voice" / "real_transcripts.json"
+ENGLISH = "--english" in sys.argv  # US English voices reading plain English orders
+if ENGLISH:
+    sys.argv.remove("--english")
+CASES = ROOT / "evals" / "voice" / ("english_cases.jsonl" if ENGLISH else "real_cases.jsonl")
+AUDIO = ROOT / "evals" / "voice" / ("audio-en" if ENGLISH else "audio")  # generated, not committed
+TRANSCRIPTS = ROOT / "evals" / "voice" / ("english_transcripts.json" if ENGLISH else "real_transcripts.json")
 RESULTS = ROOT / "evals" / "results"
 REGION = os.environ.get("EVAL_REGION", "ap-southeast-1")
 # (voice id, engine, [transcribe languages])
@@ -46,6 +49,12 @@ VOICES: dict[str, dict[str, Any]] = {
     "samantha": {"engine": "say", "say": "Samantha", "langs": ["tl-PH", "en-US"]},
     "kajal": {"engine": "polly", "polly": "Kajal", "langs": ["tl-PH", "en-US"]},
 }
+if ENGLISH:
+    VOICES = {
+        "samantha": {"engine": "say", "say": "Samantha", "langs": ["en-US", "tl-PH", "auto"]},
+        "joanna": {"engine": "polly", "polly": "Joanna", "langs": ["en-US"]},
+        "matthew": {"engine": "polly", "polly": "Matthew", "langs": ["en-US"]},
+    }
 # Configurations the real agent (Nova) is run on; the rest are scored for WER only to bound cost.
 AGENT_CONFIGS = [
     ("damayanti", "tl-PH"),
@@ -53,6 +62,8 @@ AGENT_CONFIGS = [
     ("samantha", "en-US"),
     ("kajal", "en-US"),
 ]
+if ENGLISH:
+    AGENT_CONFIGS = [("samantha", "en-US"), ("joanna", "en-US")]
 GATES = {"meanWer": 0.65, "cartMatch": 0.35}  # regression floors measured on synthetic speech
 
 NUMBERS = {
@@ -177,7 +188,9 @@ def _score_config(
                 )
                 expected = canonical(case["expected"]["items"])
                 want_clarify = bool(case["expected"]["clarification"])
-                match = actual == expected and (clarified or not want_clarify)
+                alt = case["expected"].get("altItems")
+                same = actual == expected or (alt is not None and actual == canonical(alt))
+                match = same and (clarified or not want_clarify)
                 row.update(cartMatch=match, actual=actual)
             rows.append(row)
     finally:
@@ -214,7 +227,8 @@ def score() -> int:
         "gates": GATES,
         "configs": configs,
     }
-    name = "voice-real-bedrock.json" if live else "voice-real-offline.json"
+    prefix = "voice-english" if ENGLISH else "voice-real"
+    name = f"{prefix}-bedrock.json" if live else f"{prefix}-offline.json"
     (RESULTS / name).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"{'voice':10s} {'lang':6s} {'n':>3s} {'meanWER':>8s} {'exact':>6s} {'cart':>6s}")
     failed = False
