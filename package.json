@@ -14,6 +14,7 @@
     "test": "pnpm --filter web test",
     "coverage": "pnpm --filter web coverage",
     "e2e": "playwright test",
+    "e2e:live": "playwright test -c playwright.live.config.ts",
     "infra:synth": "pnpm --filter infra synth",
     "infra:test": "pnpm --filter infra test",
     "conventional:dev": "pnpm --filter conventional dev",

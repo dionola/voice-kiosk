@@ -83,6 +83,82 @@ but the task-success rule counted any decline message ("couldn't find") as a fai
 was expected. Declining an out-of-menu item is the right behaviour, and a wrongly unrecognised in-menu item
 already fails the cart match, so that clause was removed (task success 0.967 to 1.00). No expectation was changed.
 
+## Real-audio voice evals (Amazon Transcribe streaming, synthetic speech)
+
+`evals/run_voice_real.py` takes 30 ordering utterances (the 14 existing voice cases plus 16 variants:
+Taglish, English, notes, multi-item, remove, ambiguous), synthesizes them with a real TTS, converts to
+16 kHz mono PCM (exactly what the kiosk posts), sends them through the same `_transcribe` function the
+`/v1/voice/transcribe` route uses, and feeds the transcripts to the agent. Reference text is what the TTS
+was told to say; WER is computed after folding number words (`isang`/`one`/`1`) and `pc`/`piece`.
+Audio is generated (about 5 MB, git-ignored); the real Transcribe output is committed in
+`evals/voice/real_transcripts.json`, so scoring is reproducible and free: `uv run python ../evals/run_voice_real.py score`.
+
+Voices: macOS `say` Damayanti (Indonesian, used because Tagalog spelling is close to phonetic
+Indonesian/Malay; there is no Filipino voice on macOS or Polly), macOS Samantha (US English), and Polly
+neural Kajal (en-IN). All three are synthetic, clean, studio-quiet, single-speaker audio.
+
+| Voice | Transcribe language | Mean WER | Exact transcript | Cart match, Nova 2 Lite | Cart match, offline planner |
+| --- | --- | --- | --- | --- | --- |
+| Damayanti (id-ID voice) | tl-PH | 0.470 | 7/30 | 0.533 (16/30) | 0.233 |
+| Damayanti | en-US | 0.766 | 3/30 | not run | not run |
+| Samantha (en-US) | tl-PH | 0.568 | 9/30 | 0.433 (13/30) | 0.300 |
+| Samantha | en-US | 0.622 | 9/30 | 0.400 (12/30) | 0.300 |
+| Kajal (Polly, en-IN) | tl-PH | 0.562 | 8/30 | not run | not run |
+| Kajal | en-US | 0.621 | 8/30 | 0.467 (14/30) | 0.267 |
+
+What this says, honestly:
+
+- On the same intents, the agent scores 1.00 on typed text and 0.93 on simulated-ASR text, so the drop to
+  0.40 to 0.53 end to end comes from speech recognition, not from the agent.
+- The recurring ASR errors are brand and menu words and number words: "yumburger" becomes "yung burger" or
+  "Jamburger", "tatlong" becomes "Tales", "peach mango" becomes "pitch mango", and "coke regular" loses
+  "coke". Taglish code switching is hard for both the `tl-PH` and `en-US` models.
+- `tl-PH` was better than `en-US` for the Indonesian-voiced Taglish, and the two were comparable for
+  English voices. `en-PH` does not exist in Transcribe streaming; the API listed it and would have returned a
+  500, so it was removed from the allowed languages.
+- Synthetic speech is not real human Taglish: no accent variety, no background noise, no code-switching
+  prosody. Real kiosk accuracy will be different and must be measured with recordings (`TODO.md`).
+- Gates (`run_voice_real.py`, live agent only) are regression floors, not goals: mean WER <= 0.65 and cart
+  match >= 0.35 per configuration.
+
+Cost of the run: Transcribe 329.6 s of audio (about $0.13 at $0.024/min), Polly 672 neural characters
+(about $0.01), Nova 2 Lite 337 Converse calls and 1.15 M input tokens (about $0.42 estimated at list price).
+Total about $0.56. Results: `evals/results/voice-real-bedrock.json` (Nova) and `voice-real-offline.json`.
+
+## Frontend unit tests
+
+`apps/web/test` (vitest, jsdom, Testing Library) now has 80 tests. New in this pass: `kiosk-ui.test.tsx`
+(menu grid filtering and search, customizer required/default/multi-select groups and pricing, voice overlay
+idle/listening/processing/confirm/error states with a mocked `VoiceApi`, countdown auto-confirm),
+`voice-capture.test.ts` (microphone capture with mocked `getUserMedia`, `AudioContext` and `fetch`:
+silence, 16 kHz PCM size, denied microphone, 429, empty transcript, cancel), `qr-payment.test.tsx` (QR
+display, paid detection by polling, demo pay, hosted Stripe/PayMongo checkout with server-side verify) and
+`admin-reports.test.tsx` (report totals, payment split, items, CSV export, empty and error states; admin
+availability toggle, archive with confirm, create, edit and modifier-group save, errors). Coverage gate
+(global 90% lines/statements/functions, 85% branches) over the listed files: 97.3% lines, 94.7%
+statements, 97.1% functions, 85.9% branches.
+
+## Live smoke tests
+
+`e2e-live/smoke.spec.ts` with `playwright.live.config.ts` (`BASE_URL=... pnpm e2e:live`; default is the
+CloudFront URL) and `.github/workflows/smoke-live.yml` (manual and weekly, not part of CI). Seven checks:
+kiosk loads and at least four menu images render, menu API, add an item through the UI and place the order,
+text order through the chat agent, QR pay page marks an order paid and the order shows on the board after the
+kitchen starts it, cashier sign-in and POS, voice route reachable (and rejects unsupported languages).
+Staff credentials come from `SMOKE_*` environment variables or repository secrets (the documented demo
+accounts). Unpaid test orders are cancelled and the paid one is completed afterwards. Last run against the
+live site on 2026-12-21: 7 passed (52 s).
+
+## Payment providers
+
+`mock` (default demo QR), `stripe` and `paymongo` hosted checkout are selectable at runtime (`PAYMENT_PROVIDER`
+or SSM parameters under `/kiosk/payments`). Request shapes, paid detection, webhook signature checks (including
+stale and wrong-signature rejection) and refunds are unit tested against a fake HTTP layer
+(`backend/tests/unit/test_payment_providers.py`, `backend/tests/handlers/test_payments_gateway_api.py`).
+They have NOT been exercised against the real Stripe or PayMongo test APIs: no working test key was
+available (the Stripe key found in an old env file was a placeholder, and no PayMongo key exists), so the shapes
+follow the providers' documentation and need a first run with real test keys.
+
 ## Security and supply chain
 
 | Gate | Command | Result |
@@ -135,11 +211,10 @@ header through `/v1/agent/chat` and `/v1/voice/transcribe`. Limits are switched 
 
 ## Known gaps
 
-- Real-model eval scores are from single runs (see above). Voice evals use simulated ASR text, not audio, so Transcribe accuracy is unmeasured.
+- Real-model eval scores are from single runs (see above). The real-audio voice eval uses synthetic speech (macOS and Polly voices), not recordings of people, so it is a lower-bound proxy for Taglish accuracy; no real-device microphone test has been done (see `TODO.md`).
 - There are no browser end-to-end tests for the serverless track; Playwright covers the Postgres (conventional) track.
 - Anonymous cost-abuse is bounded, not prevented: per-IP and daily caps in the app plus a budget action (`SECURITY.md`). A caller who bypasses CloudFront can pick their own IP bucket; the daily cap and the budget action still apply. The budget action has not been triggered for real (it would need $9 of spend); it is verified by `describe-budget-actions-for-budget` and the CDK test only.
-- Frontend coverage covers `packages/ui` and the core logic files listed above; the remaining feature-package
-  components (menu grid, customizer, voice overlay, payment modals, reports, admin screens) have no unit tests.
+- Frontend unit tests now cover the menu grid, customizer, voice overlay, microphone capture, QR/hosted payment modal, admin and reports screens (see "Frontend unit tests"). Not unit tested: the POS shell, kitchen display, staff/shift/audit admin screens, and `KioskApp` orchestration (covered only by the live smoke suite).
 - Dev-only deprecation warnings remain (`eslint` 9.36, `@testing-library/jest-dom`, `@esbuild-kit`).
 - The CloudFormation stack is still named `Dionola-Kiosk` in the deployed account; renaming it needs a
   redeploy, so the runbook keeps the real name.

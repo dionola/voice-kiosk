@@ -59,13 +59,30 @@ Transcribe streaming costs about $0.024 per audio minute, so an order is about $
 Verified with a real capture stream (Chromium fake audio device playing a recording): audio -> Transcribe ->
 agent -> preview -> cart with the same result as typed input.
 
-## QR payment
+## Payment providers (mock, Stripe, PayMongo)
 
-The QR encodes `https://<site>/pay/?order=...&intent=...`. Scanning it on a phone opens a pay page; tapping Pay
-marks the order paid and the POS screen closes the QR and updates on its own. The intent id is an HMAC of the
-order id, so a link cannot be forged for another order. It is a demo provider: no real money moves. Real GCash and
-Maya settlement needs a PayMongo (QR Ph) merchant account and keys; the provider boundary is
-`backend/src/kiosk/domain/payments_qr.py`.
+The default is `mock`: the QR opens the demo pay page on this site and no money moves
+(`backend/src/kiosk/domain/payments_qr.py`). `stripe` and `paymongo` use the provider's hosted checkout page (GCash,
+Maya and card for PayMongo; card for Stripe), so the kiosk never touches card or wallet data. Paid status is only
+trusted from the provider: the return page calls `GET /v1/orders/{id}/payments/verify` (server asks the provider), and
+the provider webhook `POST /v1/payments/webhook/{stripe|paymongo}` is accepted only with a valid signature.
+Refunding a paid order in the POS also refunds it at the provider.
+
+Switching needs no redeploy. The Lambda reads these SSM parameters (cached 60 s) and falls back to the environment
+variables of the same name (`PAYMENT_PROVIDER`, `STRIPE_SECRET_KEY`, ...):
+
+```bash
+P=/kiosk/payments
+aws ssm put-parameter --name $P/provider --type String --overwrite --value paymongo   # mock | stripe | paymongo
+aws ssm put-parameter --name $P/paymongo_secret_key --type SecureString --overwrite --value sk_test_...
+aws ssm put-parameter --name $P/paymongo_webhook_secret --type SecureString --overwrite --value whsk_...
+# stripe: stripe_secret_key (sk_test_...), stripe_webhook_secret (whsec_...)
+```
+
+Webhook URLs to register in the provider dashboards: `https://<site>/v1/payments/webhook/paymongo` (event
+`checkout_session.payment.paid`) and `https://<site>/v1/payments/webhook/stripe` (`checkout.session.completed`).
+Test keys work immediately (PayMongo and Stripe sandboxes, no money moves). PayMongo **live** settlement needs
+business activation; see `TODO.md`.
 
 ## Cost
 

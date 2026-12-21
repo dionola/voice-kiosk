@@ -33,3 +33,11 @@ and nightly, with a budget guard. Fork PRs run deterministic tests, not live Bed
 
 The baseline (v1) result is frozen and committed because the old model/API may not be reproducible
 forever. The v1 runner is kept for provenance and can be re-run with an OpenAI key.
+
+## Real-audio voice eval
+
+`run_voice_real.py` (synth, transcribe, score) runs synthetic speech through Amazon Transcribe streaming and
+the agent; see "Real-audio voice evals" in `docs/QUALITY.md` for results and limits. Cases are in
+`voice/real_cases.jsonl`, the committed real ASR output in `voice/real_transcripts.json`. Generated audio goes
+to `voice/audio/` (git-ignored, ~5 MB; the clips are not committed because macOS voices cannot be reproduced
+in CI).

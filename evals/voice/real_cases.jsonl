@@ -1,0 +1,30 @@
+{"id": "real-001", "spoken": "isang yumburger", "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-002", "spoken": "dalawang yumburger", "expected": {"items": [{"itemId": "yumburger", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "real-003", "spoken": "jolly spaghetti", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-004", "spoken": "palabok", "expected": {"items": [{"itemId": "palabok", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-005", "spoken": "extra rice", "expected": {"items": [{"itemId": "extra-rice", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-006", "spoken": "coke regular", "expected": {"items": [{"itemId": "coke", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-007", "spoken": "chocolate sundae", "expected": {"items": [{"itemId": "chocolate-sundae", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-008", "spoken": "peach mango pie", "expected": {"items": [{"itemId": "peach-mango-pie", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-009", "spoken": "dalawang one piece chickenjoy", "expected": {"items": [{"itemId": "1-pc-chickenjoy", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "real-010", "spoken": "tatlong jolly spaghetti po", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 3, "notes": null}], "clarification": false}}
+{"id": "real-011", "spoken": "dalawang coke medium lang", "expected": {"items": [{"itemId": "coke", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "real-012", "spoken": "jolly crispy fries medium po", "expected": {"items": [{"itemId": "jolly-crispy-fries-medium", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-013", "spoken": "dalawang chickenjoy", "expected": {"items": [], "clarification": true}}
+{"id": "real-014", "spoken": "isang spag", "expected": {"items": [], "clarification": true}}
+{"id": "real-015", "spoken": "paorder po ng isang cheesy yumburger", "expected": {"items": [{"itemId": "cheesy-yumburger", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-016", "spoken": "gusto ko ng dalawang palabok", "expected": {"items": [{"itemId": "palabok", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "real-017", "spoken": "yumburger walang sibuyas", "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": "no onions"}], "clarification": false}}
+{"id": "real-018", "spoken": "jolly spaghetti walang cheese", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 1, "notes": "no cheese"}], "clarification": false}}
+{"id": "real-019", "spoken": "dalawang yumburger tapos isang jolly spaghetti", "expected": {"items": [{"itemId": "yumburger", "quantity": 2, "notes": null}, {"itemId": "jolly-spaghetti", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-020", "spoken": "palabok at coke regular", "expected": {"items": [{"itemId": "palabok", "quantity": 1, "notes": null}, {"itemId": "coke", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-021", "spoken": "tatlong peach mango pie", "expected": {"items": [{"itemId": "peach-mango-pie", "quantity": 3, "notes": null}], "clarification": false}}
+{"id": "real-022", "spoken": "isang chocolate sundae po", "expected": {"items": [{"itemId": "chocolate-sundae", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-023", "spoken": "dalawang sprite regular", "expected": {"items": [{"itemId": "sprite", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "real-024", "spoken": "isang iced tea regular", "expected": {"items": [{"itemId": "iced-tea", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-025", "spoken": "two coke zero regular", "expected": {"items": [{"itemId": "coke-zero", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "real-026", "spoken": "can I get one jolly spaghetti", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-027", "spoken": "I will have a yumburger and a chocolate sundae", "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": null}, {"itemId": "chocolate-sundae", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "real-028", "spoken": "three extra rice please", "expected": {"items": [{"itemId": "extra-rice", "quantity": 3, "notes": null}], "clarification": false}}
+{"id": "real-029", "spoken": "tanggalin ang yumburger", "expected": {"items": [], "clarification": false}, "initial_cart": [{"itemId": "yumburger", "quantity": 1}]}
+{"id": "real-030", "spoken": "burger", "expected": {"items": [], "clarification": true}}

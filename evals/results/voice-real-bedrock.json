@@ -1,0 +1,1889 @@
+{
+  "generatedAt": "2026-12-21T11:06:44.864115+00:00",
+  "agent": "bedrock-nova",
+  "transcribeSeconds": 329.61,
+  "transcribeEstimatedUsd": 0.132,
+  "usage": {
+    "model": "global.amazon.nova-2-lite-v1:0",
+    "converseCalls": 337,
+    "errors": 0,
+    "inputTokens": 1150897,
+    "outputTokens": 12849,
+    "estimatedUsd": 0.4151,
+    "latencyP50Sec": 0.8,
+    "latencyP95Sec": 1.43
+  },
+  "gates": {
+    "meanWer": 0.65,
+    "cartMatch": 0.35
+  },
+  "configs": [
+    {
+      "voice": "damayanti",
+      "lang": "tl-PH",
+      "cases": 30,
+      "meanWer": 0.47,
+      "exactTranscript": 0.2333,
+      "rows": [
+        {
+          "id": "real-001",
+          "reference": "isang yumburger",
+          "hypothesis": "isang yung burger",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-002",
+          "reference": "dalawang yumburger",
+          "hypothesis": "dalawang yung burger",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-003",
+          "reference": "jolly spaghetti",
+          "hypothesis": "Chy spaghetti",
+          "wer": 0.5,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-004",
+          "reference": "palabok",
+          "hypothesis": "palabok",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "palabok",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-005",
+          "reference": "extra rice",
+          "hypothesis": "extra rice",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "extra-rice",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-006",
+          "reference": "coke regular",
+          "hypothesis": "regular",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-007",
+          "reference": "chocolate sundae",
+          "hypothesis": "chocolate sunda eh",
+          "wer": 1.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-008",
+          "reference": "peach mango pie",
+          "hypothesis": "May",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-009",
+          "reference": "dalawang one piece chickenjoy",
+          "hypothesis": "dalawang one piece chickenjoy.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "1-pc-chickenjoy",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-010",
+          "reference": "tatlong jolly spaghetti po",
+          "hypothesis": "Tales pagkatipo.",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-011",
+          "reference": "dalawang coke medium lang",
+          "hypothesis": "2 cocmum leng",
+          "wer": 0.75,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-012",
+          "reference": "jolly crispy fries medium po",
+          "hypothesis": "crispy fries me po",
+          "wer": 0.4,
+          "cartMatch": false,
+          "actual": [
+            [
+              "jolly-crispy-fries-regular",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-013",
+          "reference": "dalawang chickenjoy",
+          "hypothesis": "dalawang Chickenjoy",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": []
+        },
+        {
+          "id": "real-014",
+          "reference": "isang spag",
+          "hypothesis": "spa",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-015",
+          "reference": "paorder po ng isang cheesy yumburger",
+          "hypothesis": "mayorder po ang isang burger",
+          "wer": 0.6667,
+          "cartMatch": false,
+          "actual": [
+            [
+              "yumburger",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-016",
+          "reference": "gusto ko ng dalawang palabok",
+          "hypothesis": "gusto ko ang dalawang palabok",
+          "wer": 0.2,
+          "cartMatch": true,
+          "actual": [
+            [
+              "palabok",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-017",
+          "reference": "yumburger walang sibuyas",
+          "hypothesis": "yung burger walang sibuyas",
+          "wer": 0.6667,
+          "cartMatch": true,
+          "actual": [
+            [
+              "yumburger",
+              1,
+              "no onions"
+            ]
+          ]
+        },
+        {
+          "id": "real-018",
+          "reference": "jolly spaghetti walang cheese",
+          "hypothesis": "pag walang cheese",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-019",
+          "reference": "dalawang yumburger tapos isang jolly spaghetti",
+          "hypothesis": "dalawang yung burger tapos isang spaghetti.",
+          "wer": 0.5,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ],
+            [
+              "yumburger",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-020",
+          "reference": "palabok at coke regular",
+          "hypothesis": "palabok at conregular",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": [
+            [
+              "palabok",
+              1,
+              "conregular"
+            ]
+          ]
+        },
+        {
+          "id": "real-021",
+          "reference": "tatlong peach mango pie",
+          "hypothesis": "3 pitch mango pie.",
+          "wer": 0.25,
+          "cartMatch": false,
+          "actual": [
+            [
+              "peach-mango-3-pies-to-go",
+              3,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-022",
+          "reference": "isang chocolate sundae po",
+          "hypothesis": "isang chocolate Sundaepo",
+          "wer": 0.5,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-023",
+          "reference": "dalawang sprite regular",
+          "hypothesis": "2 Sprite regular.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "sprite",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-024",
+          "reference": "isang iced tea regular",
+          "hypothesis": "isang e regular",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-025",
+          "reference": "two coke zero regular",
+          "hypothesis": "2.0 regular.",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": [
+            [
+              "2-pc-burger-steak",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-026",
+          "reference": "can I get one jolly spaghetti",
+          "hypothesis": "Can I get one chali spaghetti",
+          "wer": 0.1667,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-027",
+          "reference": "I will have a yumburger and a chocolate sundae",
+          "hypothesis": "I will have a burger and a chocolate sunda eh",
+          "wer": 0.3333,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ],
+            [
+              "yumburger",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-028",
+          "reference": "three extra rice please",
+          "hypothesis": "3 extra rice please.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "extra-rice",
+              3,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-029",
+          "reference": "tanggalin ang yumburger",
+          "hypothesis": "tanggalin ang yung burger",
+          "wer": 0.6667,
+          "cartMatch": true,
+          "actual": []
+        },
+        {
+          "id": "real-030",
+          "reference": "burger",
+          "hypothesis": "burger",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": []
+        }
+      ],
+      "cartMatch": 0.5333
+    },
+    {
+      "voice": "damayanti",
+      "lang": "en-US",
+      "cases": 30,
+      "meanWer": 0.7665,
+      "exactTranscript": 0.1,
+      "rows": [
+        {
+          "id": "real-001",
+          "reference": "isang yumburger",
+          "hypothesis": "Kiang Jumburger.",
+          "wer": 1.0
+        },
+        {
+          "id": "real-002",
+          "reference": "dalawang yumburger",
+          "hypothesis": "Dea Wang Ymburger.",
+          "wer": 1.5
+        },
+        {
+          "id": "real-003",
+          "reference": "jolly spaghetti",
+          "hypothesis": "Charlie spaghetti.",
+          "wer": 0.5
+        },
+        {
+          "id": "real-004",
+          "reference": "palabok",
+          "hypothesis": "Palabo.",
+          "wer": 1.0
+        },
+        {
+          "id": "real-005",
+          "reference": "extra rice",
+          "hypothesis": "Extra rice.",
+          "wer": 0.0
+        },
+        {
+          "id": "real-006",
+          "reference": "coke regular",
+          "hypothesis": "Gore.",
+          "wer": 1.0
+        },
+        {
+          "id": "real-007",
+          "reference": "chocolate sundae",
+          "hypothesis": "Chocolate sunday.",
+          "wer": 0.5
+        },
+        {
+          "id": "real-008",
+          "reference": "peach mango pie",
+          "hypothesis": "Shimanoi.",
+          "wer": 1.0
+        },
+        {
+          "id": "real-009",
+          "reference": "dalawang one piece chickenjoy",
+          "hypothesis": "Delawang One Piece Chie Joy.",
+          "wer": 0.75
+        },
+        {
+          "id": "real-010",
+          "reference": "tatlong jolly spaghetti po",
+          "hypothesis": "That long Chali spaghetti.",
+          "wer": 1.0
+        },
+        {
+          "id": "real-011",
+          "reference": "dalawang coke medium lang",
+          "hypothesis": "Delaw medium length.",
+          "wer": 0.75
+        },
+        {
+          "id": "real-012",
+          "reference": "jolly crispy fries medium po",
+          "hypothesis": "Charlie Crispi Frias Miapo.",
+          "wer": 1.0
+        },
+        {
+          "id": "real-013",
+          "reference": "dalawang chickenjoy",
+          "hypothesis": "Delawang Chijoyi.",
+          "wer": 1.0
+        },
+        {
+          "id": "real-014",
+          "reference": "isang spag",
+          "hypothesis": "He sangs back",
+          "wer": 1.5
+        },
+        {
+          "id": "real-015",
+          "reference": "paorder po ng isang cheesy yumburger",
+          "hypothesis": "Isburger.",
+          "wer": 1.0
+        },
+        {
+          "id": "real-016",
+          "reference": "gusto ko ng dalawang palabok",
+          "hypothesis": "Gusto Go and Delawang Palabo.",
+          "wer": 0.8
+        },
+        {
+          "id": "real-017",
+          "reference": "yumburger walang sibuyas",
+          "hypothesis": "Jumburger Wallang sibuyas.",
+          "wer": 0.6667
+        },
+        {
+          "id": "real-018",
+          "reference": "jolly spaghetti walang cheese",
+          "hypothesis": "Charli spaghetti Waang cheese.",
+          "wer": 0.5
+        },
+        {
+          "id": "real-019",
+          "reference": "dalawang yumburger tapos isang jolly spaghetti",
+          "hypothesis": "Delawang Yburgertaposi sang Chali spaghetti.",
+          "wer": 0.8333
+        },
+        {
+          "id": "real-020",
+          "reference": "palabok at coke regular",
+          "hypothesis": "Malabo and regular.",
+          "wer": 0.75
+        },
+        {
+          "id": "real-021",
+          "reference": "tatlong peach mango pie",
+          "hypothesis": "That long beach mango pie.",
+          "wer": 0.75
+        },
+        {
+          "id": "real-022",
+          "reference": "isang chocolate sundae po",
+          "hypothesis": "He sang chocolate sunda apple.",
+          "wer": 1.0
+        },
+        {
+          "id": "real-023",
+          "reference": "dalawang sprite regular",
+          "hypothesis": "Della Wong Sprite regular.",
+          "wer": 0.6667
+        },
+        {
+          "id": "real-024",
+          "reference": "isang iced tea regular",
+          "hypothesis": "She sang each at the regular.",
+          "wer": 1.25
+        },
+        {
+          "id": "real-025",
+          "reference": "two coke zero regular",
+          "hypothesis": "2 Coke Zero regular.",
+          "wer": 0.0
+        },
+        {
+          "id": "real-026",
+          "reference": "can I get one jolly spaghetti",
+          "hypothesis": "Can I get one Charli spaghetti?",
+          "wer": 0.1667
+        },
+        {
+          "id": "real-027",
+          "reference": "I will have a yumburger and a chocolate sundae",
+          "hypothesis": "I will have a hamburger and a chocolate sundae.",
+          "wer": 0.1111
+        },
+        {
+          "id": "real-028",
+          "reference": "three extra rice please",
+          "hypothesis": "3 extra rice, please.",
+          "wer": 0.0
+        },
+        {
+          "id": "real-029",
+          "reference": "tanggalin ang yumburger",
+          "hypothesis": "Tangain and Jumburger.",
+          "wer": 1.0
+        },
+        {
+          "id": "real-030",
+          "reference": "burger",
+          "hypothesis": "Berger.",
+          "wer": 1.0
+        }
+      ]
+    },
+    {
+      "voice": "samantha",
+      "lang": "tl-PH",
+      "cases": 30,
+      "meanWer": 0.5676,
+      "exactTranscript": 0.3,
+      "rows": [
+        {
+          "id": "real-001",
+          "reference": "isang yumburger",
+          "hypothesis": "ay sayang yamburger",
+          "wer": 1.5,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-002",
+          "reference": "dalawang yumburger",
+          "hypothesis": "ay ang yamburger",
+          "wer": 1.5,
+          "cartMatch": false,
+          "actual": [
+            [
+              "yumburger",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-003",
+          "reference": "jolly spaghetti",
+          "hypothesis": "Charlie spaghetti",
+          "wer": 0.5,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-004",
+          "reference": "palabok",
+          "hypothesis": "Palibog",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-005",
+          "reference": "extra rice",
+          "hypothesis": "extra rice",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "extra-rice",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-006",
+          "reference": "coke regular",
+          "hypothesis": "coke regular",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "coke",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-007",
+          "reference": "chocolate sundae",
+          "hypothesis": "chocolate sundae",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-008",
+          "reference": "peach mango pie",
+          "hypothesis": "peach mango pie",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "peach-mango-pie",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-009",
+          "reference": "dalawang one piece chickenjoy",
+          "hypothesis": "one piece chicken joy",
+          "wer": 0.75,
+          "cartMatch": false,
+          "actual": [
+            [
+              "1-pc-chickenjoy",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-010",
+          "reference": "tatlong jolly spaghetti po",
+          "hypothesis": "Chadlong jolly spaghetti po",
+          "wer": 0.25,
+          "cartMatch": false,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-011",
+          "reference": "dalawang coke medium lang",
+          "hypothesis": "Coke medium lang",
+          "wer": 0.25,
+          "cartMatch": false,
+          "actual": [
+            [
+              "coke",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-012",
+          "reference": "jolly crispy fries medium po",
+          "hypothesis": "Jolly crispy fries medium po",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-crispy-fries-medium",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-013",
+          "reference": "dalawang chickenjoy",
+          "hypothesis": "ay ang chicken J",
+          "wer": 2.0,
+          "cartMatch": true,
+          "actual": []
+        },
+        {
+          "id": "real-014",
+          "reference": "isang spag",
+          "hypothesis": "e science fag",
+          "wer": 1.5,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-015",
+          "reference": "paorder po ng isang cheesy yumburger",
+          "hypothesis": "quarter pisang cheesy yamburger",
+          "wer": 0.8333,
+          "cartMatch": false,
+          "actual": [
+            [
+              "cheesy-yumburger",
+              1,
+              "quarter pisang"
+            ]
+          ]
+        },
+        {
+          "id": "real-016",
+          "reference": "gusto ko ng dalawang palabok",
+          "hypothesis": "P",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-017",
+          "reference": "yumburger walang sibuyas",
+          "hypothesis": "yamburger Wang cebas",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-018",
+          "reference": "jolly spaghetti walang cheese",
+          "hypothesis": "jolly spaghetti wall and cheese.",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              "wall and cheese"
+            ]
+          ]
+        },
+        {
+          "id": "real-019",
+          "reference": "dalawang yumburger tapos isang jolly spaghetti",
+          "hypothesis": "y tap jolly spaghetti",
+          "wer": 0.6667,
+          "cartMatch": false,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-020",
+          "reference": "palabok at coke regular",
+          "hypothesis": "Talibca coke regular",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": [
+            [
+              "coke",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-021",
+          "reference": "tatlong peach mango pie",
+          "hypothesis": "chatlong peach mango pie",
+          "wer": 0.25,
+          "cartMatch": false,
+          "actual": [
+            [
+              "peach-mango-pie",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-022",
+          "reference": "isang chocolate sundae po",
+          "hypothesis": "I say chocolate sundae po",
+          "wer": 0.5,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-023",
+          "reference": "dalawang sprite regular",
+          "hypothesis": "Dalloyang spied regular",
+          "wer": 0.6667,
+          "cartMatch": false,
+          "actual": [
+            [
+              "jolly-crispy-fries-regular",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-024",
+          "reference": "isang iced tea regular",
+          "hypothesis": "I regular",
+          "wer": 0.75,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-025",
+          "reference": "two coke zero regular",
+          "hypothesis": "2 Coke Zero regular",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "coke-zero",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-026",
+          "reference": "can I get one jolly spaghetti",
+          "hypothesis": "can I get one jolly spaghetti",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-027",
+          "reference": "I will have a yumburger and a chocolate sundae",
+          "hypothesis": "I will have a yamburger and a chocolate sundae",
+          "wer": 0.1111,
+          "cartMatch": false,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-028",
+          "reference": "three extra rice please",
+          "hypothesis": "3 extra rice please.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "extra-rice",
+              3,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-029",
+          "reference": "tanggalin ang yumburger",
+          "hypothesis": "tangolang yamburger",
+          "wer": 1.0,
+          "cartMatch": true,
+          "actual": []
+        },
+        {
+          "id": "real-030",
+          "reference": "burger",
+          "hypothesis": "burger",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": []
+        }
+      ],
+      "cartMatch": 0.4333
+    },
+    {
+      "voice": "samantha",
+      "lang": "en-US",
+      "cases": 30,
+      "meanWer": 0.622,
+      "exactTranscript": 0.3,
+      "rows": [
+        {
+          "id": "real-001",
+          "reference": "isang yumburger",
+          "hypothesis": "I sang Jamburger",
+          "wer": 1.5,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-002",
+          "reference": "dalawang yumburger",
+          "hypothesis": "Dalo and Jamberger.",
+          "wer": 1.5,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-003",
+          "reference": "jolly spaghetti",
+          "hypothesis": "Jolly spaghetti",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-004",
+          "reference": "palabok",
+          "hypothesis": "Halibach",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-005",
+          "reference": "extra rice",
+          "hypothesis": "Extra rice",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "extra-rice",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-006",
+          "reference": "coke regular",
+          "hypothesis": "Coke regular",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "coke",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-007",
+          "reference": "chocolate sundae",
+          "hypothesis": "Chocolate sundae",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-008",
+          "reference": "peach mango pie",
+          "hypothesis": "Peach mango pie.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "peach-mango-pie",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-009",
+          "reference": "dalawang one piece chickenjoy",
+          "hypothesis": "Dalo and one piece chicken joy.",
+          "wer": 1.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "1-pc-chickenjoy",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-010",
+          "reference": "tatlong jolly spaghetti po",
+          "hypothesis": "Tadlong jolly spaghetti po.",
+          "wer": 0.25,
+          "cartMatch": false,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-011",
+          "reference": "dalawang coke medium lang",
+          "hypothesis": "Daloi and Coke medium length.",
+          "wer": 0.75,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-012",
+          "reference": "jolly crispy fries medium po",
+          "hypothesis": "Jolly crispy fries medium po.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-crispy-fries-medium",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-013",
+          "reference": "dalawang chickenjoy",
+          "hypothesis": "Daloang Chicken Joy.",
+          "wer": 1.5,
+          "cartMatch": true,
+          "actual": []
+        },
+        {
+          "id": "real-014",
+          "reference": "isang spag",
+          "hypothesis": "I sang Sag",
+          "wer": 1.5,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-015",
+          "reference": "paorder po ng isang cheesy yumburger",
+          "hypothesis": "Porter Pope and I sang cheesy Jamburger.",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-016",
+          "reference": "gusto ko ng dalawang palabok",
+          "hypothesis": "Gusto Cohen, Dalo and Plibach.",
+          "wer": 0.8,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-017",
+          "reference": "yumburger walang sibuyas",
+          "hypothesis": "Jamburger Wallingibuhayas.",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-018",
+          "reference": "jolly spaghetti walang cheese",
+          "hypothesis": "Jolly spaghetti wall and cheese.",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              "wall and cheese"
+            ]
+          ]
+        },
+        {
+          "id": "real-019",
+          "reference": "dalawang yumburger tapos isang jolly spaghetti",
+          "hypothesis": "Dalo and Jamburger tap as I sang Jolly Spaghetti.",
+          "wer": 1.1667,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-020",
+          "reference": "palabok at coke regular",
+          "hypothesis": "Palabaca Coke regular.",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": [
+            [
+              "coke",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-021",
+          "reference": "tatlong peach mango pie",
+          "hypothesis": "Tadlong peach mango pie.",
+          "wer": 0.25,
+          "cartMatch": false,
+          "actual": [
+            [
+              "peach-mango-pie",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-022",
+          "reference": "isang chocolate sundae po",
+          "hypothesis": "I sang Chocolate Sunday Poe.",
+          "wer": 1.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-023",
+          "reference": "dalawang sprite regular",
+          "hypothesis": "Dao Sprite regular.",
+          "wer": 0.3333,
+          "cartMatch": false,
+          "actual": [
+            [
+              "sprite",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-024",
+          "reference": "isang iced tea regular",
+          "hypothesis": "I sang Ice-Ta regular.",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-025",
+          "reference": "two coke zero regular",
+          "hypothesis": "2 Coke Zero regular.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "coke-zero",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-026",
+          "reference": "can I get one jolly spaghetti",
+          "hypothesis": "Can I get one jolly spaghetti?",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-027",
+          "reference": "I will have a yumburger and a chocolate sundae",
+          "hypothesis": "I will have a hamburger and a chocolate sundae.",
+          "wer": 0.1111,
+          "cartMatch": false,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-028",
+          "reference": "three extra rice please",
+          "hypothesis": "3 extra rice, please.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "extra-rice",
+              3,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-029",
+          "reference": "tanggalin ang yumburger",
+          "hypothesis": "Tangellin and Jamberger.",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": [
+            [
+              "yumburger",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-030",
+          "reference": "burger",
+          "hypothesis": "Berger.",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        }
+      ],
+      "cartMatch": 0.4
+    },
+    {
+      "voice": "kajal",
+      "lang": "tl-PH",
+      "cases": 30,
+      "meanWer": 0.5619,
+      "exactTranscript": 0.2667,
+      "rows": [
+        {
+          "id": "real-001",
+          "reference": "isang yumburger",
+          "hypothesis": "isang Yamburgo",
+          "wer": 0.5
+        },
+        {
+          "id": "real-002",
+          "reference": "dalawang yumburger",
+          "hypothesis": "lolobong y burger",
+          "wer": 1.5
+        },
+        {
+          "id": "real-003",
+          "reference": "jolly spaghetti",
+          "hypothesis": "jolly spaghetti",
+          "wer": 0.0
+        },
+        {
+          "id": "real-004",
+          "reference": "palabok",
+          "hypothesis": "mahal na book",
+          "wer": 3.0
+        },
+        {
+          "id": "real-005",
+          "reference": "extra rice",
+          "hypothesis": "extra rice,",
+          "wer": 0.0
+        },
+        {
+          "id": "real-006",
+          "reference": "coke regular",
+          "hypothesis": "curricula",
+          "wer": 1.0
+        },
+        {
+          "id": "real-007",
+          "reference": "chocolate sundae",
+          "hypothesis": "chocolate sundae,",
+          "wer": 0.0
+        },
+        {
+          "id": "real-008",
+          "reference": "peach mango pie",
+          "hypothesis": "peach mango pie,",
+          "wer": 0.0
+        },
+        {
+          "id": "real-009",
+          "reference": "dalawang one piece chickenjoy",
+          "hypothesis": "dol one piece chicken joy",
+          "wer": 0.75
+        },
+        {
+          "id": "real-010",
+          "reference": "tatlong jolly spaghetti po",
+          "hypothesis": "chetlong jolly spaghetti po",
+          "wer": 0.25
+        },
+        {
+          "id": "real-011",
+          "reference": "dalawang coke medium lang",
+          "hypothesis": "dolw Coke medium lang",
+          "wer": 0.25
+        },
+        {
+          "id": "real-012",
+          "reference": "jolly crispy fries medium po",
+          "hypothesis": "jolly crispy fries medium po",
+          "wer": 0.0
+        },
+        {
+          "id": "real-013",
+          "reference": "dalawang chickenjoy",
+          "hypothesis": "lolwong chicken joy,",
+          "wer": 1.5
+        },
+        {
+          "id": "real-014",
+          "reference": "isang spag",
+          "hypothesis": "ep",
+          "wer": 1.0
+        },
+        {
+          "id": "real-015",
+          "reference": "paorder po ng isang cheesy yumburger",
+          "hypothesis": "pwede po ung isang cheesy y burger",
+          "wer": 0.6667
+        },
+        {
+          "id": "real-016",
+          "reference": "gusto ko ng dalawang palabok",
+          "hypothesis": "gasto ko ung dolw pallabok",
+          "wer": 0.8
+        },
+        {
+          "id": "real-017",
+          "reference": "yumburger walang sibuyas",
+          "hypothesis": "yang burger balance sibuyas",
+          "wer": 1.0
+        },
+        {
+          "id": "real-018",
+          "reference": "jolly spaghetti walang cheese",
+          "hypothesis": "jolly spaghetti balang cheese",
+          "wer": 0.25
+        },
+        {
+          "id": "real-019",
+          "reference": "dalawang yumburger tapos isang jolly spaghetti",
+          "hypothesis": "lolong yamburger tapos isang jolly spaghetti",
+          "wer": 0.3333
+        },
+        {
+          "id": "real-020",
+          "reference": "palabok at coke regular",
+          "hypothesis": "manok at cook regular",
+          "wer": 0.5
+        },
+        {
+          "id": "real-021",
+          "reference": "tatlong peach mango pie",
+          "hypothesis": "shetlong peach mango pie,",
+          "wer": 0.25
+        },
+        {
+          "id": "real-022",
+          "reference": "isang chocolate sundae po",
+          "hypothesis": "isang chocolate Sunday po",
+          "wer": 0.25
+        },
+        {
+          "id": "real-023",
+          "reference": "dalawang sprite regular",
+          "hypothesis": "nolworm spite regular",
+          "wer": 0.6667
+        },
+        {
+          "id": "real-024",
+          "reference": "isang iced tea regular",
+          "hypothesis": "isang iced tea regular",
+          "wer": 0.0
+        },
+        {
+          "id": "real-025",
+          "reference": "two coke zero regular",
+          "hypothesis": "to cook zero regular",
+          "wer": 0.5
+        },
+        {
+          "id": "real-026",
+          "reference": "can I get one jolly spaghetti",
+          "hypothesis": "can I get one jolly spaghetti",
+          "wer": 0.0
+        },
+        {
+          "id": "real-027",
+          "reference": "I will have a yumburger and a chocolate sundae",
+          "hypothesis": "I will have a y burger and a chocolate sundae.",
+          "wer": 0.2222
+        },
+        {
+          "id": "real-028",
+          "reference": "three extra rice please",
+          "hypothesis": "three extra rice please",
+          "wer": 0.0
+        },
+        {
+          "id": "real-029",
+          "reference": "tanggalin ang yumburger",
+          "hypothesis": "Tanglin ang Hybogo",
+          "wer": 0.6667
+        },
+        {
+          "id": "real-030",
+          "reference": "burger",
+          "hypothesis": "bogo",
+          "wer": 1.0
+        }
+      ]
+    },
+    {
+      "voice": "kajal",
+      "lang": "en-US",
+      "cases": 30,
+      "meanWer": 0.6213,
+      "exactTranscript": 0.2667,
+      "rows": [
+        {
+          "id": "real-001",
+          "reference": "isang yumburger",
+          "hypothesis": "I sang Jamburger.",
+          "wer": 1.5,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-002",
+          "reference": "dalawang yumburger",
+          "hypothesis": "Dollarvoymburger.",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-003",
+          "reference": "jolly spaghetti",
+          "hypothesis": "Jolly spaghetti",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-004",
+          "reference": "palabok",
+          "hypothesis": "While Labour",
+          "wer": 2.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-005",
+          "reference": "extra rice",
+          "hypothesis": "Extra rice",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "extra-rice",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-006",
+          "reference": "coke regular",
+          "hypothesis": "Coke regular",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "coke",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-007",
+          "reference": "chocolate sundae",
+          "hypothesis": "Chocolate sundae",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-008",
+          "reference": "peach mango pie",
+          "hypothesis": "Peach mango pie",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "peach-mango-pie",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-009",
+          "reference": "dalawang one piece chickenjoy",
+          "hypothesis": "Dollavo one piece chicken joy.",
+          "wer": 0.75,
+          "cartMatch": false,
+          "actual": [
+            [
+              "1-pc-chickenjoy",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-010",
+          "reference": "tatlong jolly spaghetti po",
+          "hypothesis": "Crit long jolly spaghetti bow.",
+          "wer": 0.75,
+          "cartMatch": false,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-011",
+          "reference": "dalawang coke medium lang",
+          "hypothesis": "Dolial Coke medium length.",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": [
+            [
+              "coke",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-012",
+          "reference": "jolly crispy fries medium po",
+          "hypothesis": "Jolly crispy fries medium pour.",
+          "wer": 0.2,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-crispy-fries-medium",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-013",
+          "reference": "dalawang chickenjoy",
+          "hypothesis": "Dollar all Chicken joy.",
+          "wer": 2.0,
+          "cartMatch": true,
+          "actual": []
+        },
+        {
+          "id": "real-014",
+          "reference": "isang spag",
+          "hypothesis": "Isang's bag",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-015",
+          "reference": "paorder po ng isang cheesy yumburger",
+          "hypothesis": "Poorderpo Ung I sang cheesy yum burger.",
+          "wer": 1.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "cheesy-yumburger",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-016",
+          "reference": "gusto ko ng dalawang palabok",
+          "hypothesis": "Gastuoun dole wong Palabok.",
+          "wer": 0.8,
+          "cartMatch": false,
+          "actual": [
+            [
+              "palabok",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-017",
+          "reference": "yumburger walang sibuyas",
+          "hypothesis": "Ymburgil Vangibuyers.",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-018",
+          "reference": "jolly spaghetti walang cheese",
+          "hypothesis": "Jolly spaghetti Wala cheese.",
+          "wer": 0.25,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              "no cheese"
+            ]
+          ]
+        },
+        {
+          "id": "real-019",
+          "reference": "dalawang yumburger tapos isang jolly spaghetti",
+          "hypothesis": "Lollovo hamburger tapo I sang jolly spaghetti.",
+          "wer": 0.8333,
+          "cartMatch": false,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-020",
+          "reference": "palabok at coke regular",
+          "hypothesis": "While the book at Coke regular.",
+          "wer": 0.75,
+          "cartMatch": false,
+          "actual": [
+            [
+              "coke",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-021",
+          "reference": "tatlong peach mango pie",
+          "hypothesis": "Little long peach mango pie.",
+          "wer": 0.5,
+          "cartMatch": false,
+          "actual": [
+            [
+              "large-peach-mango-pie",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-022",
+          "reference": "isang chocolate sundae po",
+          "hypothesis": "He sang chocolate sundae pork.",
+          "wer": 0.75,
+          "cartMatch": false,
+          "actual": []
+        },
+        {
+          "id": "real-023",
+          "reference": "dalawang sprite regular",
+          "hypothesis": "Dollarong Sprite regular.",
+          "wer": 0.3333,
+          "cartMatch": false,
+          "actual": [
+            [
+              "sprite",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-024",
+          "reference": "isang iced tea regular",
+          "hypothesis": "He sang iced tea regular.",
+          "wer": 0.5,
+          "cartMatch": true,
+          "actual": [
+            [
+              "iced-tea",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-025",
+          "reference": "two coke zero regular",
+          "hypothesis": "2 Coke Zero regular.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "coke-zero",
+              2,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-026",
+          "reference": "can I get one jolly spaghetti",
+          "hypothesis": "Can I get one jolly spaghetti?",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "jolly-spaghetti",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-027",
+          "reference": "I will have a yumburger and a chocolate sundae",
+          "hypothesis": "I will have a yum burger and a chocolate sundae.",
+          "wer": 0.2222,
+          "cartMatch": true,
+          "actual": [
+            [
+              "chocolate-sundae",
+              1,
+              ""
+            ],
+            [
+              "yumburger",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-028",
+          "reference": "three extra rice please",
+          "hypothesis": "3 extra rice, please.",
+          "wer": 0.0,
+          "cartMatch": true,
+          "actual": [
+            [
+              "extra-rice",
+              3,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-029",
+          "reference": "tanggalin ang yumburger",
+          "hypothesis": "Tanglinambogo.",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": [
+            [
+              "yumburger",
+              1,
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "real-030",
+          "reference": "burger",
+          "hypothesis": "Bogo",
+          "wer": 1.0,
+          "cartMatch": false,
+          "actual": []
+        }
+      ],
+      "cartMatch": 0.4667
+    }
+  ]
+}

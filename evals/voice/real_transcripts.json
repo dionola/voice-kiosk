@@ -1,0 +1,725 @@
+{
+  "clips": {
+    "damayanti/tl-PH/real-001": {
+      "text": "isang yung burger",
+      "seconds": 1.44
+    },
+    "damayanti/tl-PH/real-002": {
+      "text": "dalawang yung burger",
+      "seconds": 1.6
+    },
+    "damayanti/tl-PH/real-003": {
+      "text": "Chy spaghetti",
+      "seconds": 1.63
+    },
+    "damayanti/tl-PH/real-004": {
+      "text": "palabok",
+      "seconds": 0.85
+    },
+    "damayanti/tl-PH/real-005": {
+      "text": "extra rice",
+      "seconds": 1.34
+    },
+    "damayanti/tl-PH/real-006": {
+      "text": "regular",
+      "seconds": 1.2
+    },
+    "damayanti/tl-PH/real-007": {
+      "text": "chocolate sunda eh",
+      "seconds": 1.45
+    },
+    "damayanti/tl-PH/real-008": {
+      "text": "May",
+      "seconds": 1.51
+    },
+    "damayanti/tl-PH/real-009": {
+      "text": "dalawang one piece chickenjoy.",
+      "seconds": 2.27
+    },
+    "damayanti/tl-PH/real-010": {
+      "text": "Tales pagkatipo.",
+      "seconds": 2.24
+    },
+    "damayanti/tl-PH/real-011": {
+      "text": "2 cocmum leng",
+      "seconds": 1.99
+    },
+    "damayanti/tl-PH/real-012": {
+      "text": "crispy fries me po",
+      "seconds": 2.79
+    },
+    "damayanti/tl-PH/real-013": {
+      "text": "dalawang Chickenjoy",
+      "seconds": 1.69
+    },
+    "damayanti/tl-PH/real-014": {
+      "text": "spa",
+      "seconds": 1.13
+    },
+    "damayanti/tl-PH/real-015": {
+      "text": "mayorder po ang isang burger",
+      "seconds": 2.75
+    },
+    "damayanti/tl-PH/real-016": {
+      "text": "gusto ko ang dalawang palabok",
+      "seconds": 2.3
+    },
+    "damayanti/tl-PH/real-017": {
+      "text": "yung burger walang sibuyas",
+      "seconds": 2.06
+    },
+    "damayanti/tl-PH/real-018": {
+      "text": "pag walang cheese",
+      "seconds": 2.47
+    },
+    "damayanti/tl-PH/real-019": {
+      "text": "dalawang yung burger tapos isang spaghetti.",
+      "seconds": 3.72
+    },
+    "damayanti/tl-PH/real-020": {
+      "text": "palabok at conregular",
+      "seconds": 2.01
+    },
+    "damayanti/tl-PH/real-021": {
+      "text": "3 pitch mango pie.",
+      "seconds": 2.0
+    },
+    "damayanti/tl-PH/real-022": {
+      "text": "isang chocolate Sundaepo",
+      "seconds": 2.09
+    },
+    "damayanti/tl-PH/real-023": {
+      "text": "2 Sprite regular.",
+      "seconds": 2.12
+    },
+    "damayanti/tl-PH/real-024": {
+      "text": "isang e regular",
+      "seconds": 2.05
+    },
+    "damayanti/tl-PH/real-025": {
+      "text": "2.0 regular.",
+      "seconds": 1.87
+    },
+    "damayanti/tl-PH/real-026": {
+      "text": "Can I get one chali spaghetti",
+      "seconds": 2.56
+    },
+    "damayanti/tl-PH/real-027": {
+      "text": "I will have a burger and a chocolate sunda eh",
+      "seconds": 3.5
+    },
+    "damayanti/tl-PH/real-028": {
+      "text": "3 extra rice please.",
+      "seconds": 2.2
+    },
+    "damayanti/tl-PH/real-029": {
+      "text": "tanggalin ang yung burger",
+      "seconds": 1.81
+    },
+    "damayanti/tl-PH/real-030": {
+      "text": "burger",
+      "seconds": 0.78
+    },
+    "damayanti/en-US/real-001": {
+      "text": "Kiang Jumburger.",
+      "seconds": 1.44
+    },
+    "damayanti/en-US/real-002": {
+      "text": "Dea Wang Ymburger.",
+      "seconds": 1.6
+    },
+    "damayanti/en-US/real-003": {
+      "text": "Charlie spaghetti.",
+      "seconds": 1.63
+    },
+    "damayanti/en-US/real-004": {
+      "text": "Palabo.",
+      "seconds": 0.85
+    },
+    "damayanti/en-US/real-005": {
+      "text": "Extra rice.",
+      "seconds": 1.34
+    },
+    "damayanti/en-US/real-006": {
+      "text": "Gore.",
+      "seconds": 1.2
+    },
+    "damayanti/en-US/real-007": {
+      "text": "Chocolate sunday.",
+      "seconds": 1.45
+    },
+    "damayanti/en-US/real-008": {
+      "text": "Shimanoi.",
+      "seconds": 1.51
+    },
+    "damayanti/en-US/real-009": {
+      "text": "Delawang One Piece Chie Joy.",
+      "seconds": 2.27
+    },
+    "damayanti/en-US/real-010": {
+      "text": "That long Chali spaghetti.",
+      "seconds": 2.24
+    },
+    "damayanti/en-US/real-011": {
+      "text": "Delaw medium length.",
+      "seconds": 1.99
+    },
+    "damayanti/en-US/real-012": {
+      "text": "Charlie Crispi Frias Miapo.",
+      "seconds": 2.79
+    },
+    "damayanti/en-US/real-013": {
+      "text": "Delawang Chijoyi.",
+      "seconds": 1.69
+    },
+    "damayanti/en-US/real-014": {
+      "text": "He sangs back",
+      "seconds": 1.13
+    },
+    "damayanti/en-US/real-015": {
+      "text": "Isburger.",
+      "seconds": 2.75
+    },
+    "damayanti/en-US/real-016": {
+      "text": "Gusto Go and Delawang Palabo.",
+      "seconds": 2.3
+    },
+    "damayanti/en-US/real-017": {
+      "text": "Jumburger Wallang sibuyas.",
+      "seconds": 2.06
+    },
+    "damayanti/en-US/real-018": {
+      "text": "Charli spaghetti Waang cheese.",
+      "seconds": 2.47
+    },
+    "damayanti/en-US/real-019": {
+      "text": "Delawang Yburgertaposi sang Chali spaghetti.",
+      "seconds": 3.72
+    },
+    "damayanti/en-US/real-020": {
+      "text": "Malabo and regular.",
+      "seconds": 2.01
+    },
+    "damayanti/en-US/real-021": {
+      "text": "That long beach mango pie.",
+      "seconds": 2.0
+    },
+    "damayanti/en-US/real-022": {
+      "text": "He sang chocolate sunda apple.",
+      "seconds": 2.09
+    },
+    "damayanti/en-US/real-023": {
+      "text": "Della Wong Sprite regular.",
+      "seconds": 2.12
+    },
+    "damayanti/en-US/real-024": {
+      "text": "She sang each at the regular.",
+      "seconds": 2.05
+    },
+    "damayanti/en-US/real-025": {
+      "text": "2 Coke Zero regular.",
+      "seconds": 1.87
+    },
+    "damayanti/en-US/real-026": {
+      "text": "Can I get one Charli spaghetti?",
+      "seconds": 2.56
+    },
+    "damayanti/en-US/real-027": {
+      "text": "I will have a hamburger and a chocolate sundae.",
+      "seconds": 3.5
+    },
+    "damayanti/en-US/real-028": {
+      "text": "3 extra rice, please.",
+      "seconds": 2.2
+    },
+    "damayanti/en-US/real-029": {
+      "text": "Tangain and Jumburger.",
+      "seconds": 1.81
+    },
+    "damayanti/en-US/real-030": {
+      "text": "Berger.",
+      "seconds": 0.78
+    },
+    "samantha/tl-PH/real-001": {
+      "text": "ay sayang yamburger",
+      "seconds": 1.31
+    },
+    "samantha/tl-PH/real-002": {
+      "text": "ay ang yamburger",
+      "seconds": 1.4
+    },
+    "samantha/tl-PH/real-003": {
+      "text": "Charlie spaghetti",
+      "seconds": 1.27
+    },
+    "samantha/tl-PH/real-004": {
+      "text": "Palibog",
+      "seconds": 1.03
+    },
+    "samantha/tl-PH/real-005": {
+      "text": "extra rice",
+      "seconds": 1.19
+    },
+    "samantha/tl-PH/real-006": {
+      "text": "coke regular",
+      "seconds": 1.17
+    },
+    "samantha/tl-PH/real-007": {
+      "text": "chocolate sundae",
+      "seconds": 1.29
+    },
+    "samantha/tl-PH/real-008": {
+      "text": "peach mango pie",
+      "seconds": 1.52
+    },
+    "samantha/tl-PH/real-009": {
+      "text": "one piece chicken joy",
+      "seconds": 2.11
+    },
+    "samantha/tl-PH/real-010": {
+      "text": "Chadlong jolly spaghetti po",
+      "seconds": 2.08
+    },
+    "samantha/tl-PH/real-011": {
+      "text": "Coke medium lang",
+      "seconds": 1.96
+    },
+    "samantha/tl-PH/real-012": {
+      "text": "Jolly crispy fries medium po",
+      "seconds": 2.34
+    },
+    "samantha/tl-PH/real-013": {
+      "text": "ay ang chicken J",
+      "seconds": 1.58
+    },
+    "samantha/tl-PH/real-014": {
+      "text": "e science fag",
+      "seconds": 1.24
+    },
+    "samantha/tl-PH/real-015": {
+      "text": "quarter pisang cheesy yamburger",
+      "seconds": 2.49
+    },
+    "samantha/tl-PH/real-016": {
+      "text": "P",
+      "seconds": 2.44
+    },
+    "samantha/tl-PH/real-017": {
+      "text": "yamburger Wang cebas",
+      "seconds": 1.95
+    },
+    "samantha/tl-PH/real-018": {
+      "text": "jolly spaghetti wall and cheese.",
+      "seconds": 2.02
+    },
+    "samantha/tl-PH/real-019": {
+      "text": "y tap jolly spaghetti",
+      "seconds": 3.16
+    },
+    "samantha/tl-PH/real-020": {
+      "text": "Talibca coke regular",
+      "seconds": 1.89
+    },
+    "samantha/tl-PH/real-021": {
+      "text": "chatlong peach mango pie",
+      "seconds": 2.02
+    },
+    "samantha/tl-PH/real-022": {
+      "text": "I say chocolate sundae po",
+      "seconds": 2.03
+    },
+    "samantha/tl-PH/real-023": {
+      "text": "Dalloyang spied regular",
+      "seconds": 1.79
+    },
+    "samantha/tl-PH/real-024": {
+      "text": "I regular",
+      "seconds": 1.79
+    },
+    "samantha/tl-PH/real-025": {
+      "text": "2 Coke Zero regular",
+      "seconds": 1.75
+    },
+    "samantha/tl-PH/real-026": {
+      "text": "can I get one jolly spaghetti",
+      "seconds": 2.08
+    },
+    "samantha/tl-PH/real-027": {
+      "text": "I will have a yamburger and a chocolate sundae",
+      "seconds": 2.57
+    },
+    "samantha/tl-PH/real-028": {
+      "text": "3 extra rice please.",
+      "seconds": 1.77
+    },
+    "samantha/tl-PH/real-029": {
+      "text": "tangolang yamburger",
+      "seconds": 1.62
+    },
+    "samantha/tl-PH/real-030": {
+      "text": "burger",
+      "seconds": 0.72
+    },
+    "samantha/en-US/real-001": {
+      "text": "I sang Jamburger",
+      "seconds": 1.31
+    },
+    "samantha/en-US/real-002": {
+      "text": "Dalo and Jamberger.",
+      "seconds": 1.4
+    },
+    "samantha/en-US/real-003": {
+      "text": "Jolly spaghetti",
+      "seconds": 1.27
+    },
+    "samantha/en-US/real-004": {
+      "text": "Halibach",
+      "seconds": 1.03
+    },
+    "samantha/en-US/real-005": {
+      "text": "Extra rice",
+      "seconds": 1.19
+    },
+    "samantha/en-US/real-006": {
+      "text": "Coke regular",
+      "seconds": 1.17
+    },
+    "samantha/en-US/real-007": {
+      "text": "Chocolate sundae",
+      "seconds": 1.29
+    },
+    "samantha/en-US/real-008": {
+      "text": "Peach mango pie.",
+      "seconds": 1.52
+    },
+    "samantha/en-US/real-009": {
+      "text": "Dalo and one piece chicken joy.",
+      "seconds": 2.11
+    },
+    "samantha/en-US/real-010": {
+      "text": "Tadlong jolly spaghetti po.",
+      "seconds": 2.08
+    },
+    "samantha/en-US/real-011": {
+      "text": "Daloi and Coke medium length.",
+      "seconds": 1.96
+    },
+    "samantha/en-US/real-012": {
+      "text": "Jolly crispy fries medium po.",
+      "seconds": 2.34
+    },
+    "samantha/en-US/real-013": {
+      "text": "Daloang Chicken Joy.",
+      "seconds": 1.58
+    },
+    "samantha/en-US/real-014": {
+      "text": "I sang Sag",
+      "seconds": 1.24
+    },
+    "samantha/en-US/real-015": {
+      "text": "Porter Pope and I sang cheesy Jamburger.",
+      "seconds": 2.49
+    },
+    "samantha/en-US/real-016": {
+      "text": "Gusto Cohen, Dalo and Plibach.",
+      "seconds": 2.44
+    },
+    "samantha/en-US/real-017": {
+      "text": "Jamburger Wallingibuhayas.",
+      "seconds": 1.95
+    },
+    "samantha/en-US/real-018": {
+      "text": "Jolly spaghetti wall and cheese.",
+      "seconds": 2.02
+    },
+    "samantha/en-US/real-019": {
+      "text": "Dalo and Jamburger tap as I sang Jolly Spaghetti.",
+      "seconds": 3.16
+    },
+    "samantha/en-US/real-020": {
+      "text": "Palabaca Coke regular.",
+      "seconds": 1.89
+    },
+    "samantha/en-US/real-021": {
+      "text": "Tadlong peach mango pie.",
+      "seconds": 2.02
+    },
+    "samantha/en-US/real-022": {
+      "text": "I sang Chocolate Sunday Poe.",
+      "seconds": 2.03
+    },
+    "samantha/en-US/real-023": {
+      "text": "Dao Sprite regular.",
+      "seconds": 1.79
+    },
+    "samantha/en-US/real-024": {
+      "text": "I sang Ice-Ta regular.",
+      "seconds": 1.79
+    },
+    "samantha/en-US/real-025": {
+      "text": "2 Coke Zero regular.",
+      "seconds": 1.75
+    },
+    "samantha/en-US/real-026": {
+      "text": "Can I get one jolly spaghetti?",
+      "seconds": 2.08
+    },
+    "samantha/en-US/real-027": {
+      "text": "I will have a hamburger and a chocolate sundae.",
+      "seconds": 2.57
+    },
+    "samantha/en-US/real-028": {
+      "text": "3 extra rice, please.",
+      "seconds": 1.77
+    },
+    "samantha/en-US/real-029": {
+      "text": "Tangellin and Jamberger.",
+      "seconds": 1.62
+    },
+    "samantha/en-US/real-030": {
+      "text": "Berger.",
+      "seconds": 0.72
+    },
+    "kajal/tl-PH/real-001": {
+      "text": "isang Yamburgo",
+      "seconds": 1.4
+    },
+    "kajal/tl-PH/real-002": {
+      "text": "lolobong y burger",
+      "seconds": 1.55
+    },
+    "kajal/tl-PH/real-003": {
+      "text": "jolly spaghetti",
+      "seconds": 1.3
+    },
+    "kajal/tl-PH/real-004": {
+      "text": "mahal na book",
+      "seconds": 0.86
+    },
+    "kajal/tl-PH/real-005": {
+      "text": "extra rice,",
+      "seconds": 1.16
+    },
+    "kajal/tl-PH/real-006": {
+      "text": "curricula",
+      "seconds": 1.16
+    },
+    "kajal/tl-PH/real-007": {
+      "text": "chocolate sundae,",
+      "seconds": 1.24
+    },
+    "kajal/tl-PH/real-008": {
+      "text": "peach mango pie,",
+      "seconds": 1.3
+    },
+    "kajal/tl-PH/real-009": {
+      "text": "dol one piece chicken joy",
+      "seconds": 1.98
+    },
+    "kajal/tl-PH/real-010": {
+      "text": "chetlong jolly spaghetti po",
+      "seconds": 1.89
+    },
+    "kajal/tl-PH/real-011": {
+      "text": "dolw Coke medium lang",
+      "seconds": 1.77
+    },
+    "kajal/tl-PH/real-012": {
+      "text": "jolly crispy fries medium po",
+      "seconds": 2.15
+    },
+    "kajal/tl-PH/real-013": {
+      "text": "lolwong chicken joy,",
+      "seconds": 1.55
+    },
+    "kajal/tl-PH/real-014": {
+      "text": "ep",
+      "seconds": 1.14
+    },
+    "kajal/tl-PH/real-015": {
+      "text": "pwede po ung isang cheesy y burger",
+      "seconds": 2.5
+    },
+    "kajal/tl-PH/real-016": {
+      "text": "gasto ko ung dolw pallabok",
+      "seconds": 2.17
+    },
+    "kajal/tl-PH/real-017": {
+      "text": "yang burger balance sibuyas",
+      "seconds": 2.0
+    },
+    "kajal/tl-PH/real-018": {
+      "text": "jolly spaghetti balang cheese",
+      "seconds": 2.05
+    },
+    "kajal/tl-PH/real-019": {
+      "text": "lolong yamburger tapos isang jolly spaghetti",
+      "seconds": 3.12
+    },
+    "kajal/tl-PH/real-020": {
+      "text": "manok at cook regular",
+      "seconds": 1.81
+    },
+    "kajal/tl-PH/real-021": {
+      "text": "shetlong peach mango pie,",
+      "seconds": 1.73
+    },
+    "kajal/tl-PH/real-022": {
+      "text": "isang chocolate Sunday po",
+      "seconds": 1.82
+    },
+    "kajal/tl-PH/real-023": {
+      "text": "nolworm spite regular",
+      "seconds": 1.74
+    },
+    "kajal/tl-PH/real-024": {
+      "text": "isang iced tea regular",
+      "seconds": 1.77
+    },
+    "kajal/tl-PH/real-025": {
+      "text": "to cook zero regular",
+      "seconds": 1.64
+    },
+    "kajal/tl-PH/real-026": {
+      "text": "can I get one jolly spaghetti",
+      "seconds": 2.08
+    },
+    "kajal/tl-PH/real-027": {
+      "text": "I will have a y burger and a chocolate sundae.",
+      "seconds": 2.77
+    },
+    "kajal/tl-PH/real-028": {
+      "text": "three extra rice please",
+      "seconds": 1.76
+    },
+    "kajal/tl-PH/real-029": {
+      "text": "Tanglin ang Hybogo",
+      "seconds": 1.62
+    },
+    "kajal/tl-PH/real-030": {
+      "text": "bogo",
+      "seconds": 0.76
+    },
+    "kajal/en-US/real-001": {
+      "text": "I sang Jamburger.",
+      "seconds": 1.4
+    },
+    "kajal/en-US/real-002": {
+      "text": "Dollarvoymburger.",
+      "seconds": 1.55
+    },
+    "kajal/en-US/real-003": {
+      "text": "Jolly spaghetti",
+      "seconds": 1.3
+    },
+    "kajal/en-US/real-004": {
+      "text": "While Labour",
+      "seconds": 0.86
+    },
+    "kajal/en-US/real-005": {
+      "text": "Extra rice",
+      "seconds": 1.16
+    },
+    "kajal/en-US/real-006": {
+      "text": "Coke regular",
+      "seconds": 1.16
+    },
+    "kajal/en-US/real-007": {
+      "text": "Chocolate sundae",
+      "seconds": 1.24
+    },
+    "kajal/en-US/real-008": {
+      "text": "Peach mango pie",
+      "seconds": 1.3
+    },
+    "kajal/en-US/real-009": {
+      "text": "Dollavo one piece chicken joy.",
+      "seconds": 1.98
+    },
+    "kajal/en-US/real-010": {
+      "text": "Crit long jolly spaghetti bow.",
+      "seconds": 1.89
+    },
+    "kajal/en-US/real-011": {
+      "text": "Dolial Coke medium length.",
+      "seconds": 1.77
+    },
+    "kajal/en-US/real-012": {
+      "text": "Jolly crispy fries medium pour.",
+      "seconds": 2.15
+    },
+    "kajal/en-US/real-013": {
+      "text": "Dollar all Chicken joy.",
+      "seconds": 1.55
+    },
+    "kajal/en-US/real-014": {
+      "text": "Isang's bag",
+      "seconds": 1.14
+    },
+    "kajal/en-US/real-015": {
+      "text": "Poorderpo Ung I sang cheesy yum burger.",
+      "seconds": 2.5
+    },
+    "kajal/en-US/real-016": {
+      "text": "Gastuoun dole wong Palabok.",
+      "seconds": 2.17
+    },
+    "kajal/en-US/real-017": {
+      "text": "Ymburgil Vangibuyers.",
+      "seconds": 2.0
+    },
+    "kajal/en-US/real-018": {
+      "text": "Jolly spaghetti Wala cheese.",
+      "seconds": 2.05
+    },
+    "kajal/en-US/real-019": {
+      "text": "Lollovo hamburger tapo I sang jolly spaghetti.",
+      "seconds": 3.12
+    },
+    "kajal/en-US/real-020": {
+      "text": "While the book at Coke regular.",
+      "seconds": 1.81
+    },
+    "kajal/en-US/real-021": {
+      "text": "Little long peach mango pie.",
+      "seconds": 1.73
+    },
+    "kajal/en-US/real-022": {
+      "text": "He sang chocolate sundae pork.",
+      "seconds": 1.82
+    },
+    "kajal/en-US/real-023": {
+      "text": "Dollarong Sprite regular.",
+      "seconds": 1.74
+    },
+    "kajal/en-US/real-024": {
+      "text": "He sang iced tea regular.",
+      "seconds": 1.77
+    },
+    "kajal/en-US/real-025": {
+      "text": "2 Coke Zero regular.",
+      "seconds": 1.64
+    },
+    "kajal/en-US/real-026": {
+      "text": "Can I get one jolly spaghetti?",
+      "seconds": 2.08
+    },
+    "kajal/en-US/real-027": {
+      "text": "I will have a yum burger and a chocolate sundae.",
+      "seconds": 2.77
+    },
+    "kajal/en-US/real-028": {
+      "text": "3 extra rice, please.",
+      "seconds": 1.76
+    },
+    "kajal/en-US/real-029": {
+      "text": "Tanglinambogo.",
+      "seconds": 1.62
+    },
+    "kajal/en-US/real-030": {
+      "text": "Bogo",
+      "seconds": 0.76
+    }
+  },
+  "transcribeSeconds": 329.61
+}

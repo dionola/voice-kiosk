@@ -1,3 +1,27 @@
+# TODO
+
+## Open items (what is actually left)
+
+- [ ] **PayMongo live settlement.** Needs PayMongo business activation and approval (business info and
+  documents; QR Ph / live GCash and Maya settle only after approval). PayMongo and Stripe **test mode already
+  work** in the app: set `PAYMENT_PROVIDER` to `paymongo` or `stripe` with `sk_test_` keys (env, or SSM
+  parameters under `/kiosk/payments`, see `docs/deploy/aws-demo.md`), and add the webhook endpoint
+  `/v1/payments/webhook/<provider>`. The adapters are unit tested against fakes but still need a first run with
+  real test keys. Going live then only means swapping in `sk_live_` keys.
+- [ ] **Real-device microphone test.** Only synthetic speech has been measured (`docs/QUALITY.md`). Record a
+  few real Taglish orders (kiosk speaker/microphone, phone browser, noisy room), add them to the real-audio
+  eval and compare. Expect to tune: Transcribe custom vocabulary or language-model hints for menu words
+  ("yumburger", "palabok", "chickenjoy"), number words, and a spoken confirm step.
+- [ ] Voice accuracy: the best configuration reaches 0.53 cart match end to end on synthetic Taglish (WER
+  0.47); see the failure patterns in `docs/QUALITY.md`.
+- [ ] Browser end-to-end tests of the serverless track in CI (today: unit tests plus the manual/weekly live smoke).
+- [ ] Unit tests for the POS shell, kitchen display, staff/shift/audit screens and `KioskApp` orchestration.
+- [ ] Remaining gaps listed under "Known gaps" in `docs/QUALITY.md` (budget action never triggered for real,
+  WAF, DynamoDB PITR).
+
+Deliberately parked: Meta (Messenger/WhatsApp) channels, monitoring dashboards and alarms, backups, a secrets
+manager, abuse protection beyond the app-level rate limits, stack renaming.
+
 # Build backlog
 
 ## Done
@@ -47,15 +71,16 @@
 - [x] `VoiceApi` with browser STT/TTS local adapter behind the production seam
 - [x] Voice UI on `/chat` (Speak button, spoken replies toggle, text fallback)
 - [x] Simulated voice dataset (WER + cart match) and runner
-- [ ] Polly `fil-PH` + Transcribe streaming `tl-PH` (blocked: AWS credentials)
-- [ ] Recorded-audio manifest and real WER; CI nightly budget guard
+- [x] Transcribe streaming `tl-PH`/`en-US` through the API; real-audio eval with synthetic speech (no Polly `fil-PH` voice exists)
+- [ ] Recorded real-human audio manifest and WER; CI nightly budget guard
 
 ### Phase 6 — auth + offline
 - [x] Local staff auth/roles (signed HttpOnly cookie, seeded manager/cashier, AUTH_REQUIRED switch)
 - [ ] Cognito user pool + hosted UI in AWS (blocked: deployment)
 - [x] Offline POS queue + replay + conflict UI (localStorage)
 - [ ] Semaphore/AWS End User Messaging live provider
-- [ ] PayMongo live QR + webhook
+- [x] PayMongo and Stripe hosted checkout, test mode (webhook, server-side verify, refund)
+- [ ] PayMongo live settlement (see Open items)
 
 ### Phase 7 — production
 - [ ] AppSync Events production adapter
