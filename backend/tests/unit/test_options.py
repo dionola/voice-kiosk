@@ -27,7 +27,7 @@ def test_requested_options_keep_group_order(catalog: Catalog) -> None:
 
 
 def test_unknown_option_is_rejected(catalog: Catalog) -> None:
-    item = catalog.get_item("coke-regular")
+    item = catalog.get_item("coke")
     assert item is not None
     with pytest.raises(ValidationError):
         resolve_options(item, catalog.menu.option_groups, ["pineapple-juice"])

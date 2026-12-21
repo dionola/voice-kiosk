@@ -16,8 +16,8 @@ def test_menu_has_expected_shape(client: TestClient) -> None:
     assert menu["version"] == "1.0+2026-01-28"
     assert menu["currency"] == "PHP"
     assert len(menu["categories"]) == 11
-    assert len(menu["optionGroups"]) == 5
-    assert len(menu["items"]) == 105
+    assert len(menu["optionGroups"]) == 12
+    assert len(menu["items"]) == 94
     chicken = next(item for item in menu["items"] if item["id"] == "1-pc-chickenjoy")
     assert chicken["price"] == 8500
     assert chicken["station"] == "fry"

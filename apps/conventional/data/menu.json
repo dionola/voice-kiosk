@@ -225,6 +225,173 @@
           "priceDelta": 0
         }
       ]
+    },
+    "size-coke": {
+      "id": "size-coke",
+      "name": "Size",
+      "kind": "size",
+      "required": true,
+      "minSelect": 1,
+      "maxSelect": 1,
+      "defaultOptionId": "coke-regular-size",
+      "options": [
+        {
+          "id": "coke-regular-size",
+          "name": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "id": "coke-medium-size",
+          "name": "Medium",
+          "priceDelta": 1100
+        },
+        {
+          "id": "coke-large-size",
+          "name": "Large",
+          "priceDelta": 2100
+        }
+      ]
+    },
+    "size-coke-zero": {
+      "id": "size-coke-zero",
+      "name": "Size",
+      "kind": "size",
+      "required": true,
+      "minSelect": 1,
+      "maxSelect": 1,
+      "defaultOptionId": "coke-zero-regular-size",
+      "options": [
+        {
+          "id": "coke-zero-regular-size",
+          "name": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "id": "coke-zero-medium-size",
+          "name": "Medium",
+          "priceDelta": 1100
+        },
+        {
+          "id": "coke-zero-large-size",
+          "name": "Large",
+          "priceDelta": 2100
+        }
+      ]
+    },
+    "size-sprite": {
+      "id": "size-sprite",
+      "name": "Size",
+      "kind": "size",
+      "required": true,
+      "minSelect": 1,
+      "maxSelect": 1,
+      "defaultOptionId": "sprite-regular-size",
+      "options": [
+        {
+          "id": "sprite-regular-size",
+          "name": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "id": "sprite-medium-size",
+          "name": "Medium",
+          "priceDelta": 1100
+        },
+        {
+          "id": "sprite-large-size",
+          "name": "Large",
+          "priceDelta": 2100
+        }
+      ]
+    },
+    "size-iced-tea": {
+      "id": "size-iced-tea",
+      "name": "Size",
+      "kind": "size",
+      "required": true,
+      "minSelect": 1,
+      "maxSelect": 1,
+      "defaultOptionId": "iced-tea-regular-size",
+      "options": [
+        {
+          "id": "iced-tea-regular-size",
+          "name": "Regular",
+          "priceDelta": 0
+        }
+      ]
+    },
+    "size-minute-maid-orange": {
+      "id": "size-minute-maid-orange",
+      "name": "Size",
+      "kind": "size",
+      "required": true,
+      "minSelect": 1,
+      "maxSelect": 1,
+      "defaultOptionId": "minute-maid-orange-regular-size",
+      "options": [
+        {
+          "id": "minute-maid-orange-regular-size",
+          "name": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "id": "minute-maid-orange-medium-size",
+          "name": "Medium",
+          "priceDelta": 1100
+        },
+        {
+          "id": "minute-maid-orange-large-size",
+          "name": "Large",
+          "priceDelta": 2100
+        }
+      ]
+    },
+    "size-pineapple-juice": {
+      "id": "size-pineapple-juice",
+      "name": "Size",
+      "kind": "size",
+      "required": true,
+      "minSelect": 1,
+      "maxSelect": 1,
+      "defaultOptionId": "pineapple-juice-regular-size",
+      "options": [
+        {
+          "id": "pineapple-juice-regular-size",
+          "name": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "id": "pineapple-juice-medium-size",
+          "name": "Medium",
+          "priceDelta": 1100
+        },
+        {
+          "id": "pineapple-juice-large-size",
+          "name": "Large",
+          "priceDelta": 2100
+        }
+      ]
+    },
+    "size-iced-latte": {
+      "id": "size-iced-latte",
+      "name": "Size",
+      "kind": "size",
+      "required": true,
+      "minSelect": 1,
+      "maxSelect": 1,
+      "defaultOptionId": "iced-latte-regular-size",
+      "options": [
+        {
+          "id": "iced-latte-regular-size",
+          "name": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "id": "iced-latte-large-size",
+          "name": "Large",
+          "priceDelta": 2100
+        }
+      ]
     }
   },
   "items": [
@@ -327,6 +494,7 @@
       "available": true,
       "sequence": 90,
       "optionGroupIds": [
+        "chicken-type",
         "add-drink",
         "add-fries"
       ],
@@ -1208,17 +1376,6 @@
       "optionGroupIds": []
     },
     {
-      "id": "iced-latte-regular",
-      "categoryId": "beverages",
-      "name": "Iced Latte Regular",
-      "description": "Smooth and creamy iced latte.",
-      "price": 5900,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Iced-Latte-Regular.png",
-      "available": true,
-      "sequence": 20,
-      "optionGroupIds": []
-    },
-    {
       "id": "soda-floats",
       "categoryId": "beverages",
       "name": "Soda Floats",
@@ -1230,127 +1387,6 @@
       "optionGroupIds": []
     },
     {
-      "id": "coke-regular",
-      "categoryId": "beverages",
-      "name": "Coke Regular",
-      "description": "Coke Regular",
-      "price": 6100,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Regular.png",
-      "available": true,
-      "sequence": 50,
-      "optionGroupIds": []
-    },
-    {
-      "id": "coke-zero-regular",
-      "categoryId": "beverages",
-      "name": "Coke Zero Regular",
-      "description": "Coke Zero Regular",
-      "price": 6100,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Zero-Regular.png",
-      "available": true,
-      "sequence": 60,
-      "optionGroupIds": []
-    },
-    {
-      "id": "sprite-regular",
-      "categoryId": "beverages",
-      "name": "Sprite Regular",
-      "description": "Sprite Regular",
-      "price": 6100,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Sprite-Regular.png",
-      "available": true,
-      "sequence": 70,
-      "optionGroupIds": []
-    },
-    {
-      "id": "iced-tea-regular",
-      "categoryId": "beverages",
-      "name": "Iced Tea Regular",
-      "description": "Iced Tea Regular",
-      "price": 6600,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Iced-Tea-Regular.png",
-      "available": true,
-      "sequence": 80,
-      "optionGroupIds": []
-    },
-    {
-      "id": "minute-maid-orange-juice-drink-regular",
-      "categoryId": "beverages",
-      "name": "Minute Maid Orange Juice Drink Regular",
-      "description": "Minute Maid Orange Juice Drink Regular",
-      "price": 6600,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Minute-Maid-Orange-Juice-Drink-Regular.png",
-      "available": true,
-      "sequence": 90,
-      "optionGroupIds": []
-    },
-    {
-      "id": "pineapple-juice-regular",
-      "categoryId": "beverages",
-      "name": "Pineapple Juice Regular",
-      "description": "Pineapple Juice Regular",
-      "price": 6600,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Pineapple-Juice-Regular.png",
-      "available": true,
-      "sequence": 100,
-      "optionGroupIds": []
-    },
-    {
-      "id": "coke-medium",
-      "categoryId": "beverages",
-      "name": "Coke Medium",
-      "description": "Coke Medium",
-      "price": 7200,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Medium.png",
-      "available": true,
-      "sequence": 110,
-      "optionGroupIds": []
-    },
-    {
-      "id": "coke-zero-medium",
-      "categoryId": "beverages",
-      "name": "Coke Zero Medium",
-      "description": "Coke Zero Medium",
-      "price": 7200,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Zero-Medium.png",
-      "available": true,
-      "sequence": 120,
-      "optionGroupIds": []
-    },
-    {
-      "id": "sprite-medium",
-      "categoryId": "beverages",
-      "name": "Sprite Medium",
-      "description": "Sprite Medium",
-      "price": 7200,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Sprite-Medium.png",
-      "available": true,
-      "sequence": 130,
-      "optionGroupIds": []
-    },
-    {
-      "id": "minute-maid-orange-juice-drink-medium",
-      "categoryId": "beverages",
-      "name": "Minute Maid Orange Juice Drink Medium",
-      "description": "Minute Maid Orange Juice Drink Medium",
-      "price": 7700,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Minute-Maid-Orange-Juice-Drink-Medium.png",
-      "available": true,
-      "sequence": 150,
-      "optionGroupIds": []
-    },
-    {
-      "id": "pineapple-juice-medium",
-      "categoryId": "beverages",
-      "name": "Pineapple Juice Medium",
-      "description": "Pineapple Juice Medium",
-      "price": 7700,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Pineapple-Juice-Medium.png",
-      "available": true,
-      "sequence": 160,
-      "optionGroupIds": []
-    },
-    {
       "id": "iced-mocha-float",
       "categoryId": "beverages",
       "name": "Iced Mocha Float",
@@ -1359,72 +1395,6 @@
       "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Iced-Mocha-Float.png",
       "available": true,
       "sequence": 170,
-      "optionGroupIds": []
-    },
-    {
-      "id": "iced-latte-large",
-      "categoryId": "beverages",
-      "name": "Iced Latte Large",
-      "description": "Smooth and creamy iced latte.",
-      "price": 8000,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Iced-Latte.png",
-      "available": true,
-      "sequence": 200,
-      "optionGroupIds": []
-    },
-    {
-      "id": "coke-larger",
-      "categoryId": "beverages",
-      "name": "Coke Larger",
-      "description": "Coke Larger",
-      "price": 8200,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Larger.png",
-      "available": true,
-      "sequence": 210,
-      "optionGroupIds": []
-    },
-    {
-      "id": "coke-zero-large",
-      "categoryId": "beverages",
-      "name": "Coke Zero Large",
-      "description": "Coke Zero Large",
-      "price": 8200,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Zero-Large.png",
-      "available": true,
-      "sequence": 220,
-      "optionGroupIds": []
-    },
-    {
-      "id": "sprite-large",
-      "categoryId": "beverages",
-      "name": "Sprite Large",
-      "description": "Sprite Large",
-      "price": 8200,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Sprite-Large.png",
-      "available": true,
-      "sequence": 230,
-      "optionGroupIds": []
-    },
-    {
-      "id": "minute-maid-orange-juice-drink-large",
-      "categoryId": "beverages",
-      "name": "Minute Maid Orange Juice Drink Large",
-      "description": "Minute Maid Orange Juice Drink Large",
-      "price": 8700,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Minute-Maid-Orange-Juice-Drink-Large.png",
-      "available": true,
-      "sequence": 250,
-      "optionGroupIds": []
-    },
-    {
-      "id": "pineapple-juice-large",
-      "categoryId": "beverages",
-      "name": "Pineapple Juice Large",
-      "description": "Pineapple Juice Large",
-      "price": 8700,
-      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Pineapple-Juice-Large.png",
-      "available": true,
-      "sequence": 260,
       "optionGroupIds": []
     },
     {
@@ -1551,6 +1521,97 @@
       "optionGroupIds": [
         "choose-drink",
         "upsize-drink"
+      ]
+    },
+    {
+      "id": "coke",
+      "categoryId": "beverages",
+      "name": "Coke",
+      "description": "Coke",
+      "price": 6100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Regular.png",
+      "available": true,
+      "sequence": 50,
+      "optionGroupIds": [
+        "size-coke"
+      ]
+    },
+    {
+      "id": "coke-zero",
+      "categoryId": "beverages",
+      "name": "Coke Zero",
+      "description": "Coke Zero",
+      "price": 6100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Zero-Regular.png",
+      "available": true,
+      "sequence": 60,
+      "optionGroupIds": [
+        "size-coke-zero"
+      ]
+    },
+    {
+      "id": "sprite",
+      "categoryId": "beverages",
+      "name": "Sprite",
+      "description": "Sprite",
+      "price": 6100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Sprite-Regular.png",
+      "available": true,
+      "sequence": 70,
+      "optionGroupIds": [
+        "size-sprite"
+      ]
+    },
+    {
+      "id": "iced-tea",
+      "categoryId": "beverages",
+      "name": "Iced Tea",
+      "description": "Iced Tea",
+      "price": 6600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Iced-Tea-Regular.png",
+      "available": true,
+      "sequence": 80,
+      "optionGroupIds": [
+        "size-iced-tea"
+      ]
+    },
+    {
+      "id": "minute-maid-orange",
+      "categoryId": "beverages",
+      "name": "Minute Maid Orange Juice Drink",
+      "description": "Minute Maid Orange Juice Drink",
+      "price": 6600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Minute-Maid-Orange-Juice-Drink-Regular.png",
+      "available": true,
+      "sequence": 90,
+      "optionGroupIds": [
+        "size-minute-maid-orange"
+      ]
+    },
+    {
+      "id": "pineapple-juice",
+      "categoryId": "beverages",
+      "name": "Pineapple Juice",
+      "description": "Pineapple Juice",
+      "price": 6600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Pineapple-Juice-Regular.png",
+      "available": true,
+      "sequence": 100,
+      "optionGroupIds": [
+        "size-pineapple-juice"
+      ]
+    },
+    {
+      "id": "iced-latte",
+      "categoryId": "beverages",
+      "name": "Iced Latte",
+      "description": "Iced Latte",
+      "price": 5900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Iced-Latte-Regular.png",
+      "available": true,
+      "sequence": 20,
+      "optionGroupIds": [
+        "size-iced-latte"
       ]
     }
   ]

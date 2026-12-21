@@ -40,7 +40,7 @@ def test_aliases() -> None:
 def test_catalog_lookup_and_search(catalog: Catalog) -> None:
     assert catalog.get_item("jolly-spaghetti") is not None
     assert catalog.get_item("missing") is None
-    assert len(list(catalog.iter_items())) == 105
+    assert len(list(catalog.iter_items())) == 94
     assert catalog.search("spag")[0].id == "jolly-spaghetti"
     assert catalog.search("") == []
     assert len(catalog.search("chickenjoy", limit=2)) == 2
