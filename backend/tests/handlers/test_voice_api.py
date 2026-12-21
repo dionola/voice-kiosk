@@ -39,10 +39,10 @@ def test_transcribes_with_the_configured_region(
         return "dalawang chickenjoy"
 
     monkeypatch.setattr(voice, "_transcribe", fake)
-    response = client.post("/v1/voice/transcribe?lang=en-PH", content=PCM)
+    response = client.post("/v1/voice/transcribe?lang=en-US", content=PCM)
 
     assert response.json() == {"text": "dalawang chickenjoy"}
-    assert seen == {"size": len(PCM), "language": "en-PH", "region": "ap-southeast-1"}
+    assert seen == {"size": len(PCM), "language": "en-US", "region": "ap-southeast-1"}
 
 
 def test_streaming_wrapper_chunks_audio_and_joins_final_segments(  # noqa: C901 - nested fakes
