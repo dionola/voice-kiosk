@@ -29,6 +29,7 @@ from kiosk.api.routers import (
     reports,
     shifts,
     staff,
+    voice,
 )
 from kiosk.config import Settings, get_settings
 
@@ -68,6 +69,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(agent.router)
     app.include_router(shifts.router)
     app.include_router(staff.router)
+    app.include_router(voice.router)
     return app
 
 

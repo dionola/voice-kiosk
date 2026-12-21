@@ -1,3 +1,5 @@
+import { listenViaServer } from "./serverStt";
+
 export interface VoiceApi {
   supported: boolean;
   listen(
@@ -44,11 +46,17 @@ export function createVoiceApi(language = "fil-PH"): VoiceApi | undefined {
   const extended = window as unknown as SpeechWindow;
   const RecognitionClass = extended.SpeechRecognition ?? extended.webkitSpeechRecognition;
   const synth = extended.speechSynthesis;
-  if (!RecognitionClass && !synth) return undefined;
+  const serverBase = process.env.NEXT_PUBLIC_VOICE_STT === "server" ? (process.env.NEXT_PUBLIC_API_BASE_URL ?? "") : null;
+  const canCapture = serverBase !== null && Boolean(navigator.mediaDevices?.getUserMedia);
+  if (!RecognitionClass && !synth && !canCapture) return undefined;
 
   return {
-    supported: Boolean(RecognitionClass),
+    supported: canCapture || Boolean(RecognitionClass),
     listen(onText, onError, onPartial) {
+      if (canCapture && serverBase !== null) {
+        // Amazon Transcribe path: works in any browser with a microphone, Taglish included.
+        return listenViaServer(serverBase, language === "fil-PH" ? "tl-PH" : language, onText, onError, onPartial);
+      }
       if (!RecognitionClass) {
         onError("Speech recognition is not available in this browser");
         return () => undefined;
