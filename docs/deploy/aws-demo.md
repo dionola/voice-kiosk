@@ -79,7 +79,7 @@ Maya settlement needs a PayMongo (QR Ph) merchant account and keys; the provider
 Account month-to-date on 2026-12-21 before this stack showed up: **$0.76** (Route 53 $0.51 and Amplify
 $0.16 from older projects). Cost Explorer lags about a day, so this stack's own spend is not in that number
 yet. Budget `dionola-monthly`: **$10 per month**, alerts at 50% and 80% actual and 100% forecast to
-stephen@dionola.com.
+the account owner (set via the budget alert email).
 
 ## Not done yet
 
