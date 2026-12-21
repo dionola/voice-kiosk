@@ -20,7 +20,18 @@ export default defineConfig({
       provider: "v8",
       allowExternal: true,
       reporter: ["text", "lcov"],
-      include: [`${path.resolve(root, "../../packages/ui/src")}/**/*.{ts,tsx}`],
+      include: [
+        `${path.resolve(root, "../../packages/ui/src")}/**/*.{ts,tsx}`,
+        // core logic of the feature packages: cart view, order confirmation, order card, queue, board polling
+        ...[
+          "kiosk/src/CartPanel.tsx",
+          "kiosk/src/OrderConfirmation.tsx",
+          "pos/src/OrderCard.tsx",
+          "pos/src/queue.ts",
+          "pos/src/errors.ts",
+          "board/src/BoardApp.tsx",
+        ].map((file) => path.resolve(root, "../../packages", file)),
+      ],
       exclude: ["**/*.d.ts"],
       thresholds: {
         lines: 90,
