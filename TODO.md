@@ -13,7 +13,9 @@
   eval and compare. Expect to tune: Transcribe custom vocabulary or language-model hints for menu words
   ("yumburger", "palabok", "chickenjoy"), number words, and a spoken confirm step.
 - [ ] Voice accuracy: English orders by US English voices reach 0.80 to 0.85 cart match end to end; synthetic Taglish
-  reaches only 0.40 to 0.53 (WER 0.47 best). Measure `lang=auto` on Taglish before making it the default.
+  reaches only 0.40 to 0.53 (WER 0.47 to 0.62). No real Filipino speakers tested. Measure `lang=auto` on Taglish before making it the default.
+- [ ] Eval cart comparison ignores options, so bundled combo drinks are not scored; compare options too. Make the
+  flaky "chickenjoy and a coke" case (asks which chickenjoy) stable.
 - [ ] Browser end-to-end tests of the serverless track in CI (today: unit tests plus the manual/weekly live smoke).
 - [ ] Unit tests for the POS shell, kitchen display, staff/shift/audit screens and `KioskApp` orchestration.
 - [ ] Remaining gaps listed under "Known gaps" in `docs/QUALITY.md` (budget action never triggered for real,

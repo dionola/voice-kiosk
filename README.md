@@ -4,7 +4,8 @@
 
 ## Live demo
 
-- **https://kiosk.dionola.com** (also https://d17ylz2z7wbp2f.cloudfront.net), AWS Singapore.
+- **https://kiosk.dionola.com** (custom domain on CloudFront with an ACM certificate; the default
+  https://d17ylz2z7wbp2f.cloudfront.net also works), AWS Singapore.
 - Kiosk `/kiosk/`, chat agent `/chat/`, cashier POS `/pos/`, kitchen `/kitchen/`, public board `/board/`,
   manager back office `/admin/`, staff login `/login/` (public demo accounts are listed in
   [`docs/reference.md`](docs/reference.md)).
@@ -35,8 +36,11 @@ back office. It runs two interchangeable backends behind one shared UI:
 The kiosk sends what the customer said (typed or transcribed) to `/v1/agent/chat`. A Bedrock model
 plans with six tools (`search_menu`, `add_item`, `update_line`, `remove_line`, `ask_clarification`,
 `checkout`). Calls run against an in-memory copy of the cart so the screen can preview them; the
-customer confirms and the same plan is applied through the normal cart service. The model never sees
-or sets a price, ids are validated against the live menu, and any model failure falls back to a
+customer confirms and the same plan is applied through the normal cart service. A drink ordered together
+with a main item that has an "Add a Drink" option (chickenjoy, burgers, spaghetti) is bundled onto that line
+at the cheaper combo price; the server guarantees this, `separate=true` opts out ("separately"), and the reply
+states the saving. Option buttons in the customizer show photos, with an icon fallback (Spicy Chickenjoy and
+Pepsi have none). The model never sees or sets a price, ids are validated against the live menu, and any model failure falls back to a
 deterministic offline planner. Details: `backend/src/kiosk/domain/agent/`.
 
 ## Voice pipeline
@@ -51,11 +55,15 @@ synthetic speech, no background noise):
 | Set | What was spoken | Mean WER | End-to-end cart match |
 | --- | --- | --- | --- |
 | English orders, 20 cases | US English voices (macOS Samantha, Polly Joanna, Matthew), `en-US` | 0.23 to 0.26 | **0.85** (Samantha), **0.80** (Joanna) |
-| Taglish orders, 30 cases | Non-Filipino synthetic voices (no Filipino voice exists), `tl-PH` / `en-US` | 0.47 to 0.77 | 0.40 to 0.53 |
-| Agent only, typed text, 60 cases | no audio | n/a | 1.00 |
+| Taglish orders, 30 cases | Non-Filipino synthetic voices (no Filipino voice exists), `tl-PH` / `en-US` | 0.47 to 0.62 | 0.40 to 0.53 |
+| Agent only, typed text, 66 cases (real Nova 2 Lite) | no audio | n/a | 0.970 |
+| Agent only, simulated ASR text, 14 cases | no audio | 0.137 | 0.929 |
 
 The English set is the fair measure of the pipeline. The Taglish set is a worst case: a voice that cannot
-pronounce Tagalog reads it, so it says little about how real Filipino speakers will do. In both, speech
+pronounce Tagalog reads it, so it says little about how real Filipino speakers will do. No real Filipino
+speakers have been tested, and all voices here are synthetic. The text cart match is 0.970 because the
+flaky case "chickenjoy and a coke" sometimes misses; the eval's cart comparison ignores options, so bundled
+drinks are checked by unit tests instead. In both, speech
 recognition (menu words like "yumburger", number words) is the weak link, not the agent. Details, per-voice
 numbers and cost: [`docs/QUALITY.md`](docs/QUALITY.md). Real-device testing with recorded human speech is in
 [`TODO.md`](TODO.md).
@@ -93,13 +101,13 @@ needed. Local staff logins and the Postgres track are described in `docs/referen
 | Gate | Where | What |
 | --- | --- | --- |
 | Backend | `cd backend && uv run pytest` | 179 tests, 90% coverage gate, ruff, mypy, function-length, bandit |
-| Frontend unit | `pnpm --filter web coverage` | 80 vitest tests, 90% line gate: kiosk menu/customizer/voice overlay, mic capture, payment modal, admin, reports |
+| Frontend unit | `pnpm --filter web coverage` | 81 vitest tests, 90% line gate: kiosk menu/customizer/voice overlay, mic capture, payment modal, admin, reports |
 | Infra | `pnpm --filter infra test` | CDK assertions, synth |
-| Agent evals, text | `evals/run_text_evals.py` | 60 cases, deterministic in CI; real Nova 2 Lite: 1.00 cart match |
+| Agent evals, text | `evals/run_text_evals.py` | 66 cases, offline planner in CI (the 6 combo cases are marked `live` and skipped there); real Nova 2 Lite: 0.970 cart match |
 | Agent evals, real audio | `evals/run_voice_real.py` | synthetic speech through Transcribe and Nova (manual, costs cents) |
 | E2E, Postgres track | `pnpm e2e` | Playwright over all six surfaces |
-| Live smoke | `pnpm e2e:live`, `smoke-live.yml` | Playwright against the deployed URL: kiosk, images, order, agent, pay, board, POS login, voice route |
-| Security | CI `security` job | gitleaks, semgrep, `pnpm audit`, `pip-audit`, Trivy on the synthesized stack |
+| Live smoke | `pnpm e2e:live`, `smoke-live.yml` | Playwright against the deployed URL, 7/7 passing: kiosk, images, order, agent, pay, board, POS login, voice route |
+| Security | CI `security` job (also see `SECURITY.md`) | gitleaks, semgrep, `pnpm audit`, `pip-audit`, Trivy on the synthesized stack |
 
 ```bash
 make check     # lint, types, backend and web tests
@@ -117,7 +125,8 @@ Current results and known gaps: [`docs/QUALITY.md`](docs/QUALITY.md). Security n
 | PayMongo hosted checkout (GCash, Maya, card) | Test mode (`sk_test_`): implemented and unit tested the same way. **Live settlement is not done**: it needs PayMongo business activation (see [`TODO.md`](TODO.md)). |
 
 The provider is chosen at runtime with `PAYMENT_PROVIDER` or SSM parameters under `/kiosk/payments`; paid status
-is confirmed server side or by a signed webhook, never from the browser. See `docs/deploy/aws-demo.md`.
+is confirmed server side or by a signed webhook, never from the browser. The `mock` provider is the default;
+Stripe and PayMongo are test-mode adapters behind one provider interface. See `docs/deploy/aws-demo.md`.
 
 ## Deploy (AWS)
 
@@ -134,8 +143,10 @@ Full runbook, costs and teardown: [`docs/deploy/aws-demo.md`](docs/deploy/aws-de
 
 - No real-money payments. Stripe and PayMongo run in test mode only; PayMongo live needs activation.
 - Voice accuracy has only been measured with synthetic speech; real-device microphone testing is open.
-- The public demo has no WAF; the Bedrock and Transcribe routes are anonymous with per-IP and daily caps
-  (see `SECURITY.md`).
+- The public demo has no WAF; the Bedrock and Transcribe routes are anonymous and rate limited in the app:
+  chat 12/min per IP, 100/hour per IP, 300/day site-wide; voice 8/min, 50/hour, 100/day. As a backstop, an AWS
+  Budgets action attaches a deny policy for Bedrock and Transcribe at 90% of the $10 monthly budget (never
+  triggered for real; see `SECURITY.md`).
 - Server-sent events do not stream through Lambda function URLs, so the AWS build polls every 3 s.
 - Browser end-to-end tests in CI cover the Postgres track; the serverless track is covered by API and unit
   tests plus the weekly or manual live smoke run.

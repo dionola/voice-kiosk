@@ -1,7 +1,8 @@
 # AWS demo deployment (cheapest version)
 
 Deployed 2026-12-21 to `ap-southeast-1` as the CloudFormation stack `Dionola-Kiosk`.
-Live URL: https://d17ylz2z7wbp2f.cloudfront.net (kiosk at `/kiosk/`, staff login at `/login/`).
+Live URL: https://kiosk.dionola.com (kiosk at `/kiosk/`, staff login at `/login/`). The default CloudFront URL
+https://d17ylz2z7wbp2f.cloudfront.net serves the same distribution.
 
 ## What is deployed
 
@@ -16,7 +17,7 @@ One CloudFront origin serves the site and the API, so there is no CORS and the s
 A CloudFront Function maps `/kiosk/` to `/kiosk/index.html`. Infra: `infra/lib/kiosk-stack.ts`.
 
 Not used on purpose (each costs money while idle): API Gateway, NAT gateway, Aurora/RDS, Amplify,
-AppSync, Cognito, Secrets Manager, WAF, a custom domain.
+AppSync, Cognito, Secrets Manager, WAF.
 
 ## Deploy and tear down
 
@@ -33,6 +34,22 @@ cd ../backend && APP_ENV=local KIOSK_TABLE_NAME=<TableName from out.json> uv run
 Keep `AUTH_SECRET` and `ORDER_TOKEN_SECRET` stable across deploys or staff sessions and order links stop working.
 Tear down: `npx cdk destroy` (table and bucket are `DESTROY`, nothing to snapshot).
 
+## Custom domain
+
+Optional and off by default. The stack adds a CloudFront alias, attaches an ACM certificate and, if a hosted zone
+is given, creates the Route 53 A and AAAA alias records. The certificate must be in `us-east-1` (CloudFront
+requirement) and validated beforehand. Pass context flags to `cdk deploy`:
+
+```bash
+npx cdk deploy -c domain=kiosk.dionola.com \
+  -c certificateArn=arn:aws:acm:us-east-1:<account>:certificate/<id> \
+  -c hostedZoneId=<Z...> -c hostedZoneName=dionola.com
+```
+
+`domain` and `certificateArn` enable the alias; `hostedZoneId` and `hostedZoneName` (both needed) add the DNS
+records and the `CustomUrl` output. Without the zone flags, create the CNAME or alias to the distribution yourself.
+Code: `infra/lib/kiosk-stack.ts`.
+
 ## Agent
 
 `AGENT_PROVIDER=bedrock` turns on `backend/src/kiosk/domain/agent/llm.py` (the Next.js track has the same
@@ -41,7 +58,7 @@ agent in `apps/conventional/lib/api/agent-llm.ts`). Tools: `search_menu`, `add_i
 through the same cart service as the UI. The model never sets a price. If the model call fails the request
 falls back to the offline planner. Preview and apply share one model call through a 2 minute plan cache.
 
-Verified on the live stack, twice, with the same result:
+Verified on the live stack, twice, with the same result (this was before combo bundling, see "Combo drinks" below):
 
 | Turn | Said | Cart after |
 | --- | --- | --- |
@@ -49,6 +66,16 @@ Verified on the live stack, twice, with the same result:
 | 2 | "Actually, let's do the chickenjoy with fries" | 2-pc. Chickenjoy (spicy, Regular Fries), juice removed, ₱209.00 |
 
 Also verified on the live stack: kiosk order placed (queue #001), cashier login, order visible on the POS.
+
+## Combo drinks
+
+A drink ordered together with a main item that has an "Add a Drink" option group is bundled onto the main line at
+the cheaper combo price, not added as a separate drink. The prompt asks for it and the server guarantees it
+(`backend/src/kiosk/domain/agent/llm.py`): a standalone drink in the same request is folded into a main line of
+equal quantity when that is cheaper. `separate=true` (customer says "separately") or a main item without a drink
+option keeps it separate. The reply states the saving, for example "Pineapple Juice (combo, standard size, saves
+₱41)". Option buttons in the customizer show photos (`Option.image`), with an icon fallback where none exists
+(Spicy Chickenjoy and Pepsi). The live menu table was reseeded to carry the option images.
 
 ## Microphone (real speech to text)
 
@@ -84,6 +111,14 @@ Webhook URLs to register in the provider dashboards: `https://<site>/v1/payments
 Test keys work immediately (PayMongo and Stripe sandboxes, no money moves). PayMongo **live** settlement needs
 business activation; see `TODO.md`.
 
+## Abuse limits and budget action
+
+The chat and voice routes are anonymous, so they are capped in the app (counters in the DynamoDB table): chat 12 per
+minute per IP, 100 per hour per IP, 300 per day site-wide; voice 8 per minute, 50 per hour, 100 per day. Beyond
+that, an AWS Budgets action (stack `Dionola-Budget`, kept outside this repo) attaches a deny policy for Bedrock and
+Transcribe to the Lambda roles when actual spend passes 90% of the $10 monthly budget. It has not fired for real.
+Details and how to lift it: `SECURITY.md`, "Cost abuse controls".
+
 ## Cost
 
 | Item | Cost |
@@ -100,7 +135,8 @@ the account owner (set via the budget alert email).
 
 ## Not done yet
 
-- **Evals.** Run against the model on 2026-12-21: see `docs/QUALITY.md` (about $0.27 per full 74-case pass).
+- **Evals.** Run against the model: see `docs/QUALITY.md`. Text set is 66 cases, real Nova 2 Lite cart match 0.970
+  (one flaky case, "chickenjoy and a coke"); the eval's cart comparison ignores options. Roughly $0.29 per text pass.
 - **Lambda concurrency cap.** The account quota is 10, which leaves no room to reserve any. Abuse is limited by
   per-IP and daily caps in the app and a budget action that denies Bedrock and Transcribe at 90% of the budget
   (`SECURITY.md`, "Cost abuse controls").
@@ -108,13 +144,11 @@ the account owner (set via the budget alert email).
 - **Staff logins are public demo accounts** (`SEED_DEMO_STAFF=true`): manager and cashier, passwords in the README.
 - **Realtime.** The serverless event stream is in-process, so the board and kitchen screens need polling or
   AppSync Events on Lambda. Check the board live before linking it.
-- **Voice.** Browser `SpeechRecognition` works in Chrome only. Transcribe `tl-PH` and Polly are not wired.
+- **Voice.** Transcribe is wired (see Microphone above). Measured only with synthetic, non-Filipino voices; no real
+  Filipino speakers tested. Polly spoken replies are not wired.
 - **Python track contracts.** `AgentPreviewItem` gained `change` and `options`; the TypeScript contract package
   is updated and the Python schema is updated, but there is no cross-track contract test for it yet.
-- **Unit tests for the agent.** `llm.py` has none, so backend coverage fell below the 90% gate (87.7%). Needs a
-  fake Bedrock client test. Also 59 ruff style findings in the new file (long lines, function imports).
-- **Pepsi.** The menu has no standalone Pepsi item, only Coke, Coke Zero and Sprite. Pepsi exists as an add-on.
-- **Custom domain, TLS and `kiosk.dionola.com`** still point at the old build.
+- **Pepsi.** The menu has no standalone Pepsi item, only Coke, Coke Zero and Sprite. Pepsi exists as an add-on, without a photo.
 - **Model.** Nova 2 Lite follows the cart rules most of the time, not always. Claude models are blocked on this
   account until the Anthropic use-case form is submitted.
 
