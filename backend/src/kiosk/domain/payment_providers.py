@@ -70,8 +70,11 @@ class PaymentProvider(Protocol):
 def urllib_http(
     method: str, url: str, headers: dict[str, str], body: bytes | None
 ) -> tuple[int, dict[str, Any]]:
+    if not url.startswith("https://"):
+        raise ProviderError("payment provider URL must be https")
     request = urllib.request.Request(url, data=body, method=method, headers=headers)  # noqa: S310
     try:
+        # nosemgrep
         with urllib.request.urlopen(  # noqa: S310  # nosec B310
             request, timeout=HTTP_TIMEOUT_SECONDS
         ) as response:

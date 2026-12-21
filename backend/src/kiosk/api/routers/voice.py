@@ -16,7 +16,7 @@ router = APIRouter(prefix="/v1/voice", tags=["voice"])
 
 MAX_BYTES = 16_000 * 2 * 15  # 15 seconds of 16-bit audio
 CHUNK = 32_000
-LANGUAGES = {"tl-PH", "en-US", "en-PH"}
+LANGUAGES = {"tl-PH", "en-US"}  # Transcribe streaming has no en-PH
 
 
 class Transcript(BaseModel):
