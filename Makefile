@@ -4,7 +4,7 @@ PY := cd backend && $(UV) run
 LOCAL_ENV := APP_ENV=local AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_SECURITY_TOKEN=test AWS_SESSION_TOKEN=test AWS_DEFAULT_REGION=ap-southeast-1 AWS_REGION=ap-southeast-1 AWS_ENDPOINT_URL_DYNAMODB=http://localhost:8001 KIOSK_TABLE_NAME=kiosk-local BRANCH_ID=demo MENU_DATA_PATH=$(CURDIR)/backend/data/menu.json
 PY_LOCAL := cd backend && $(LOCAL_ENV) $(UV) run
 
-.PHONY: setup dev api web dynamodb seed test test-backend test-web lint fmt typecheck synth check
+.PHONY: setup dev api web dynamodb seed test test-backend test-web lint fmt typecheck synth check audit
 
 setup:
 	pnpm install
@@ -39,6 +39,7 @@ coverage:
 
 lint:
 	$(PY) ruff check .
+	$(PY) ruff format --check .
 	$(PY) python scripts/check_function_length.py src
 	$(PY) mypy src
 	pnpm --filter web lint
@@ -54,6 +55,11 @@ typecheck:
 
 synth:
 	pnpm --filter infra synth
+
+audit:
+	pnpm audit
+	cd backend && $(UV) export --all-extras --no-hashes --no-emit-project -o /tmp/kiosk-req.txt && uvx pip-audit@2.9.0 -r /tmp/kiosk-req.txt --disable-pip --no-deps
+	cd backend && uvx bandit@1.8.6 -r src -q
 
 check: lint typecheck test synth
 

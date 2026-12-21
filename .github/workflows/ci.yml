@@ -17,9 +17,9 @@ jobs:
     name: Web (lint, types, unit, build)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: pnpm
@@ -36,18 +36,20 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
           enable-cache: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - run: uv sync --all-extras
       - run: uv run ruff check .
+      - run: uv run ruff format --check .
       - run: uv run python scripts/check_function_length.py src
       - run: uv run mypy src
       - run: uv run pytest
+      - run: uvx bandit@1.8.6 -r src -q
 
   conventional:
     name: Conventional (Drizzle, Postgres, tests)
@@ -68,9 +70,9 @@ jobs:
     env:
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/kiosk
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: pnpm
@@ -101,9 +103,9 @@ jobs:
     env:
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/kiosk
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: pnpm
@@ -112,7 +114,7 @@ jobs:
       - run: pnpm --filter conventional db:seed
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm exec playwright test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
           name: playwright-results
@@ -127,17 +129,17 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
           enable-cache: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - run: uv sync --all-extras
       - run: uv run python ../evals/run_text_evals.py
       - run: uv run python ../evals/run_voice_evals.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: eval-results
           path: |
@@ -148,13 +150,56 @@ jobs:
     name: Infra (types, tests, synth)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter infra typecheck
       - run: pnpm --filter infra test
+      - run: mkdir -p infra/dist/api apps/web/out
       - run: pnpm --filter infra synth
+        env:
+          AUTH_SECRET: ci-only-not-a-real-secret
+          ORDER_TOKEN_SECRET: ci-only-not-a-real-secret
+
+  security:
+    name: Security (secrets, SAST, dependencies, IaC)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan (full history)
+        run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.3 git /repo --no-banner
+      - name: SAST (semgrep)
+        run: >
+          docker run --rm -v "$PWD:/src" returntocorp/semgrep:1.130.0
+          semgrep scan --config p/default --config p/python --config p/typescript
+          --metrics=off --error --exclude node_modules --exclude .venv /src
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: JavaScript dependency audit
+        run: pnpm audit
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - name: Python dependency audit
+        working-directory: backend
+        run: |
+          uv export --all-extras --no-hashes --no-emit-project -o /tmp/requirements.txt
+          uvx pip-audit@2.9.0 -r /tmp/requirements.txt --disable-pip --no-deps
+      - name: IaC scan (synthesized CloudFormation)
+        env:
+          AUTH_SECRET: ci-only-not-a-real-secret
+          ORDER_TOKEN_SECRET: ci-only-not-a-real-secret
+        run: |
+          mkdir -p infra/dist/api apps/web/out /tmp/iac
+          pnpm --filter infra synth > /dev/null
+          cp infra/cdk.out/*.template.json /tmp/iac/
+          docker run --rm -v /tmp/iac:/iac:ro -v "$PWD/.trivyignore:/.trivyignore:ro" \
+            aquasec/trivy:0.65.0 config --severity HIGH,CRITICAL --ignorefile /.trivyignore --exit-code 1 /iac

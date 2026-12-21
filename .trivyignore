@@ -1,0 +1,7 @@
+# Accepted for the cost-minimal public demo stack (see docs/QUALITY.md and SECURITY.md).
+# CloudFront on the default *.cloudfront.net certificate cannot set a minimum TLS version.
+AVD-AWS-0013
+# WAF costs money while idle; the demo is protected by a budget alert and Lambda concurrency limits instead.
+AVD-AWS-0011
+# S3 holds only the public static export. AWS-managed SSE-S3 is enough; a CMK adds per-request KMS cost.
+AVD-AWS-0132
