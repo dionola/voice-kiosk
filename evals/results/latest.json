@@ -1,12 +1,24 @@
 {
-  "generatedAt": "2026-12-21T05:32:48.156399+00:00",
+  "generatedAt": "2026-12-21T07:11:20.468908+00:00",
   "agent": "local-deterministic-v0",
+  "usage": null,
   "metrics": {
     "cases": 60,
     "cartMatch": 1.0,
     "clarificationRecall": 1.0,
     "clarificationPrecision": 1.0,
-    "taskSuccess": 0.9667
+    "taskSuccess": 1.0,
+    "byCategory": {
+      "bulk": "30/30",
+      "clarify": "5/5",
+      "multi": "2/2",
+      "note": "2/2",
+      "quantity": "6/6",
+      "remove": "2/2",
+      "simple": "10/10",
+      "unknown": "2/2",
+      "view": "1/1"
+    }
   },
   "gates": {
     "cartMatch": 0.9,
@@ -14,20 +26,5 @@
     "clarificationPrecision": 0.9,
     "taskSuccess": 0.9
   },
-  "failures": [
-    {
-      "id": "unknown-027",
-      "expected": [],
-      "actual": [],
-      "clarified": false,
-      "unknown": true
-    },
-    {
-      "id": "unknown-028",
-      "expected": [],
-      "actual": [],
-      "clarified": false,
-      "unknown": true
-    }
-  ]
+  "failures": []
 }

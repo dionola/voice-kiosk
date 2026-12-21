@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime
 
+import harness
 from harness import VOICE_MANIFEST_PATH, VOICE_RESULTS_PATH, canonical, run_utterance, services
 from kiosk.domain.menu.catalog import normalize
 
@@ -77,6 +78,7 @@ def run() -> dict:
         ),
     }
     return {
+        "usage": harness.METER.report() if harness.METER else None,
         "generatedAt": datetime.now(UTC).isoformat(),
         "provider": "simulated-asr-local",
         "metrics": metrics,
@@ -94,6 +96,8 @@ def main() -> int:
     print("Voice evals — simulated ASR through the local agent")
     for name, value in metrics.items():
         print(f"  {name:24s} {value}")
+    if report.get("usage"):
+        print(f"  usage                    {report['usage']}")
     for failure in report["failures"][:10]:
         print(f"   - {failure['id']}: wer={failure['wer']} got {failure['actual']}")
     failed = [
