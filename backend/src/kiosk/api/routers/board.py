@@ -16,9 +16,7 @@ OrderServiceDep = Annotated[OrderService, Depends(get_order_service)]
 @router.get("", response_model=list[BoardOrderView])
 def board(service: OrderServiceDep) -> list[BoardOrderView]:
     """Preparing and ready numbers for the public screen."""
-    orders = service.list_by_statuses(
-        [OrderStatus.PREPARING, OrderStatus.READY], limit=100
-    )
+    orders = service.list_by_statuses([OrderStatus.PREPARING, OrderStatus.READY], limit=100)
     return [
         BoardOrderView(
             order_id=order.order_id,

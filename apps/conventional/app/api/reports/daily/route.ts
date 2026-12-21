@@ -3,7 +3,6 @@ import { resolveRole } from "@/lib/server/session";
 
 import { getDailyReport } from "@/lib/api/reports";
 import { errorResponse } from "@/lib/api/http";
-import { roleSchema } from "@/lib/api/schemas";
 import { ForbiddenError } from "@/lib/domain/errors";
 
 export const dynamic = "force-dynamic";

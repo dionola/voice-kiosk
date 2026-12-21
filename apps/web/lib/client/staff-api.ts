@@ -1,4 +1,3 @@
-/* eslint-disable complexity -- thin fetch adapter */
 import type { StaffCreateInput, StaffMember, StaffUpdateInput } from "@kiosk/contracts";
 import type { StaffApi } from "@kiosk/staff";
 

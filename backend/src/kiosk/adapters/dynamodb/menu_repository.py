@@ -215,9 +215,7 @@ class MenuRepository:
             for row in rows:
                 batch.delete_item(Key={"PK": row["PK"], "SK": row["SK"]})
 
-    def _updated_options(
-        self, group: OptionGroup, raw_options: object
-    ) -> list[Option]:
+    def _updated_options(self, group: OptionGroup, raw_options: object) -> list[Option]:
         if not isinstance(raw_options, list):
             return group.options
         return [

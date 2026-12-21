@@ -3,7 +3,6 @@ import type {
   Menu,
   MenuItem,
   MenuItemCreateInput,
-  MenuItemPatch,
   MenuItemUpdateResult,
   OptionGroup,
   OptionGroupPatch,

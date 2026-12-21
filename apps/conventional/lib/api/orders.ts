@@ -1,4 +1,4 @@
-/* eslint-disable complexity, max-params, max-lines-per-function -- first slice; tighten in phase 3 */
+/* eslint-disable complexity, max-params -- first slice; tighten in phase 3 */
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import type {
   BoardOrder,

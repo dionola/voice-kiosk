@@ -145,9 +145,7 @@ class AuthService:
         updated = account.model_copy(
             update={
                 "role": role or account.role,
-                "password_hash": (
-                    hash_password(password) if password else account.password_hash
-                ),
+                "password_hash": (hash_password(password) if password else account.password_hash),
             }
         )
         self._store.put(updated)

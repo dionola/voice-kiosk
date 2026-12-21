@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { resolveRole } from "@/lib/server/session";
 
 import { errorResponse } from "@/lib/api/http";
-import { roleSchema } from "@/lib/api/schemas";
 import { getCurrentSummary } from "@/lib/api/shifts";
 import { ForbiddenError } from "@/lib/domain/errors";
 
