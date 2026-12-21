@@ -1,5 +1,9 @@
 # Voice-ordering kiosk (demo)
 
+[![CI](https://github.com/dionola/voice-kiosk/actions/workflows/ci.yml/badge.svg)](https://github.com/dionola/voice-kiosk/actions/workflows/ci.yml)
+
+**Live demo:** https://d17ylz2z7wbp2f.cloudfront.net (Singapore, AWS; payment is a demo QR page).
+
 A restaurant ordering system built end to end: a customer kiosk with a Taglish voice and chat
 ordering agent, a cashier POS, a kitchen display, a public order board, order tracking, QR payment
 and a manager back office. It runs two interchangeable backends behind one shared UI:
