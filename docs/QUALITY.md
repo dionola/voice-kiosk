@@ -46,7 +46,7 @@ Live-model evals were not run.
 | --- | --- | --- |
 | Secrets, working tree | gitleaks 8.24.3 (docker) over tracked and untracked files | pass, 0 leaks |
 | Secrets, history | gitleaks 8.24.3 over `clean/portfolio-2026` | pass, 0 leaks in all 74 commits (13 new + original history) |
-| SAST (JS/TS/Python/YAML) | semgrep 1.130.0, `p/default` `p/python` `p/typescript` (docker) | 0 code findings; 23 supply-chain hygiene findings fixed (unpinned Actions, pnpm settings) |
+| SAST (JS/TS/Python/YAML) | semgrep 1.130.0, `p/default` `p/python` `p/typescript` (docker) | 0 code findings; 23 supply-chain hygiene findings fixed (unpinned Actions, pnpm settings incl. a 7-day `minimumReleaseAge`) |
 | SAST (Python) | `uvx bandit@1.8.6 -r src` | pass (1 false positive on an enum named `PWD`, suppressed with a comment) |
 | JS dependencies | `pnpm audit` | pass, 0 known vulnerabilities (was 103 incl. 8 critical; 46 in prod) |
 | Python dependencies | `uvx pip-audit@2.9.0` on the exported lockfile | pass, 0 known vulnerabilities |
@@ -81,8 +81,6 @@ passwords, no rate limiting on the Bedrock and Transcribe routes.
 - Two text eval cases (`unknown-027`, `unknown-028`) do not count as task successes even though the cart matches
   (task success 0.967, above the 0.90 gate); the cause was not investigated.
 - Anonymous cost-abuse is possible on the public demo (Bedrock/Transcribe) until a WAF or auth is added.
-- `pnpm` `minimumReleaseAge` (delay on brand-new releases) is not enabled because some pinned
-  versions are recent.
 - Frontend code coverage is only measured for `packages/ui`; the feature packages have no unit tests.
 - Dev-only deprecation warnings remain (`eslint` 9.36, `@testing-library/jest-dom`, `@esbuild-kit`).
 - The CloudFormation stack is still named `Dionola-Kiosk` in the deployed account; renaming it needs a
