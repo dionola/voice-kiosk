@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import type { ReactNode } from "react";
 
 type ImageState = "loading" | "loaded" | "error";
@@ -19,6 +19,7 @@ interface ImageBodyProps extends LoadingImageProps {
   state: ImageState;
   onLoad: () => void;
   onError: () => void;
+  imgRef?: (img: HTMLImageElement | null) => void;
 }
 
 function ImageFallback({
@@ -56,11 +57,13 @@ function ImageFrame({
   state,
   onLoad,
   onError,
+  imgRef,
 }: Omit<ImageBodyProps, "fallback"> & { src: string }) {
   return (
     <>
       {state === "loading" && <ImageSkeleton skeletonClassName={skeletonClassName} />}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         className={`${className} transition-opacity duration-300 ${opacityClass(state)}`}
@@ -71,7 +74,7 @@ function ImageFrame({
   );
 }
 
-function ImageBody({ state, onLoad, onError, ...props }: ImageBodyProps) {
+function ImageBody({ state, onLoad, onError, imgRef, ...props }: ImageBodyProps) {
   if (!props.src) {
     return (
       <ImageFallback fallback={props.fallback} skeletonClassName={props.skeletonClassName ?? ""} />
@@ -82,22 +85,44 @@ function ImageBody({ state, onLoad, onError, ...props }: ImageBodyProps) {
       <ImageFallback fallback={props.fallback} skeletonClassName={props.skeletonClassName ?? ""} />
     );
   }
-  return <ImageFrame {...props} src={props.src} state={state} onLoad={onLoad} onError={onError} />;
+  return <ImageFrame
+      {...props}
+      src={props.src}
+      state={state}
+      onLoad={onLoad}
+      onError={onError}
+      imgRef={imgRef}
+    />;
 }
 
+/**
+ * State is derived from which src has loaded, so there is no reset effect that can race a
+ * cached image: an image already in the browser cache fires `load` before React attaches the
+ * handler (or before an effect resets state), which left it invisible at opacity 0. The ref
+ * callback also checks `img.complete` to catch that case.
+ */
 export default function LoadingImage(props: LoadingImageProps) {
-  const [state, setState] = useState<ImageState>("loading");
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const src = props.src ?? null;
 
-  useEffect(() => {
-    setState("loading");
-  }, [props.src]);
+  const imgRef = useCallback((img: HTMLImageElement | null) => {
+    if (!img || !img.complete) return;
+    if (img.naturalWidth > 0) setLoadedSrc(img.getAttribute("src"));
+    else setFailedSrc(img.getAttribute("src"));
+  }, []);
+
+  let state: ImageState = "loading";
+  if (src !== null && failedSrc === src) state = "error";
+  else if (src !== null && loadedSrc === src) state = "loaded";
 
   return (
     <ImageBody
       {...props}
       state={state}
-      onLoad={() => setState("loaded")}
-      onError={() => setState("error")}
+      imgRef={imgRef}
+      onLoad={() => setLoadedSrc(src)}
+      onError={() => setFailedSrc(src)}
     />
   );
 }
