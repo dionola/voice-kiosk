@@ -187,8 +187,17 @@ export function KioskVoiceOverlay({
                         ? `Remove ${item.name}`
                         : `${item.quantity} × ${item.name}`}
                     </p>
+                    {item.action !== "remove" && (item.options?.length || item.notes) ? (
+                      <p className="mt-1 text-2xl font-bold text-brand-yellow">
+                        {[...(item.options ?? []), ...(item.notes ? [item.notes] : [])].join(" · ")}
+                      </p>
+                    ) : null}
                     <p className="mt-1 text-lg font-semibold text-white/50">
-                      {item.action === "remove" ? "Remove from cart" : "Add to cart"}
+                      {item.action === "remove"
+                        ? "Remove from cart"
+                        : item.action === "change"
+                          ? "Update in cart"
+                          : "Add to cart"}
                     </p>
                   </div>
                 </li>

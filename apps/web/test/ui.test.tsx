@@ -32,6 +32,14 @@ describe("shared UI", () => {
     expect(onChange).toHaveBeenCalledWith(1);
   });
 
+  it("renders the large and responsive sizes", () => {
+    const { container, rerender } = render(<QuantityStepper value={2} onChange={vi.fn()} large />);
+    expect(screen.getByRole("button", { name: /increase/i })).toHaveClass("h-20");
+    rerender(<QuantityStepper value={2} onChange={vi.fn()} responsive label="Servings" />);
+    expect(screen.getByRole("button", { name: "Increase servings" })).toHaveClass("md:h-20");
+    expect(container.firstChild).toHaveClass("rounded-2xl");
+  });
+
   it("formats peso values", () => {
     expect(formatMoney(112000)).toContain("1,120.00");
   });

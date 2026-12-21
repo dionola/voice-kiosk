@@ -7,16 +7,29 @@ export function MenuGrid({
   menu,
   categoryId,
   onSelect,
+  query = "",
 }: {
   menu: Menu;
   categoryId: string;
   onSelect: (item: MenuItem) => void;
+  query?: string;
 }) {
-  const items = menu.items.filter(
-    (item) => item.available && (categoryId === "all" || item.categoryId === categoryId),
-  );
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const items = menu.items.filter((item) => {
+    if (!item.available) return false;
+    if (words.length === 0) return categoryId === "all" || item.categoryId === categoryId;
+    const haystack = `${item.name} ${item.description ?? ""}`.toLowerCase();
+    return words.every((word) => haystack.includes(word));
+  });
+  if (items.length === 0) {
+    return (
+      <p className="p-10 text-center text-xl font-semibold text-neutral-500 md:text-3xl">
+        Nothing matches &ldquo;{query}&rdquo;. Try another word.
+      </p>
+    );
+  }
   return (
-    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
       {items.map((item) => (
         <button
           key={item.id}
@@ -27,12 +40,12 @@ export function MenuGrid({
             "hover:-translate-y-0.5 hover:border-brand-red hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow/60",
           )}
         >
-          <div className="relative aspect-square w-full bg-gradient-to-br from-red-50 to-yellow-50">
+          <div className="relative aspect-square w-full bg-gradient-to-br md:aspect-[4/3] from-red-50 to-yellow-50">
             <LoadingImage src={item.image} alt={item.name} className="h-full w-full object-cover" />
           </div>
-          <div className="flex flex-1 flex-col gap-1 p-3">
-            <span className="line-clamp-2 text-xs font-bold leading-tight text-neutral-900 sm:text-sm">{item.name}</span>
-            <span className="mt-auto text-sm font-extrabold text-brand-red sm:text-base">
+          <div className="flex flex-1 flex-col gap-1 p-3 md:gap-2 md:p-5">
+            <span className="line-clamp-2 text-xs font-bold leading-tight text-neutral-900 sm:text-sm md:text-2xl">{item.name}</span>
+            <span className="mt-auto text-sm font-extrabold text-brand-red sm:text-base md:text-3xl">
               {formatMoney(item.price)}
             </span>
           </div>

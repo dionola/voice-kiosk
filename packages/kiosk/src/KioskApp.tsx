@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { CartView, Menu, MenuItem, OrderCreatedResponse, OrderType } from "@kiosk/contracts";
-import { LoadingImage, cn } from "@kiosk/ui";
+import { LoadingImage, cn, formatMoney } from "@kiosk/ui";
 import { createVoiceApi, type VoiceApi } from "@kiosk/voice";
 
 import type { KioskApi } from "./api";
@@ -24,6 +24,7 @@ export function KioskApp({
   const [menu, setMenu] = useState<Menu | null>(null);
   const [cart, setCart] = useState<CartView | null>(null);
   const [categoryId, setCategoryId] = useState("");
+  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<MenuItem | null>(null);
   const [orderType, setOrderType] = useState<OrderType>("dine-in");
   const [created, setCreated] = useState<OrderCreatedResponse | null>(null);
@@ -131,7 +132,7 @@ export function KioskApp({
       "family-meals": "chickenjoy-bucket-family-meals",
       sides: "jolly-crispy-fries-regular",
       desserts: "peach-mango-pie",
-      beverages: "coke-regular",
+      beverages: "coke",
     };
     const itemId = preferred[id];
     return (itemId && menu.items.find((item) => item.id === itemId)?.image) || fallback;
@@ -161,7 +162,7 @@ export function KioskApp({
           </div>
         )}
         <div className="flex min-h-0 flex-1">
-          <aside className="no-scrollbar w-[104px] shrink-0 space-y-2.5 overflow-y-auto border-r border-red-100 bg-white/80 p-2 sm:w-32 sm:space-y-3 sm:p-3 md:w-40 lg:w-48">
+          <aside className="no-scrollbar w-[104px] shrink-0 space-y-2.5 overflow-y-auto border-r border-red-100 bg-white/80 p-2 sm:w-32 sm:space-y-3 sm:p-3 md:w-52 md:space-y-4 lg:w-56">
             {menu.categories.map((category) => {
               const active = category.id === categoryId;
               return (
@@ -169,7 +170,10 @@ export function KioskApp({
                   key={category.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setCategoryId(category.id)}
+                  onClick={() => {
+                    setCategoryId(category.id);
+                    setQuery("");
+                  }}
                   className={cn(
                     "w-full overflow-hidden rounded-2xl text-left shadow-sm transition-all",
                     active
@@ -185,7 +189,7 @@ export function KioskApp({
                       fallback={<span className="text-4xl">🍽️</span>}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-                    <p className="absolute bottom-1.5 left-2 right-2 text-[11px] font-bold leading-tight text-white drop-shadow sm:text-xs">
+                    <p className="absolute bottom-1.5 left-2 right-2 text-[11px] font-bold leading-tight text-white drop-shadow sm:text-xs md:bottom-3 md:text-xl">
                       {category.name}
                     </p>
                   </div>
@@ -195,53 +199,69 @@ export function KioskApp({
           </aside>
 
           <section className="flex min-w-0 flex-1 flex-col">
-            <header className="flex shrink-0 items-end justify-between px-4 pb-2 pt-4">
-              <h1 className="text-2xl font-extrabold tracking-tight text-red-800 drop-shadow-sm md:text-3xl">
-                {categoryName}
+            <header className="flex shrink-0 items-center justify-between gap-4 px-4 pb-2 pt-4 md:px-6 md:pb-4 md:pt-6">
+              <h1 className="min-w-0 truncate text-2xl font-extrabold tracking-tight text-red-800 drop-shadow-sm md:text-5xl">
+                {query.trim() ? "Search results" : categoryName}
               </h1>
-              {tableId && (
-                <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
-                  Table {tableId}
-                </span>
-              )}
+              <div className="flex items-center gap-3">
+                {tableId && (
+                  <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
+                    Table {tableId}
+                  </span>
+                )}
+                <label className="relative block">
+                  <span className="sr-only">Search the menu</span>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Search menu"
+                    className="h-11 w-40 rounded-full border border-red-200 bg-white pl-4 pr-4 text-base outline-none focus:border-brand-red focus:ring-4 focus:ring-brand-yellow/40 sm:w-56 md:h-16 md:w-80 md:pl-6 md:text-2xl"
+                  />
+                </label>
+              </div>
             </header>
-            <div className="no-scrollbar flex-1 overflow-y-auto px-3 pb-28 sm:px-4">
-              <MenuGrid menu={menu} categoryId={categoryId} onSelect={setSelected} />
+            <div className="no-scrollbar flex-1 overflow-y-auto px-3 pb-32 sm:px-4 md:px-6 md:pb-48">
+              <MenuGrid menu={menu} categoryId={categoryId} onSelect={setSelected} query={query} />
             </div>
           </section>
         </div>
       </main>
 
-      <div className="fixed bottom-6 right-5 z-40 flex flex-col items-end gap-3 sm:bottom-8 sm:right-8">
-        <button
-          type="button"
-          onClick={() => setShowCart(true)}
-          disabled={itemCount === 0}
-          aria-label="Open cart"
-          className={cn(
-            "relative flex h-16 w-16 items-center justify-center rounded-full text-3xl shadow-2xl transition sm:h-20 sm:w-20",
-            itemCount > 0
-              ? "bg-white text-brand-red hover:scale-105"
-              : "cursor-not-allowed bg-white/50 text-neutral-400 opacity-60",
-          )}
-        >
-          🛒
-          {itemCount > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full border-4 border-white bg-brand-yellow text-xs font-black text-red-700">
-              {itemCount}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 p-3 sm:p-6 md:p-8">
+        <div className="pointer-events-auto mx-auto flex max-w-[1500px] gap-3 md:gap-6">
+          <button
+            type="button"
+            onClick={() => setShowAI(true)}
+            aria-label="Open Jollibee AI"
+            className="flex min-h-16 flex-1 items-center justify-center gap-3 rounded-2xl bg-brand-yellow px-4 text-lg font-black text-brand-ink shadow-2xl transition hover:bg-yellow-400 md:min-h-28 md:gap-5 md:rounded-3xl md:text-4xl"
+          >
+            <svg viewBox="0 0 24 24" className="h-8 w-8 md:h-14 md:w-14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+            </svg>
+            Order by voice
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowCart(true)}
+            disabled={itemCount === 0}
+            aria-label="Open cart"
+            className={cn(
+              "flex min-h-16 flex-1 items-center justify-center gap-3 rounded-2xl px-5 text-lg font-black shadow-2xl transition md:min-h-28 md:gap-5 md:rounded-3xl md:px-10 md:text-4xl",
+              itemCount > 0
+                ? "bg-brand-red text-white hover:bg-red-700"
+                : "cursor-not-allowed bg-neutral-200 text-neutral-500",
+            )}
+          >
+            <span className="flex items-center gap-3">
+              <span aria-hidden="true">🛒</span>
+              {itemCount > 0
+                ? `${formatMoney(cart.pricing.total)} (${itemCount})`
+                : "Your order is empty"}
             </span>
-          )}
-        </button>
-        <button
-          type="button"
-          onClick={() => setShowAI(true)}
-          aria-label="Open Jollibee AI"
-          className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-yellow shadow-2xl transition hover:scale-105 hover:bg-yellow-400 sm:h-20 sm:w-20"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-2xl shadow-inner sm:h-14 sm:w-14 sm:text-3xl">
-            🤖
-          </span>
-        </button>
+          </button>
+        </div>
       </div>
 
       {showCart && (
@@ -250,7 +270,7 @@ export function KioskApp({
           onClick={() => setShowCart(false)}
         >
           <div
-            className="flex h-full w-full max-w-3xl flex-col overflow-hidden bg-white sm:h-[90%] sm:rounded-3xl"
+            className="flex h-full w-full max-w-5xl flex-col overflow-hidden bg-white sm:h-[90%] sm:rounded-3xl"
             onClick={(event) => event.stopPropagation()}
           >
             <CartPanel {...cartProps} onClose={() => setShowCart(false)} />

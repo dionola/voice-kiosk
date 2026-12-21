@@ -13,6 +13,15 @@ export function LoginApp({ api }: { api: AuthApi }) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Demo shortcut: /login?demo=manager|cashier pre-fills the seeded demo account.
+  useEffect(() => {
+    const role = new URLSearchParams(window.location.search).get("demo");
+    if (role === "manager" || role === "cashier") {
+      setEmail(`${role}@jollibee.test`);
+      setPassword(`${role}123`);
+    }
+  }, []);
+
   useEffect(() => {
     api
       .me()

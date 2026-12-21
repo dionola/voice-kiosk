@@ -278,7 +278,7 @@ export function PosApp({ api, realtime }: { api: PosApi; realtime?: RealtimeApi 
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-4 p-4 lg:p-6">
-      <header className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-neutral-900 p-5 text-white shadow-lg">
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-brand-red p-5 text-white shadow-lg">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-yellow">Staff POS</p>
           <h1 className="text-3xl font-black tracking-tight">Counter queue</h1>
