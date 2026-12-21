@@ -2,14 +2,29 @@
 
 [![CI](https://github.com/dionola/voice-kiosk/actions/workflows/ci.yml/badge.svg)](https://github.com/dionola/voice-kiosk/actions/workflows/ci.yml)
 
-**Live demo:** https://d17ylz2z7wbp2f.cloudfront.net (Singapore, AWS; payment is a demo QR page).
+## Live demo
 
-A restaurant ordering system built end to end: a customer kiosk with a Taglish voice and chat
-ordering agent, a cashier POS, a kitchen display, a public order board, order tracking, QR payment
-and a manager back office. It runs two interchangeable backends behind one shared UI:
+- **https://kiosk.dionola.com** (also https://d17ylz2z7wbp2f.cloudfront.net), AWS Singapore.
+- Kiosk `/kiosk/`, chat agent `/chat/`, cashier POS `/pos/`, kitchen `/kitchen/`, public board `/board/`,
+  manager back office `/admin/`, staff login `/login/` (public demo accounts are listed in
+  [`docs/reference.md`](docs/reference.md)).
+- Payment is a demo QR page by default. Stripe and PayMongo test-mode checkout are built in and switchable
+  at runtime (see [Payments](#payments)). No real money moves.
 
-- **Serverless track** (the one deployed to AWS): FastAPI on Lambda, DynamoDB, Amazon Bedrock for
-  the agent, Amazon Transcribe for speech.
+| Kiosk | Customize an item |
+| --- | --- |
+| ![Kiosk home](docs/assets/shot-kiosk-home.jpg) | ![Item customizer](docs/assets/shot-kiosk-customize.jpg) |
+| **Voice and chat agent** | **QR payment** |
+| ![Assistant](docs/assets/shot-kiosk-assistant.jpg) | ![Pay page](docs/assets/shot-pay.jpg) |
+| **Cashier POS** | **Kitchen display** |
+| ![Cashier](docs/assets/shot-cashier.jpg) | ![Kitchen](docs/assets/shot-kitchen.jpg) |
+
+A restaurant ordering system built end to end: a customer kiosk with a Taglish voice and chat ordering
+agent, a cashier POS, a kitchen display, a public order board, order tracking, QR payment and a manager
+back office. It runs two interchangeable backends behind one shared UI:
+
+- **Serverless track** (the one deployed to AWS): FastAPI on Lambda, DynamoDB, Amazon Bedrock for the
+  agent, Amazon Transcribe for speech.
 - **Conventional track**: Next.js route handlers on PostgreSQL with Drizzle.
 
 > Independent demo. Not affiliated with, endorsed by or connected to Jollibee Foods Corporation.
@@ -23,6 +38,26 @@ plans with six tools (`search_menu`, `add_item`, `update_line`, `remove_line`, `
 customer confirms and the same plan is applied through the normal cart service. The model never sees
 or sets a price, ids are validated against the live menu, and any model failure falls back to a
 deterministic offline planner. Details: `backend/src/kiosk/domain/agent/`.
+
+## Voice pipeline
+
+The kiosk records the microphone in the browser (16 kHz mono PCM, stops after 1.3 s of silence) and posts
+it to `/v1/voice/transcribe`; the Lambda streams it to Amazon Transcribe (`tl-PH` or `en-US`) and the
+transcript goes to the agent like typed text, with a preview and a 5 second confirm countdown.
+
+Measured on 30 utterances read by synthetic voices (macOS and Polly; no Filipino voice exists, so an
+Indonesian voice reads Taglish) through the real Transcribe and the real Nova 2 Lite agent:
+
+| Stage | Result |
+| --- | --- |
+| Agent on typed text (60 cases) | 1.00 cart match |
+| Agent on simulated ASR text (14 cases) | 0.93 cart match |
+| Transcribe `tl-PH`, best voice | mean WER 0.47, 16 of 30 carts correct end to end |
+| Transcribe `en-US` / other voices | mean WER 0.56 to 0.77, 12 to 14 of 30 carts correct |
+
+Speech recognition, not the agent, is the weak link (menu words like "yumburger" and Tagalog number words
+are misheard), and synthetic speech is not real Taglish, so treat these as a lower-bound proxy. Details,
+per-voice numbers and cost: [`docs/QUALITY.md`](docs/QUALITY.md). Real-device testing is in [`TODO.md`](TODO.md).
 
 ## Architecture
 
@@ -52,19 +87,36 @@ make dev        # moto DynamoDB, seeded menu, API on :8000, web on :3000
 Open http://localhost:3000/kiosk. The local agent is the offline planner; no cloud credentials are
 needed. Local staff logins and the Postgres track are described in `docs/reference.md`.
 
-## Test and quality gates
+## Tests and quality gates
+
+| Gate | Where | What |
+| --- | --- | --- |
+| Backend | `cd backend && uv run pytest` | 179 tests, 90% coverage gate, ruff, mypy, function-length, bandit |
+| Frontend unit | `pnpm --filter web coverage` | 80 vitest tests, 90% line gate: kiosk menu/customizer/voice overlay, mic capture, payment modal, admin, reports |
+| Infra | `pnpm --filter infra test` | CDK assertions, synth |
+| Agent evals, text | `evals/run_text_evals.py` | 60 cases, deterministic in CI; real Nova 2 Lite: 1.00 cart match |
+| Agent evals, real audio | `evals/run_voice_real.py` | synthetic speech through Transcribe and Nova (manual, costs cents) |
+| E2E, Postgres track | `pnpm e2e` | Playwright over all six surfaces |
+| Live smoke | `pnpm e2e:live`, `smoke-live.yml` | Playwright against the deployed URL: kiosk, images, order, agent, pay, board, POS login, voice route |
+| Security | CI `security` job | gitleaks, semgrep, `pnpm audit`, `pip-audit`, Trivy on the synthesized stack |
 
 ```bash
-make check                          # ruff, function length, mypy, pytest, web lint/types/tests
-cd backend && uv run pytest         # 90% coverage gate
-pnpm --filter web coverage          # vitest
-pnpm --filter infra test            # CDK assertions
-(cd backend && uv run python ../evals/run_text_evals.py)   # deterministic agent evals
+make check     # lint, types, backend and web tests
+BASE_URL=https://kiosk.dionola.com SMOKE_CASHIER_EMAIL=... SMOKE_CASHIER_PASSWORD=... pnpm e2e:live
 ```
 
-CI (`.github/workflows/ci.yml`) runs all of the above plus gitleaks, semgrep, bandit, `pnpm audit`,
-`pip-audit` and a Trivy scan of the synthesized stack. Current results and known gaps:
-[`docs/QUALITY.md`](docs/QUALITY.md). Security notes: [`SECURITY.md`](SECURITY.md).
+Current results and known gaps: [`docs/QUALITY.md`](docs/QUALITY.md). Security notes: [`SECURITY.md`](SECURITY.md).
+
+## Payments
+
+| Provider | Status |
+| --- | --- |
+| `mock` (default) | Demo QR and pay page. Works. |
+| Stripe hosted checkout | Test mode (`sk_test_`): implemented, unit tested with fakes, webhook and refund included. Not yet run against Stripe with a real test key. |
+| PayMongo hosted checkout (GCash, Maya, card) | Test mode (`sk_test_`): implemented and unit tested the same way. **Live settlement is not done**: it needs PayMongo business activation (see [`TODO.md`](TODO.md)). |
+
+The provider is chosen at runtime with `PAYMENT_PROVIDER` or SSM parameters under `/kiosk/payments`; paid status
+is confirmed server side or by a signed webhook, never from the browser. See `docs/deploy/aws-demo.md`.
 
 ## Deploy (AWS)
 
@@ -79,16 +131,18 @@ Full runbook, costs and teardown: [`docs/deploy/aws-demo.md`](docs/deploy/aws-de
 
 ## Honest limitations
 
-- Payments are simulated. There is no real payment provider, and the QR page is a demo.
-- The public demo has no WAF or rate limiting; the Bedrock and Transcribe routes are anonymous.
-  See `SECURITY.md`.
+- No real-money payments. Stripe and PayMongo run in test mode only; PayMongo live needs activation.
+- Voice accuracy has only been measured with synthetic speech; real-device microphone testing is open.
+- The public demo has no WAF; the Bedrock and Transcribe routes are anonymous with per-IP and daily caps
+  (see `SECURITY.md`).
 - Server-sent events do not stream through Lambda function URLs, so the AWS build polls every 3 s.
-- Model quality is measured by the deterministic offline evals only; live-model evals are not run
-  in CI.
-- Browser end-to-end tests cover the Postgres track; the serverless track relies on API and unit tests.
+- Browser end-to-end tests in CI cover the Postgres track; the serverless track is covered by API and unit
+  tests plus the weekly or manual live smoke run.
 - Seeded demo staff accounts exist for reviewers and must be disabled for anything real.
+
+Open work is tracked in [`TODO.md`](TODO.md).
 
 ## Documentation
 
 `docs/reference.md` (features, API, roles), `docs/architecture.md`, `docs/deploy/aws-demo.md`,
-`docs/runbooks/`, `docs/adr/`, `PLAN.md` (original plan), `TODO.md` (backlog).
+`docs/runbooks/`, `docs/adr/`, `PLAN.md` (original plan), [`TODO.md`](TODO.md) (open items and backlog).
