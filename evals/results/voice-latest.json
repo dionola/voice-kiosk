@@ -1,0 +1,202 @@
+{
+  "generatedAt": "2026-12-04T22:17:37.676310+00:00",
+  "provider": "simulated-asr-local",
+  "metrics": {
+    "cases": 14,
+    "meanWer": 0.1369,
+    "cartMatch": 1.0,
+    "clarificationRecall": 1.0
+  },
+  "gates": {
+    "meanWer": 0.35,
+    "cartMatch": 0.9,
+    "clarificationRecall": 0.9
+  },
+  "failures": [],
+  "results": [
+    {
+      "id": "voice-001",
+      "wer": 0.0,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "yumburger",
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-002",
+      "wer": 0.0,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "yumburger",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-003",
+      "wer": 0.0,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "jolly-spaghetti",
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-004",
+      "wer": 0.0,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "palabok",
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-005",
+      "wer": 0.0,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "extra-rice",
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-006",
+      "wer": 0.0,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "coke-regular",
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-007",
+      "wer": 0.0,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "chocolate-sundae",
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-008",
+      "wer": 0.0,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "peach-mango-pie",
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-009",
+      "wer": 0.0,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "1-pc-chickenjoy",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-010",
+      "wer": 0.3333,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "jolly-spaghetti",
+          3,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-011",
+      "wer": 0.3333,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "coke-medium",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-012",
+      "wer": 0.25,
+      "cartMatch": true,
+      "clarified": false,
+      "expectedClarification": false,
+      "actual": [
+        [
+          "jolly-crispy-fries-medium",
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "voice-013",
+      "wer": 1.0,
+      "cartMatch": true,
+      "clarified": true,
+      "expectedClarification": true,
+      "actual": []
+    },
+    {
+      "id": "voice-014",
+      "wer": 0.0,
+      "cartMatch": true,
+      "clarified": true,
+      "expectedClarification": true,
+      "actual": []
+    }
+  ]
+}

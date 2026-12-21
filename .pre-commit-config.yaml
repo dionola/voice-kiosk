@@ -1,0 +1,29 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^backend/
+      - id: ruff-format
+        files: ^backend/
+  - repo: local
+    hooks:
+      - id: function-length
+        name: Python function length (max 100)
+        entry: bash -c 'cd backend && uv run python scripts/check_function_length.py src'
+        language: system
+        pass_filenames: false
+        files: ^backend/.*\.py$
+      - id: mypy
+        name: mypy strict
+        entry: bash -c 'cd backend && uv run mypy src'
+        language: system
+        pass_filenames: false
+        files: ^backend/.*\.py$
+      - id: web-typecheck
+        name: web typecheck
+        entry: pnpm --filter web typecheck
+        language: system
+        pass_filenames: false
+        files: ^apps/web/.*\.(ts|tsx)$

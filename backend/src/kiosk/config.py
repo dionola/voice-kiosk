@@ -1,0 +1,58 @@
+"""Environment configuration. One place, validated at startup."""
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import AliasChoices, Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+AppEnv = Literal["local", "test", "dev", "prod"]
+
+
+class Settings(BaseSettings):
+    """Runtime settings loaded from environment variables (or .env locally)."""
+
+    model_config = SettingsConfigDict(
+        env_file=(".env", "../.env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    app_env: AppEnv = "local"
+    aws_region: str = "ap-southeast-1"
+    dynamodb_endpoint_url: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("AWS_ENDPOINT_URL_DYNAMODB", "DYNAMODB_ENDPOINT_URL"),
+    )
+    kiosk_table_name: str = "kiosk-local"
+    branch_id: str = "demo"
+    menu_data_path: Path = Path(__file__).resolve().parents[2] / "data" / "menu.json"
+    log_level: str = "INFO"
+    git_commit: str = "local"
+    cors_origins: str = "http://localhost:3000"
+    business_timezone: str = "Asia/Manila"
+    cart_ttl_hours: int = 2
+    event_bus_name: str = "kiosk-events"
+    payments_fake_enabled: bool = True
+    order_token_secret: str = "local-dev-secret-change-me"  # noqa: S105 - local only
+    order_token_ttl_hours: int = 168
+    auth_secret: str = "local-auth-secret-change-me"  # noqa: S105 - local only
+    auth_required: bool = False
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        """Split the comma-separated CORS allowlist."""
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def is_local(self) -> bool:
+        """True when running against emulators or fakes."""
+        return self.app_env in {"local", "test"}
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return the process-wide settings object."""
+    return Settings()

@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Web
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+next-env.d.ts
+*.tsbuildinfo
+.turbo/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+.build/
+
+# Local services / data
+.moto/
+dynamodb-local/
+*.db
+*.db-journal
+
+# CDK
+cdk.out/
+.infrastructure/
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+*.pem
+.data/
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/
+
+# OpenChamber local artifacts
+.openchamber/

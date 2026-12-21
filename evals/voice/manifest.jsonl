@@ -1,0 +1,14 @@
+{"id": "voice-001", "reference": "isang yumburger", "hypothesis": "isang yumburger", "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "voice-002", "reference": "dalawang yumburger", "hypothesis": "dalawang yumburger", "expected": {"items": [{"itemId": "yumburger", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "voice-003", "reference": "jolly spaghetti", "hypothesis": "jolly spaghetti", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "voice-004", "reference": "palabok", "hypothesis": "palabok", "expected": {"items": [{"itemId": "palabok", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "voice-005", "reference": "extra rice", "hypothesis": "extra rice", "expected": {"items": [{"itemId": "extra-rice", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "voice-006", "reference": "coke regular", "hypothesis": "coke regular", "expected": {"items": [{"itemId": "coke-regular", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "voice-007", "reference": "chocolate sundae", "hypothesis": "chocolate sundae", "expected": {"items": [{"itemId": "chocolate-sundae", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "voice-008", "reference": "peach mango pie", "hypothesis": "peach mango pie", "expected": {"items": [{"itemId": "peach-mango-pie", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "voice-009", "reference": "2 1-pc chickenjoy", "hypothesis": "2 1-pc chickenjoy", "expected": {"items": [{"itemId": "1-pc-chickenjoy", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "voice-010", "reference": "3 jolly spaghetti", "hypothesis": "3 jolly spaghetti po", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 3, "notes": null}], "clarification": false}}
+{"id": "voice-011", "reference": "2 coke medium", "hypothesis": "2 coke medium lang", "expected": {"items": [{"itemId": "coke-medium", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "voice-012", "reference": "jolly crispy fries medium", "hypothesis": "jolly crispy fries medium po", "expected": {"items": [{"itemId": "jolly-crispy-fries-medium", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "voice-013", "reference": "dalawang chickenjoy", "hypothesis": "dalawang chicken joy", "expected": {"items": [], "clarification": true}}
+{"id": "voice-014", "reference": "isang spag", "hypothesis": "isang spag", "expected": {"items": [], "clarification": true}}

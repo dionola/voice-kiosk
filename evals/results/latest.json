@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-04T22:17:36.644892+00:00",
+  "agent": "local-deterministic-v0",
+  "metrics": {
+    "cases": 60,
+    "cartMatch": 1.0,
+    "clarificationRecall": 1.0,
+    "clarificationPrecision": 1.0,
+    "taskSuccess": 0.9667
+  },
+  "gates": {
+    "cartMatch": 0.9,
+    "clarificationRecall": 0.9,
+    "clarificationPrecision": 0.9,
+    "taskSuccess": 0.9
+  },
+  "failures": [
+    {
+      "id": "unknown-027",
+      "expected": [],
+      "actual": [],
+      "clarified": false,
+      "unknown": true
+    },
+    {
+      "id": "unknown-028",
+      "expected": [],
+      "actual": [],
+      "clarified": false,
+      "unknown": true
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{"id": "simple-001", "utterance": "isang Yumburger", "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "simple-002", "utterance": "dalawang Yumburger", "expected": {"items": [{"itemId": "yumburger", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "simple-003", "utterance": "2 Yumburger", "expected": {"items": [{"itemId": "yumburger", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "quantity-004", "utterance": "1-pc. Chickenjoy", "expected": {"items": [{"itemId": "1-pc-chickenjoy", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "quantity-005", "utterance": "2 1-pc chickenjoy", "expected": {"items": [{"itemId": "1-pc-chickenjoy", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "simple-006", "utterance": "Jolly Spaghetti", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "quantity-007", "utterance": "3 Jolly Spaghetti", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 3, "notes": null}], "clarification": false}}
+{"id": "simple-008", "utterance": "Palabok", "expected": {"items": [{"itemId": "palabok", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "simple-009", "utterance": "Extra Rice", "expected": {"items": [{"itemId": "extra-rice", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "simple-010", "utterance": "Coke Regular", "expected": {"items": [{"itemId": "coke-regular", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "quantity-011", "utterance": "2 Coke Medium", "expected": {"items": [{"itemId": "coke-medium", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "simple-012", "utterance": "Jolly Crispy Fries - Medium", "expected": {"items": [{"itemId": "jolly-crispy-fries-medium", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "simple-013", "utterance": "Chocolate Sundae", "expected": {"items": [{"itemId": "chocolate-sundae", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "quantity-014", "utterance": "2 Peach Mango Pie", "expected": {"items": [{"itemId": "peach-mango-pie", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "note-015", "utterance": "Yumburger walang sibuyas", "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": "no onions"}], "clarification": false}}
+{"id": "note-016", "utterance": "Jolly Spaghetti walang cheese", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 1, "notes": "no cheese"}], "clarification": false}}
+{"id": "multi-017", "utterance": "dalawang Yumburger tapos isang Jolly Spaghetti", "expected": {"items": [{"itemId": "jolly-spaghetti", "quantity": 1, "notes": null}, {"itemId": "yumburger", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "multi-018", "utterance": "Palabok at Coke Regular", "expected": {"items": [{"itemId": "coke-regular", "quantity": 1, "notes": null}, {"itemId": "palabok", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "remove-019", "utterance": "tanggalin ang Yumburger", "initial_cart": [{"itemId": "yumburger", "quantity": 1}], "expected": {"items": [], "clarification": false}}
+{"id": "remove-020", "utterance": "tanggalin ang Jolly Spaghetti", "initial_cart": [{"itemId": "jolly-spaghetti", "quantity": 2}], "expected": {"items": [], "clarification": false}}
+{"id": "view-021", "utterance": "ano nasa cart", "initial_cart": [{"itemId": "yumburger", "quantity": 1}], "expected": {"items": [{"itemId": "yumburger", "quantity": 1, "notes": null}], "clarification": false}}
+{"id": "clarify-022", "utterance": "chickenjoy", "expected": {"items": [], "clarification": true}}
+{"id": "clarify-023", "utterance": "spag", "expected": {"items": [], "clarification": true}}
+{"id": "clarify-024", "utterance": "burger", "expected": {"items": [], "clarification": true}}
+{"id": "clarify-025", "utterance": "fries", "expected": {"items": [], "clarification": true}}
+{"id": "clarify-026", "utterance": "isang Chickenjoy", "expected": {"items": [], "clarification": true}}
+{"id": "unknown-027", "utterance": "sushi", "expected": {"items": [], "clarification": false}}
+{"id": "unknown-028", "utterance": "pizza", "expected": {"items": [], "clarification": false}}
+{"id": "quantity-029", "utterance": "2 Jolly Spaghetti Family Pan", "expected": {"items": [{"itemId": "jolly-spaghetti-family-pan", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "simple-030", "utterance": "dalawang Extra Chickenjoy Gravy", "expected": {"items": [{"itemId": "extra-chickenjoy-gravy", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-031", "utterance": "2 Cheesy Yumburger", "expected": {"items": [{"itemId": "cheesy-yumburger", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-032", "utterance": "2 Bacon Cheesy Yumburger", "expected": {"items": [{"itemId": "bacon-cheesy-yumburger", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-033", "utterance": "2 Double Cheesy Yumburger", "expected": {"items": [{"itemId": "double-cheesy-yumburger", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-034", "utterance": "2 Palabok Family Pan", "expected": {"items": [{"itemId": "palabok-family-pan", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-035", "utterance": "2 Jolly Crispy Fries - Regular", "expected": {"items": [{"itemId": "jolly-crispy-fries-regular", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-036", "utterance": "2 Jolly Crispy Fries - Large", "expected": {"items": [{"itemId": "jolly-crispy-fries-large", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-037", "utterance": "2 6-pc. Chicken Nuggets", "expected": {"items": [{"itemId": "6-pc-chicken-nuggets", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-038", "utterance": "2 10-pc. Chicken Nuggets", "expected": {"items": [{"itemId": "10-pc-chicken-nuggets", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-039", "utterance": "2 Mini Chocolate Sundae", "expected": {"items": [{"itemId": "mini-chocolate-sundae", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-040", "utterance": "2 Cookies & Cream Sundae", "expected": {"items": [{"itemId": "cookies-and-cream-sundae", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-041", "utterance": "2 Mango Jelly Sundae", "expected": {"items": [{"itemId": "mango-jelly-sundae", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-042", "utterance": "2 Large Peach Mango Pie", "expected": {"items": [{"itemId": "large-peach-mango-pie", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-043", "utterance": "2 Peach Mango 3 Pies To-Go", "expected": {"items": [{"itemId": "peach-mango-3-pies-to-go", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-044", "utterance": "2 3 Original Tuna Pie", "expected": {"items": [{"itemId": "3-original-tuna-pie", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-045", "utterance": "2 3 Spicy Tuna Pie", "expected": {"items": [{"itemId": "3-spicy-tuna-pie", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-046", "utterance": "2 Large Peach Mango Pie 3 Pies To-Go", "expected": {"items": [{"itemId": "large-peach-mango-pie-3-pies-to-go", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-047", "utterance": "2 Peach Mango 6 Pies To-Go", "expected": {"items": [{"itemId": "peach-mango-6-pies-to-go", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-048", "utterance": "2 Coke Zero Regular", "expected": {"items": [{"itemId": "coke-zero-regular", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-049", "utterance": "2 Sprite Regular", "expected": {"items": [{"itemId": "sprite-regular", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-050", "utterance": "2 Iced Tea Regular", "expected": {"items": [{"itemId": "iced-tea-regular", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-051", "utterance": "2 Coke Zero Medium", "expected": {"items": [{"itemId": "coke-zero-medium", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-052", "utterance": "2 Sprite Medium", "expected": {"items": [{"itemId": "sprite-medium", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-053", "utterance": "2 Coke Larger", "expected": {"items": [{"itemId": "coke-larger", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-054", "utterance": "2 Coke Zero Large", "expected": {"items": [{"itemId": "coke-zero-large", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-055", "utterance": "2 Sprite Large", "expected": {"items": [{"itemId": "sprite-large", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-056", "utterance": "2 Extra Chickenjoy Gravy", "expected": {"items": [{"itemId": "extra-chickenjoy-gravy", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-057", "utterance": "2 1-pc. Chickenjoy With Jolly Spaghetti", "expected": {"items": [{"itemId": "1-pc-chickenjoy-with-jolly-spaghetti", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-058", "utterance": "2 2-pc. Chickenjoy", "expected": {"items": [{"itemId": "2-pc-chickenjoy", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-059", "utterance": "2 Jolly Spaghetti Family Pan", "expected": {"items": [{"itemId": "jolly-spaghetti-family-pan", "quantity": 2, "notes": null}], "clarification": false}}
+{"id": "bulk-060", "utterance": "2 6-pc. Chickenjoy Solo", "expected": {"items": [{"itemId": "6-pc-chickenjoy-solo", "quantity": 2, "notes": null}], "clarification": false}}

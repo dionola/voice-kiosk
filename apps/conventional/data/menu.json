@@ -1,0 +1,1557 @@
+{
+  "version": "1.0+2026-01-28",
+  "currency": "PHP",
+  "categories": [
+    {
+      "id": "chickenjoy",
+      "name": "Chickenjoy",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-Solo.png",
+      "sequence": 0
+    },
+    {
+      "id": "burgers",
+      "name": "Burgers",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Yumburger-Solo.png",
+      "sequence": 10
+    },
+    {
+      "id": "jolly-spaghetti",
+      "name": "Jolly Spaghetti",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/05/Jolly-Spaghetti-Solo.png",
+      "sequence": 20
+    },
+    {
+      "id": "palabok",
+      "name": "Palabok",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/08/Palabok-Solo.png",
+      "sequence": 30
+    },
+    {
+      "id": "burger-steak",
+      "name": "Burger Steak",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Burger-Steak-Solo.png",
+      "sequence": 40
+    },
+    {
+      "id": "family-meals",
+      "name": "Family Meals",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Jolly-Crispy-Fries-Bucket.png",
+      "sequence": 50
+    },
+    {
+      "id": "sides",
+      "name": "Sides",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Extra-Chickenjoy-Gravy.png",
+      "sequence": 60
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Mini-Chocolate-Sundae.png",
+      "sequence": 70
+    },
+    {
+      "id": "beverages",
+      "name": "Beverages",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Hot-Fresh-Brew.png",
+      "sequence": 80
+    },
+    {
+      "id": "kiddie-meals",
+      "name": "Kiddie Meals",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-Kiddie-Meal.png",
+      "sequence": 90
+    },
+    {
+      "id": "super-meals",
+      "name": "Super Meals",
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Yumburger-Half-Jolly-Spaghetti-Reg.-Fries-Super-Meal-With-Drink-1.png",
+      "sequence": 100
+    }
+  ],
+  "optionGroups": {
+    "add-drink": {
+      "id": "add-drink",
+      "name": "Add a Drink",
+      "kind": "drink",
+      "required": false,
+      "minSelect": 0,
+      "maxSelect": 1,
+      "options": [
+        {
+          "id": "coke-regular",
+          "name": "Coke - Regular",
+          "priceDelta": 2000
+        },
+        {
+          "id": "coke-large",
+          "name": "Coke - Large",
+          "priceDelta": 3000
+        },
+        {
+          "id": "pepsi-regular",
+          "name": "Pepsi - Regular",
+          "priceDelta": 2000
+        },
+        {
+          "id": "pepsi-large",
+          "name": "Pepsi - Large",
+          "priceDelta": 3000
+        },
+        {
+          "id": "sprite-regular",
+          "name": "Sprite - Regular",
+          "priceDelta": 2000
+        },
+        {
+          "id": "sprite-large",
+          "name": "Sprite - Large",
+          "priceDelta": 3000
+        },
+        {
+          "id": "iced-tea-regular",
+          "name": "Iced Tea - Regular",
+          "priceDelta": 2000
+        },
+        {
+          "id": "iced-tea-large",
+          "name": "Iced Tea - Large",
+          "priceDelta": 3000
+        },
+        {
+          "id": "pineapple-juice",
+          "name": "Pineapple Juice",
+          "priceDelta": 2500
+        },
+        {
+          "id": "orange-juice",
+          "name": "Orange Juice",
+          "priceDelta": 2500
+        },
+        {
+          "id": "coke-float",
+          "name": "Coke Float",
+          "priceDelta": 4900
+        },
+        {
+          "id": "pepsi-float",
+          "name": "Pepsi Float",
+          "priceDelta": 4900
+        }
+      ]
+    },
+    "choose-drink": {
+      "id": "choose-drink",
+      "name": "Choose Your Drink",
+      "kind": "drink",
+      "required": true,
+      "minSelect": 1,
+      "maxSelect": 1,
+      "options": [
+        {
+          "id": "coke-regular",
+          "name": "Coke - Regular",
+          "priceDelta": 0
+        },
+        {
+          "id": "pepsi-regular",
+          "name": "Pepsi - Regular",
+          "priceDelta": 0
+        },
+        {
+          "id": "sprite-regular",
+          "name": "Sprite - Regular",
+          "priceDelta": 0
+        },
+        {
+          "id": "iced-tea-regular",
+          "name": "Iced Tea - Regular",
+          "priceDelta": 0
+        }
+      ]
+    },
+    "upsize-drink": {
+      "id": "upsize-drink",
+      "name": "Drink Size",
+      "kind": "drink-size",
+      "required": false,
+      "minSelect": 0,
+      "maxSelect": 1,
+      "options": [
+        {
+          "id": "upsize-to-large-drink",
+          "name": "Upsize to Large Drink",
+          "priceDelta": 1000
+        }
+      ]
+    },
+    "add-fries": {
+      "id": "add-fries",
+      "name": "Add Fries",
+      "kind": "fries",
+      "required": false,
+      "minSelect": 0,
+      "maxSelect": 1,
+      "options": [
+        {
+          "id": "regular-fries",
+          "name": "Regular Fries",
+          "priceDelta": 4000
+        },
+        {
+          "id": "large-fries",
+          "name": "Large Fries",
+          "priceDelta": 6000
+        }
+      ]
+    },
+    "chicken-type": {
+      "id": "chicken-type",
+      "name": "Chicken Type",
+      "kind": "chicken",
+      "required": true,
+      "minSelect": 1,
+      "maxSelect": 1,
+      "defaultOptionId": "regular-chickenjoy",
+      "options": [
+        {
+          "id": "regular-chickenjoy",
+          "name": "Regular Chickenjoy",
+          "priceDelta": 0
+        },
+        {
+          "id": "spicy-chickenjoy",
+          "name": "Spicy Chickenjoy",
+          "priceDelta": 0
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "1-pc-chickenjoy",
+      "categoryId": "chickenjoy",
+      "name": "1-pc. Chickenjoy",
+      "description": "Crispylicious, juicylicious fried chicken that's a joy to eat! Served with steaming rice.",
+      "price": 8500,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-Solo.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": [
+        "chicken-type",
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "1-pc-chickenjoy-with-jolly-spaghetti",
+      "categoryId": "chickenjoy",
+      "name": "1-pc. Chickenjoy With Jolly Spaghetti",
+      "description": "The perfect combo! Crispy Chickenjoy with our famous sweet-style Jolly Spaghetti. Served with rice.",
+      "price": 13500,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-With-Jolly-Spaghetti-Solo.png",
+      "available": true,
+      "sequence": 40,
+      "optionGroupIds": [
+        "chicken-type",
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "1-pc-chickenjoy-with-double-rice-and-regular-iced-tea",
+      "categoryId": "chickenjoy",
+      "name": "1-pc. Chickenjoy with Double Rice & Regular Iced Tea",
+      "description": "Crispylicious, juicylicious fried chicken that's a joy to eat! Served with steaming rice.",
+      "price": 14300,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-With-Double-Rice-Regular-Iced-Tea.png",
+      "available": true,
+      "sequence": 50,
+      "optionGroupIds": [
+        "chicken-type",
+        "choose-drink",
+        "upsize-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "1-pc-breakfast-chickenjoy",
+      "categoryId": "chickenjoy",
+      "name": "1-pc. Breakfast Chickenjoy",
+      "description": "Crispylicious, juicylicious fried chicken that's a joy to eat! Served with steaming rice.",
+      "price": 15900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/07/1-pc.-Breakfast-Chickenjoy-Solo.png",
+      "available": true,
+      "sequence": 60,
+      "optionGroupIds": [
+        "chicken-type",
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "1-pc-breakfast-chickenjoy-new-spicy",
+      "categoryId": "chickenjoy",
+      "name": "1-pc. Breakfast Chickenjoy New Spicy",
+      "description": "Our signature Chickenjoy with a spicy kick! Perfectly seasoned and fried to golden perfection. Served with rice.",
+      "price": 16500,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Breakfast-Chickenjoy-New-Spicy-Solo.avif",
+      "available": true,
+      "sequence": 70,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "1-pc-breakfast-chickenjoy-spicy",
+      "categoryId": "chickenjoy",
+      "name": "1-pc. Breakfast Chickenjoy Spicy",
+      "description": "Our signature Chickenjoy with a spicy kick! Perfectly seasoned and fried to golden perfection. Served with rice.",
+      "price": 16500,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Breakfast-Chickenjoy-Spicy-Solo.avif",
+      "available": true,
+      "sequence": 80,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "2-pc-chickenjoy",
+      "categoryId": "chickenjoy",
+      "name": "2-pc. Chickenjoy",
+      "description": "Crispylicious, juicylicious fried chicken that's a joy to eat! Served with steaming rice.",
+      "price": 16900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/2-pc.-Chickenjoy-Solo.png",
+      "available": true,
+      "sequence": 90,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ],
+      "spicySplit": {
+        "pieces": 2
+      }
+    },
+    {
+      "id": "1-pc-chickenjoy-with-jolly-spaghetti-and-coke-zero",
+      "categoryId": "chickenjoy",
+      "name": "1-pc. Chickenjoy with Jolly Spaghetti and Coke Zero",
+      "description": "The perfect combo! Crispy Chickenjoy with our famous sweet-style Jolly Spaghetti. Served with rice.",
+      "price": 17200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-with-Jolly-Spaghetti-and-Coke-Zero.png",
+      "available": true,
+      "sequence": 100,
+      "optionGroupIds": [
+        "chicken-type",
+        "choose-drink",
+        "upsize-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "1-pc-chickenjoy-kids-values-meal",
+      "categoryId": "chickenjoy",
+      "name": "1-pc. Chickenjoy Kids Values Meal",
+      "description": "Crispylicious, juicylicious fried chicken that's a joy to eat! Served with steaming rice.",
+      "price": 17500,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-Kids-Values-Meal-413x413.avif",
+      "available": true,
+      "sequence": 110,
+      "optionGroupIds": [
+        "chicken-type",
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "yumburger",
+      "categoryId": "burgers",
+      "name": "Yumburger",
+      "description": "The langhap-sarap burger! 100% beef patty with our special dressing, fresh tomatoes, and lettuce on a soft bun. Served with rice.",
+      "price": 4600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Yumburger-Solo.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "cheesy-yumburger",
+      "categoryId": "burgers",
+      "name": "Cheesy Yumburger",
+      "description": "Yumburger topped with creamy cheese for that extra sarap! Served with rice.",
+      "price": 7600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Cheesy-Yumburger-Solo.png",
+      "available": true,
+      "sequence": 10,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "bacon-cheesy-yumburger",
+      "categoryId": "burgers",
+      "name": "Bacon Cheesy Yumburger",
+      "description": "Yumburger topped with creamy cheese for that extra sarap! Served with rice.",
+      "price": 11700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Bacon-Cheesy-Yumburger-Solo.png",
+      "available": true,
+      "sequence": 20,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "champ-jr",
+      "categoryId": "burgers",
+      "name": "Champ Jr.",
+      "description": "The Big Daddy of burgers! Quarter-pound beef patty with lettuce, tomatoes, and our special dressing. Served with rice.",
+      "price": 12600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Champ-Jr.-Solo.png",
+      "available": true,
+      "sequence": 30,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "amazing-aloha-champ-jr-wo-bacon",
+      "categoryId": "burgers",
+      "name": "Amazing Aloha Champ Jr. wo Bacon",
+      "description": "Juicy burger topped with sweet pineapple, bacon, and cheese. A tropical delight! Served with rice.",
+      "price": 12600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Amazing-Aloha-Champ-Jr.-wo-Bacon.png",
+      "available": true,
+      "sequence": 40,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "jolly-spaghetti-with-yumburger",
+      "categoryId": "burgers",
+      "name": "Jolly Spaghetti With Yumburger",
+      "description": "The langhap-sarap burger! 100% beef patty with our special dressing, fresh tomatoes, and lettuce on a soft bun. Served with rice.",
+      "price": 13200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Jolly-Spaghetti-With-Yumburger-With-Drink.png",
+      "available": true,
+      "sequence": 50,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "yumburger-kids-values-meal",
+      "categoryId": "burgers",
+      "name": "Yumburger Kids Values Meal",
+      "description": "The langhap-sarap burger! 100% beef patty with our special dressing, fresh tomatoes, and lettuce on a soft bun. Served with rice.",
+      "price": 13200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Yumburger-Kids-Values-Meal-413x413.avif",
+      "available": true,
+      "sequence": 70,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "amazing-aloha-champ-jr",
+      "categoryId": "burgers",
+      "name": "Amazing Aloha Champ Jr.",
+      "description": "Juicy burger topped with sweet pineapple, bacon, and cheese. A tropical delight! Served with rice.",
+      "price": 14700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Amazing-Aloha-Champ-Jr.png",
+      "available": true,
+      "sequence": 80,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "double-cheesy-yumburger",
+      "categoryId": "burgers",
+      "name": "Double Cheesy Yumburger",
+      "description": "Double the beef, double the cheese! Two juicy patties with melted cheese. Served with rice.",
+      "price": 14900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Double-Cheesy-Yumburger-Solo.png",
+      "available": true,
+      "sequence": 90,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "jolly-spaghetti-with-cheesy-yumburger",
+      "categoryId": "burgers",
+      "name": "Jolly Spaghetti With Cheesy Yumburger",
+      "description": "Yumburger topped with creamy cheese for that extra sarap! Served with rice.",
+      "price": 15900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Jolly-Spaghetti-With-Cheesy-Yumburger-With-Drink.png",
+      "available": true,
+      "sequence": 110,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "double-amazing-aloha-champ-jr-w-o-bacon",
+      "categoryId": "burgers",
+      "name": "Double Amazing Aloha Champ Jr. w/o Bacon",
+      "description": "Juicy burger topped with sweet pineapple, bacon, and cheese. A tropical delight! Served with rice.",
+      "price": 16400,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Double-Amazing-Aloha-Champ-Jr.-wo-Bacon.png",
+      "available": true,
+      "sequence": 120,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "double-amazing-aloha-champ-jr",
+      "categoryId": "burgers",
+      "name": "Double Amazing Aloha Champ Jr.",
+      "description": "Juicy burger topped with sweet pineapple, bacon, and cheese. A tropical delight! Served with rice.",
+      "price": 18300,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Double-Amazing-Aloha-Champ-Jr.-Solo.png",
+      "available": true,
+      "sequence": 140,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "champ",
+      "categoryId": "burgers",
+      "name": "Champ",
+      "description": "The Big Daddy of burgers! Quarter-pound beef patty with lettuce, tomatoes, and our special dressing. Served with rice.",
+      "price": 21400,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Champ-Solo.png",
+      "available": true,
+      "sequence": 190,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "aloha-champ",
+      "categoryId": "burgers",
+      "name": "Aloha Champ",
+      "description": "The Big Daddy of burgers! Quarter-pound beef patty with lettuce, tomatoes, and our special dressing. Served with rice.",
+      "price": 27200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Aloha-Champ-Solo.png",
+      "available": true,
+      "sequence": 230,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "jolly-spaghetti",
+      "categoryId": "jolly-spaghetti",
+      "name": "Jolly Spaghetti",
+      "description": "Our signature sweet-style spaghetti loaded with chunky meat sauce, sliced hotdogs, and topped with cheese!",
+      "price": 7500,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/05/Jolly-Spaghetti-Solo.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "jolly-spaghetti-kids-values-meal",
+      "categoryId": "jolly-spaghetti",
+      "name": "Jolly Spaghetti Kids Values Meal",
+      "description": "Our signature sweet-style spaghetti loaded with chunky meat sauce, sliced hotdogs, and topped with cheese!",
+      "price": 15800,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Jolly-Spaghetti-Kids-Values-Meal-413x413.avif",
+      "available": true,
+      "sequence": 10,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "jolly-spaghetti-family-pan",
+      "categoryId": "jolly-spaghetti",
+      "name": "Jolly Spaghetti Family Pan",
+      "description": "Our signature sweet-style spaghetti loaded with chunky meat sauce, sliced hotdogs, and topped with cheese!",
+      "price": 26000,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/05/Jolly-Spaghetti-Family-Pan.png",
+      "available": true,
+      "sequence": 20,
+      "optionGroupIds": [
+        "add-fries"
+      ]
+    },
+    {
+      "id": "palabok",
+      "categoryId": "palabok",
+      "name": "Palabok",
+      "description": "Filipino-style rice noodles with savory shrimp sauce, topped with eggs, tinapa flakes, chicharon, and green onions.",
+      "price": 13800,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/08/Palabok-Solo.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "palabok-family-pan",
+      "categoryId": "palabok",
+      "name": "Palabok Family Pan",
+      "description": "Filipino-style rice noodles with savory shrimp sauce, topped with eggs, tinapa flakes, chicharon, and green onions.",
+      "price": 53000,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/08/Palabok-Family-Pan.png",
+      "available": true,
+      "sequence": 10,
+      "optionGroupIds": [
+        "add-fries"
+      ]
+    },
+    {
+      "id": "6-pc-burger-steak-with-palabok-family-pan",
+      "categoryId": "palabok",
+      "name": "6-pc. Burger Steak With Palabok Family Pan",
+      "description": "Filipino-style rice noodles with savory shrimp sauce, topped with eggs, tinapa flakes, chicharon, and green onions.",
+      "price": 85600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/6-pc.-Burger-Steak-With-Palabok-Family-Pan-1.png",
+      "available": true,
+      "sequence": 20,
+      "optionGroupIds": [
+        "add-fries"
+      ]
+    },
+    {
+      "id": "8-pc-burger-steak-with-palabok-family-pan",
+      "categoryId": "palabok",
+      "name": "8-pc. Burger Steak With Palabok Family Pan",
+      "description": "Filipino-style rice noodles with savory shrimp sauce, topped with eggs, tinapa flakes, chicharon, and green onions.",
+      "price": 95400,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/8-pc.-Burger-Steak-With-Palabok-Family-Pan-1.png",
+      "available": true,
+      "sequence": 30,
+      "optionGroupIds": [
+        "add-fries"
+      ]
+    },
+    {
+      "id": "1-pc-burger-steak",
+      "categoryId": "burger-steak",
+      "name": "1-pc. Burger Steak",
+      "description": "Tender beef patties smothered in rich mushroom gravy. Served with steaming rice.",
+      "price": 7600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Burger-Steak-Solo.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "2-pc-burger-steak",
+      "categoryId": "burger-steak",
+      "name": "2-pc. Burger Steak",
+      "description": "Tender beef patties smothered in rich mushroom gravy. Served with steaming rice.",
+      "price": 13000,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/2-pc.-Burger-Steak-Solo.png",
+      "available": true,
+      "sequence": 10,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "breakfast-burger-steak",
+      "categoryId": "burger-steak",
+      "name": "Breakfast Burger Steak",
+      "description": "Tender beef patties smothered in rich mushroom gravy. Served with steaming rice.",
+      "price": 13600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/07/Breakfast-Burger-Steak-Solo.png",
+      "available": true,
+      "sequence": 30,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "jolly-spaghetti-with-1-pc-burger-steak",
+      "categoryId": "burger-steak",
+      "name": "Jolly Spaghetti With 1-pc. Burger Steak",
+      "description": "Tender beef patties smothered in rich mushroom gravy. Served with steaming rice.",
+      "price": 13700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Jolly-Spaghetti-With-1-pc.-Burger-Steak-Solo.png",
+      "available": true,
+      "sequence": 40,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "1-pc-burger-steak-kids-values-meal",
+      "categoryId": "burger-steak",
+      "name": "1-pc. Burger Steak Kids Values Meal",
+      "description": "Tender beef patties smothered in rich mushroom gravy. Served with steaming rice.",
+      "price": 16100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Burger-Steak-Kids-Values-Meal-413x413.avif",
+      "available": true,
+      "sequence": 50,
+      "optionGroupIds": [
+        "add-drink",
+        "add-fries"
+      ]
+    },
+    {
+      "id": "burger-steak-family-savers",
+      "categoryId": "burger-steak",
+      "name": "Burger Steak Family Savers",
+      "description": "Tender beef patties smothered in rich mushroom gravy. Served with steaming rice.",
+      "price": 33800,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Burger-Steak-Family-Savers-1.png",
+      "available": true,
+      "sequence": 70,
+      "optionGroupIds": [
+        "add-fries"
+      ]
+    },
+    {
+      "id": "6-pc-burger-steak-family-pan",
+      "categoryId": "burger-steak",
+      "name": "6-pc. Burger Steak Family Pan",
+      "description": "Tender beef patties smothered in rich mushroom gravy. Served with steaming rice.",
+      "price": 38900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/6-pc.-Burger-Steak-Family-Pan-1.png",
+      "available": true,
+      "sequence": 80,
+      "optionGroupIds": [
+        "add-fries"
+      ]
+    },
+    {
+      "id": "8-pc-burger-steak-family-pan",
+      "categoryId": "burger-steak",
+      "name": "8-pc. Burger Steak Family Pan",
+      "description": "Tender beef patties smothered in rich mushroom gravy. Served with steaming rice.",
+      "price": 51800,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/8-pc.-Burger-Steak-Family-Pan-1.png",
+      "available": true,
+      "sequence": 90,
+      "optionGroupIds": [
+        "add-fries"
+      ]
+    },
+    {
+      "id": "6-pc-burger-steak-with-jolly-spaghetti-family-pan",
+      "categoryId": "burger-steak",
+      "name": "6-pc. Burger Steak With Jolly Spaghetti Family Pan",
+      "description": "Tender beef patties smothered in rich mushroom gravy. Served with steaming rice.",
+      "price": 62700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/6-pc.-Burger-Steak-With-Jolly-Spaghetti-Family-Pan-1.png",
+      "available": true,
+      "sequence": 100,
+      "optionGroupIds": [
+        "add-fries"
+      ]
+    },
+    {
+      "id": "8-pc-burger-steak-with-jolly-spaghetti-family-pan",
+      "categoryId": "burger-steak",
+      "name": "8-pc. Burger Steak With Jolly Spaghetti Family Pan",
+      "description": "Tender beef patties smothered in rich mushroom gravy. Served with steaming rice.",
+      "price": 71400,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/8-pc.-Burger-Steak-With-Jolly-Spaghetti-Family-Pan-1.png",
+      "available": true,
+      "sequence": 110,
+      "optionGroupIds": [
+        "add-fries"
+      ]
+    },
+    {
+      "id": "jolly-crispy-fries-bucket",
+      "categoryId": "family-meals",
+      "name": "Jolly Crispy Fries Bucket",
+      "description": "Perfect for sharing with the whole barkada or family! Value-packed and delicious.",
+      "price": 18100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Jolly-Crispy-Fries-Bucket.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": []
+    },
+    {
+      "id": "yumburger-family-savers",
+      "categoryId": "family-meals",
+      "name": "Yumburger Family Savers",
+      "description": "The langhap-sarap burger! 100% beef patty with our special dressing, fresh tomatoes, and lettuce on a soft bun. Served with rice.",
+      "price": 28700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Yumburger-Family-Savers.png",
+      "available": true,
+      "sequence": 50,
+      "optionGroupIds": []
+    },
+    {
+      "id": "4-pc-chickenjoy-family-box-solo",
+      "categoryId": "family-meals",
+      "name": "4-pc. Chickenjoy Family Box Solo",
+      "description": "Perfect for sharing with the whole barkada or family! Value-packed and delicious.",
+      "price": 33800,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/4-pc.-Chickenjoy-Family-Box-Solo-1.png",
+      "available": true,
+      "sequence": 80,
+      "optionGroupIds": [],
+      "spicySplit": {
+        "pieces": 4
+      }
+    },
+    {
+      "id": "cheesy-yumburger-family-savers",
+      "categoryId": "family-meals",
+      "name": "Cheesy Yumburger Family Savers",
+      "description": "Yumburger topped with creamy cheese for that extra sarap! Served with rice.",
+      "price": 36100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Cheesy-Yumburger-Family-Savers.png",
+      "available": true,
+      "sequence": 110,
+      "optionGroupIds": []
+    },
+    {
+      "id": "6-pc-chickenjoy-solo",
+      "categoryId": "family-meals",
+      "name": "6-pc. Chickenjoy Solo",
+      "description": "Perfect for sharing with the whole barkada or family! Value-packed and delicious.",
+      "price": 46700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/6-pc.-Chickenjoy-Solo-1.png",
+      "available": true,
+      "sequence": 170,
+      "optionGroupIds": [],
+      "spicySplit": {
+        "pieces": 6
+      }
+    },
+    {
+      "id": "8-pc-chickenjoy-solo",
+      "categoryId": "family-meals",
+      "name": "8-pc. Chickenjoy Solo",
+      "description": "Perfect for sharing with the whole barkada or family! Value-packed and delicious.",
+      "price": 57300,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/8-pc.-Chickenjoy-Solo-1.png",
+      "available": true,
+      "sequence": 250,
+      "optionGroupIds": [],
+      "spicySplit": {
+        "pieces": 8
+      }
+    },
+    {
+      "id": "6-pc-chickenjoy-bucket-with-jolly-spaghetti-family-pan",
+      "categoryId": "family-meals",
+      "name": "6-pc. Chickenjoy Bucket With Jolly Spaghetti Family Pan",
+      "description": "Perfect for sharing with the whole barkada or family! Value-packed and delicious.",
+      "price": 69700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/6-pc.-Chickenjoy-Bucket-With-Jolly-Spaghetti-Family-Pan-1.png",
+      "available": true,
+      "sequence": 300,
+      "optionGroupIds": [],
+      "spicySplit": {
+        "pieces": 6
+      }
+    },
+    {
+      "id": "chickenjoy-bucket-family-meals",
+      "categoryId": "family-meals",
+      "name": "Chickenjoy Bucket Family Meals",
+      "description": "Perfect for sharing with the whole barkada or family! Value-packed and delicious.",
+      "price": 74500,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Chickenjoy-Bucket-Family-Meals-1.png",
+      "available": true,
+      "sequence": 340,
+      "optionGroupIds": []
+    },
+    {
+      "id": "8-pc-chickenjoy-bucket-with-jolly-spaghetti-family-pan",
+      "categoryId": "family-meals",
+      "name": "8-pc. Chickenjoy Bucket With Jolly Spaghetti Family Pan",
+      "description": "Perfect for sharing with the whole barkada or family! Value-packed and delicious.",
+      "price": 79800,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/8-pc.-Chickenjoy-Bucket-With-Jolly-Spaghetti-Family-Pan-1.png",
+      "available": true,
+      "sequence": 370,
+      "optionGroupIds": [],
+      "spicySplit": {
+        "pieces": 8
+      }
+    },
+    {
+      "id": "6-pc-chickenjoy-with-palabok-family-pan",
+      "categoryId": "family-meals",
+      "name": "6-pc. Chickenjoy with Palabok Family Pan",
+      "description": "Perfect for sharing with the whole barkada or family! Value-packed and delicious.",
+      "price": 89400,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/08/6-pc.-Chickenjoy-with-Palabok-Family-Pan.png",
+      "available": true,
+      "sequence": 430,
+      "optionGroupIds": [],
+      "spicySplit": {
+        "pieces": 6
+      }
+    },
+    {
+      "id": "8-pc-chickenjoy-with-palabok-family-pan",
+      "categoryId": "family-meals",
+      "name": "8-pc. Chickenjoy with Palabok Family Pan",
+      "description": "Perfect for sharing with the whole barkada or family! Value-packed and delicious.",
+      "price": 99400,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/08/8-pc.-Chickenjoy-with-Palabok-Family-Pan.png",
+      "available": true,
+      "sequence": 480,
+      "optionGroupIds": [],
+      "spicySplit": {
+        "pieces": 8
+      }
+    },
+    {
+      "id": "extra-chickenjoy-gravy",
+      "categoryId": "sides",
+      "name": "Extra Chickenjoy Gravy",
+      "description": "Extra Chickenjoy Gravy",
+      "price": 1100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Extra-Chickenjoy-Gravy.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": []
+    },
+    {
+      "id": "extra-rice",
+      "categoryId": "sides",
+      "name": "Extra Rice",
+      "description": "Steaming hot fluffy rice.",
+      "price": 4200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Extra-Rice.png",
+      "available": true,
+      "sequence": 10,
+      "optionGroupIds": []
+    },
+    {
+      "id": "jolly-crispy-fries-regular",
+      "categoryId": "sides",
+      "name": "Jolly Crispy Fries - Regular",
+      "description": "Golden Jolly Crispy Fries - crispy on the outside, fluffy on the inside!",
+      "price": 6000,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Jolly-Crispy-Fries-Regular.png",
+      "available": true,
+      "sequence": 20,
+      "optionGroupIds": []
+    },
+    {
+      "id": "jolly-crispy-fries-medium",
+      "categoryId": "sides",
+      "name": "Jolly Crispy Fries - Medium",
+      "description": "Golden Jolly Crispy Fries - crispy on the outside, fluffy on the inside!",
+      "price": 9000,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Jolly-Crispy-Fries-Medium.png",
+      "available": true,
+      "sequence": 30,
+      "optionGroupIds": []
+    },
+    {
+      "id": "bacon-egg-and-cheese-sandwich-solo",
+      "categoryId": "sides",
+      "name": "Bacon, Egg, & Cheese Sandwich Solo",
+      "description": "Bacon, Egg, & Cheese Sandwich Solo",
+      "price": 9900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/07/Bacon-Egg-Cheese-Sandwich-Solo.png",
+      "available": true,
+      "sequence": 40,
+      "optionGroupIds": []
+    },
+    {
+      "id": "bacon-egg-and-cheese-pancake-sandwich-solo",
+      "categoryId": "sides",
+      "name": "Bacon, Egg, & Cheese Pancake Sandwich Solo",
+      "description": "Bacon, Egg, & Cheese Pancake Sandwich Solo",
+      "price": 10400,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/07/Bacon-Egg-Cheese-Pancake-Sandwich-Solo.png",
+      "available": true,
+      "sequence": 60,
+      "optionGroupIds": []
+    },
+    {
+      "id": "6-pc-chicken-nuggets",
+      "categoryId": "sides",
+      "name": "6-pc. Chicken Nuggets",
+      "description": "Bite-sized chicken pieces, breaded and fried to perfection. Great for sharing or snacking!",
+      "price": 10600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/07/6-pc.-Chicken-Nuggets.png",
+      "available": true,
+      "sequence": 70,
+      "optionGroupIds": []
+    },
+    {
+      "id": "jolly-crispy-fries-large",
+      "categoryId": "sides",
+      "name": "Jolly Crispy Fries - Large",
+      "description": "Golden Jolly Crispy Fries - crispy on the outside, fluffy on the inside!",
+      "price": 11200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Jolly-Crispy-Fries-Large.png",
+      "available": true,
+      "sequence": 80,
+      "optionGroupIds": []
+    },
+    {
+      "id": "4-pc-chicken-nuggets-kids-values-meal",
+      "categoryId": "sides",
+      "name": "4-pc. Chicken Nuggets Kids Values Meal",
+      "description": "Bite-sized chicken pieces, breaded and fried to perfection. Great for sharing or snacking!",
+      "price": 15100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/4-pc.-Chicken-Nuggets-Kids-Values-Meal-413x413.avif",
+      "available": true,
+      "sequence": 220,
+      "optionGroupIds": []
+    },
+    {
+      "id": "10-pc-chicken-nuggets",
+      "categoryId": "sides",
+      "name": "10-pc. Chicken Nuggets",
+      "description": "Bite-sized chicken pieces, breaded and fried to perfection. Great for sharing or snacking!",
+      "price": 18700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/07/10-pc.-Chicken-Nuggets.png",
+      "available": true,
+      "sequence": 260,
+      "optionGroupIds": []
+    },
+    {
+      "id": "mini-chocolate-sundae",
+      "categoryId": "desserts",
+      "name": "Mini Chocolate Sundae",
+      "description": "Creamy soft-serve ice cream topped with your choice of chocolate or caramel syrup.",
+      "price": 2700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Mini-Chocolate-Sundae.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": []
+    },
+    {
+      "id": "peach-mango-pie",
+      "categoryId": "desserts",
+      "name": "Peach Mango Pie",
+      "description": "Signature hot pie with sweet peach-mango filling in a crispy crust.",
+      "price": 4600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Peach-Mango-Pie.png",
+      "available": true,
+      "sequence": 20,
+      "optionGroupIds": []
+    },
+    {
+      "id": "tuna-pie-solo",
+      "categoryId": "desserts",
+      "name": "Tuna Pie Solo",
+      "description": "Tuna Pie Solo",
+      "price": 5300,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Tuna-Pie-Solo.png",
+      "available": true,
+      "sequence": 30,
+      "optionGroupIds": []
+    },
+    {
+      "id": "chocolate-sundae",
+      "categoryId": "desserts",
+      "name": "Chocolate Sundae",
+      "description": "Creamy soft-serve ice cream topped with your choice of chocolate or caramel syrup.",
+      "price": 5400,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Chocolate-Sundae.png",
+      "available": true,
+      "sequence": 40,
+      "optionGroupIds": []
+    },
+    {
+      "id": "cookies-and-cream-sundae",
+      "categoryId": "desserts",
+      "name": "Cookies & Cream Sundae",
+      "description": "Creamy soft-serve ice cream topped with your choice of chocolate or caramel syrup.",
+      "price": 5900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Cookies-Cream-Sundae.png",
+      "available": true,
+      "sequence": 50,
+      "optionGroupIds": []
+    },
+    {
+      "id": "mango-jelly-sundae",
+      "categoryId": "desserts",
+      "name": "Mango Jelly Sundae",
+      "description": "Creamy soft-serve ice cream topped with your choice of chocolate or caramel syrup.",
+      "price": 6500,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Mango-Jelly-Sundae.avif",
+      "available": true,
+      "sequence": 60,
+      "optionGroupIds": []
+    },
+    {
+      "id": "large-peach-mango-pie",
+      "categoryId": "desserts",
+      "name": "Large Peach Mango Pie",
+      "description": "Signature hot pie with sweet peach-mango filling in a crispy crust.",
+      "price": 6600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Large-Peach-Mango-Pie.png",
+      "available": true,
+      "sequence": 80,
+      "optionGroupIds": []
+    },
+    {
+      "id": "peach-mango-3-pies-to-go",
+      "categoryId": "desserts",
+      "name": "Peach Mango 3 Pies To-Go",
+      "description": "Peach Mango 3 Pies To-Go",
+      "price": 13700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Peach-Mango-3-Pies-To-Go.png",
+      "available": true,
+      "sequence": 100,
+      "optionGroupIds": []
+    },
+    {
+      "id": "3-original-tuna-pie",
+      "categoryId": "desserts",
+      "name": "3 Original Tuna Pie",
+      "description": "3 Original Tuna Pie",
+      "price": 15600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/3-Original-Tuna-Pie.png",
+      "available": true,
+      "sequence": 110,
+      "optionGroupIds": []
+    },
+    {
+      "id": "2-original-tuna-pie-and-1-spicy-tuna-pie",
+      "categoryId": "desserts",
+      "name": "2 Original Tuna Pie & 1 Spicy Tuna Pie",
+      "description": "2 Original Tuna Pie & 1 Spicy Tuna Pie",
+      "price": 15600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/2-Original-Tuna-Pie-1-Spicy-Tuna-Pie.png",
+      "available": true,
+      "sequence": 120,
+      "optionGroupIds": []
+    },
+    {
+      "id": "1-original-tuna-pie-and-2-spicy-tuna-pie",
+      "categoryId": "desserts",
+      "name": "1 Original Tuna Pie & 2 Spicy Tuna Pie",
+      "description": "1 Original Tuna Pie & 2 Spicy Tuna Pie",
+      "price": 15600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-Original-Tuna-Pie-2-Spicy-Tuna-Pie.png",
+      "available": true,
+      "sequence": 130,
+      "optionGroupIds": []
+    },
+    {
+      "id": "3-spicy-tuna-pie",
+      "categoryId": "desserts",
+      "name": "3 Spicy Tuna Pie",
+      "description": "3 Spicy Tuna Pie",
+      "price": 15600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/3-Spicy-Tuna-Pie.png",
+      "available": true,
+      "sequence": 140,
+      "optionGroupIds": []
+    },
+    {
+      "id": "large-peach-mango-pie-3-pies-to-go",
+      "categoryId": "desserts",
+      "name": "Large Peach Mango Pie 3 Pies To-Go",
+      "description": "Signature hot pie with sweet peach-mango filling in a crispy crust.",
+      "price": 18600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Large-Peach-Mango-Pie-3-Pies-To-Go.png",
+      "available": true,
+      "sequence": 150,
+      "optionGroupIds": []
+    },
+    {
+      "id": "peach-mango-6-pies-to-go",
+      "categoryId": "desserts",
+      "name": "Peach Mango 6 Pies To-Go",
+      "description": "Peach Mango 6 Pies To-Go",
+      "price": 25700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Peach-Mango-6-Pies-To-Go.png",
+      "available": true,
+      "sequence": 170,
+      "optionGroupIds": []
+    },
+    {
+      "id": "hot-fresh-brew",
+      "categoryId": "beverages",
+      "name": "Hot Fresh Brew",
+      "description": "Freshly brewed coffee to perk up your day.",
+      "price": 5300,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Hot-Fresh-Brew.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": []
+    },
+    {
+      "id": "iced-latte-regular",
+      "categoryId": "beverages",
+      "name": "Iced Latte Regular",
+      "description": "Smooth and creamy iced latte.",
+      "price": 5900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Iced-Latte-Regular.png",
+      "available": true,
+      "sequence": 20,
+      "optionGroupIds": []
+    },
+    {
+      "id": "soda-floats",
+      "categoryId": "beverages",
+      "name": "Soda Floats",
+      "description": "Refreshing soft drink topped with vanilla ice cream.",
+      "price": 5900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Soda-Floats.png",
+      "available": true,
+      "sequence": 30,
+      "optionGroupIds": []
+    },
+    {
+      "id": "coke-regular",
+      "categoryId": "beverages",
+      "name": "Coke Regular",
+      "description": "Coke Regular",
+      "price": 6100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Regular.png",
+      "available": true,
+      "sequence": 50,
+      "optionGroupIds": []
+    },
+    {
+      "id": "coke-zero-regular",
+      "categoryId": "beverages",
+      "name": "Coke Zero Regular",
+      "description": "Coke Zero Regular",
+      "price": 6100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Zero-Regular.png",
+      "available": true,
+      "sequence": 60,
+      "optionGroupIds": []
+    },
+    {
+      "id": "sprite-regular",
+      "categoryId": "beverages",
+      "name": "Sprite Regular",
+      "description": "Sprite Regular",
+      "price": 6100,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Sprite-Regular.png",
+      "available": true,
+      "sequence": 70,
+      "optionGroupIds": []
+    },
+    {
+      "id": "iced-tea-regular",
+      "categoryId": "beverages",
+      "name": "Iced Tea Regular",
+      "description": "Iced Tea Regular",
+      "price": 6600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Iced-Tea-Regular.png",
+      "available": true,
+      "sequence": 80,
+      "optionGroupIds": []
+    },
+    {
+      "id": "minute-maid-orange-juice-drink-regular",
+      "categoryId": "beverages",
+      "name": "Minute Maid Orange Juice Drink Regular",
+      "description": "Minute Maid Orange Juice Drink Regular",
+      "price": 6600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Minute-Maid-Orange-Juice-Drink-Regular.png",
+      "available": true,
+      "sequence": 90,
+      "optionGroupIds": []
+    },
+    {
+      "id": "pineapple-juice-regular",
+      "categoryId": "beverages",
+      "name": "Pineapple Juice Regular",
+      "description": "Pineapple Juice Regular",
+      "price": 6600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Pineapple-Juice-Regular.png",
+      "available": true,
+      "sequence": 100,
+      "optionGroupIds": []
+    },
+    {
+      "id": "coke-medium",
+      "categoryId": "beverages",
+      "name": "Coke Medium",
+      "description": "Coke Medium",
+      "price": 7200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Medium.png",
+      "available": true,
+      "sequence": 110,
+      "optionGroupIds": []
+    },
+    {
+      "id": "coke-zero-medium",
+      "categoryId": "beverages",
+      "name": "Coke Zero Medium",
+      "description": "Coke Zero Medium",
+      "price": 7200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Zero-Medium.png",
+      "available": true,
+      "sequence": 120,
+      "optionGroupIds": []
+    },
+    {
+      "id": "sprite-medium",
+      "categoryId": "beverages",
+      "name": "Sprite Medium",
+      "description": "Sprite Medium",
+      "price": 7200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Sprite-Medium.png",
+      "available": true,
+      "sequence": 130,
+      "optionGroupIds": []
+    },
+    {
+      "id": "minute-maid-orange-juice-drink-medium",
+      "categoryId": "beverages",
+      "name": "Minute Maid Orange Juice Drink Medium",
+      "description": "Minute Maid Orange Juice Drink Medium",
+      "price": 7700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Minute-Maid-Orange-Juice-Drink-Medium.png",
+      "available": true,
+      "sequence": 150,
+      "optionGroupIds": []
+    },
+    {
+      "id": "pineapple-juice-medium",
+      "categoryId": "beverages",
+      "name": "Pineapple Juice Medium",
+      "description": "Pineapple Juice Medium",
+      "price": 7700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Pineapple-Juice-Medium.png",
+      "available": true,
+      "sequence": 160,
+      "optionGroupIds": []
+    },
+    {
+      "id": "iced-mocha-float",
+      "categoryId": "beverages",
+      "name": "Iced Mocha Float",
+      "description": "Refreshing soft drink topped with vanilla ice cream.",
+      "price": 8000,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Iced-Mocha-Float.png",
+      "available": true,
+      "sequence": 170,
+      "optionGroupIds": []
+    },
+    {
+      "id": "iced-latte-large",
+      "categoryId": "beverages",
+      "name": "Iced Latte Large",
+      "description": "Smooth and creamy iced latte.",
+      "price": 8000,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Iced-Latte.png",
+      "available": true,
+      "sequence": 200,
+      "optionGroupIds": []
+    },
+    {
+      "id": "coke-larger",
+      "categoryId": "beverages",
+      "name": "Coke Larger",
+      "description": "Coke Larger",
+      "price": 8200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Larger.png",
+      "available": true,
+      "sequence": 210,
+      "optionGroupIds": []
+    },
+    {
+      "id": "coke-zero-large",
+      "categoryId": "beverages",
+      "name": "Coke Zero Large",
+      "description": "Coke Zero Large",
+      "price": 8200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Coke-Zero-Large.png",
+      "available": true,
+      "sequence": 220,
+      "optionGroupIds": []
+    },
+    {
+      "id": "sprite-large",
+      "categoryId": "beverages",
+      "name": "Sprite Large",
+      "description": "Sprite Large",
+      "price": 8200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Sprite-Large.png",
+      "available": true,
+      "sequence": 230,
+      "optionGroupIds": []
+    },
+    {
+      "id": "minute-maid-orange-juice-drink-large",
+      "categoryId": "beverages",
+      "name": "Minute Maid Orange Juice Drink Large",
+      "description": "Minute Maid Orange Juice Drink Large",
+      "price": 8700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Minute-Maid-Orange-Juice-Drink-Large.png",
+      "available": true,
+      "sequence": 250,
+      "optionGroupIds": []
+    },
+    {
+      "id": "pineapple-juice-large",
+      "categoryId": "beverages",
+      "name": "Pineapple Juice Large",
+      "description": "Pineapple Juice Large",
+      "price": 8700,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/Pineapple-Juice-Large.png",
+      "available": true,
+      "sequence": 260,
+      "optionGroupIds": []
+    },
+    {
+      "id": "1-pc-chickenjoy-kiddie-meal",
+      "categoryId": "kiddie-meals",
+      "name": "1-pc. Chickenjoy Kiddie Meal",
+      "description": "Perfect for kids! Comes with a toy and a smile.",
+      "price": 15200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-Kiddie-Meal.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": [
+        "choose-drink",
+        "upsize-drink"
+      ]
+    },
+    {
+      "id": "4-pc-chicken-nuggets-kiddie-meal",
+      "categoryId": "kiddie-meals",
+      "name": "4-pc. Chicken Nuggets Kiddie Meal",
+      "description": "Bite-sized chicken pieces, breaded and fried to perfection. Great for sharing or snacking!",
+      "price": 15200,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/4-pc.-Chicken-Nuggets-Kiddie-Meal.png",
+      "available": true,
+      "sequence": 10,
+      "optionGroupIds": [
+        "choose-drink",
+        "upsize-drink"
+      ]
+    },
+    {
+      "id": "4-pc-chicken-nuggets-with-drink-kiddie-meal",
+      "categoryId": "kiddie-meals",
+      "name": "4-pc. Chicken Nuggets With Drink Kiddie Meal",
+      "description": "Bite-sized chicken pieces, breaded and fried to perfection. Great for sharing or snacking!",
+      "price": 16600,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/07/4-pc.-Chicken-Nuggets-With-Drink-Kiddie-Meal.png",
+      "available": true,
+      "sequence": 30,
+      "optionGroupIds": [
+        "choose-drink",
+        "upsize-drink"
+      ]
+    },
+    {
+      "id": "yumburger-half-jolly-spaghetti-and-reg-fries-super-meal-with-drink",
+      "categoryId": "super-meals",
+      "name": "Yumburger, Half Jolly Spaghetti & Reg. Fries Super Meal With Drink",
+      "description": "The langhap-sarap burger! 100% beef patty with our special dressing, fresh tomatoes, and lettuce on a soft bun. Served with rice.",
+      "price": 13900,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/Yumburger-Half-Jolly-Spaghetti-Reg.-Fries-Super-Meal-With-Drink-1.png",
+      "available": true,
+      "sequence": 0,
+      "optionGroupIds": [
+        "choose-drink",
+        "upsize-drink"
+      ]
+    },
+    {
+      "id": "1-pc-chickenjoy-new-spicy-burger-steak-half-jolly-spaghetti-super-meal",
+      "categoryId": "super-meals",
+      "name": "1-pc. Chickenjoy New Spicy Burger Steak Half Jolly Spaghetti Super Meal",
+      "description": "The ultimate value meal! Multiple items for a complete, satisfying experience.",
+      "price": 14300,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-New-Spicy-Burger-Steak-Half-Jolly-Spaghetti-Super-Meal-1-413x413.avif",
+      "available": true,
+      "sequence": 30,
+      "optionGroupIds": [
+        "choose-drink",
+        "upsize-drink"
+      ]
+    },
+    {
+      "id": "1-pc-chickenjoy-regular-fries-and-half-jolly-spaghetti-super-meal-with-drink",
+      "categoryId": "super-meals",
+      "name": "1-pc. Chickenjoy, Regular Fries & Half Jolly Spaghetti Super Meal With Drink",
+      "description": "The ultimate value meal! Multiple items for a complete, satisfying experience.",
+      "price": 18800,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2024/12/1-pc.-Chickenjoy-Regular-Fries-Half-Jolly-Spaghetti-Super-Meal-W-Drink.png",
+      "available": true,
+      "sequence": 40,
+      "optionGroupIds": [
+        "choose-drink",
+        "upsize-drink"
+      ]
+    },
+    {
+      "id": "1-pc-new-spicy-chickenjoy-regular-fries-half-jolly-spaghetti-super-meal",
+      "categoryId": "super-meals",
+      "name": "1-pc. New Spicy Chickenjoy Regular Fries Half Jolly Spaghetti Super Meal",
+      "description": "The ultimate value meal! Multiple items for a complete, satisfying experience.",
+      "price": 20300,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-New-Spicy-Chickenjoy-Regular-Fries-Half-Jolly-Spaghetti-Super-Meal-413x413.avif",
+      "available": true,
+      "sequence": 60,
+      "optionGroupIds": [
+        "choose-drink",
+        "upsize-drink"
+      ]
+    },
+    {
+      "id": "1-pc-chickenjoy-burger-steak-and-half-jolly-spaghetti-super-meal-with-drink",
+      "categoryId": "super-meals",
+      "name": "1-pc. Chickenjoy, Burger Steak & Half Jolly Spaghetti Super Meal With Drink",
+      "description": "The ultimate value meal! Multiple items for a complete, satisfying experience.",
+      "price": 21800,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-Burger-Steak-Half-Jolly-Spaghetti-Super-Meal-With-Drink-1.png",
+      "available": true,
+      "sequence": 80,
+      "optionGroupIds": [
+        "choose-drink",
+        "upsize-drink"
+      ]
+    },
+    {
+      "id": "1-pc-chickenjoy-spicy-burger-steak-half-jolly-spaghetti-super-meal-w",
+      "categoryId": "super-meals",
+      "name": "1-pc. Chickenjoy Spicy Burger Steak Half Jolly Spaghetti Super Meal W",
+      "description": "The ultimate value meal! Multiple items for a complete, satisfying experience.",
+      "price": 23000,
+      "image": "https://jollibee-menu.com/wp-content/uploads/2025/01/1-pc.-Chickenjoy-Spicy-Burger-Steak-Half-Jolly-Spaghetti-Super-Meal-w-413x413.avif",
+      "available": true,
+      "sequence": 130,
+      "optionGroupIds": [
+        "choose-drink",
+        "upsize-drink"
+      ]
+    }
+  ]
+}
