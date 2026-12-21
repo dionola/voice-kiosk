@@ -85,7 +85,7 @@ needed. Local staff logins and the Postgres track are described in `docs/referen
 
 | Gate | Where | What |
 | --- | --- | --- |
-| Backend | `cd backend && uv run pytest` | 179 tests, 90% coverage gate, ruff, mypy, function-length, bandit |
+| Backend | `cd backend && uv run pytest` | 90% coverage gate, ruff, mypy, function-length, bandit |
 | Frontend unit | `pnpm --filter web coverage` | 81 vitest tests, 90% line gate: kiosk menu/customizer/voice overlay, mic capture, payment modal, admin, reports |
 | Infra | `pnpm --filter infra test` | CDK assertions, synth |
 | Agent evals, text | `evals/run_text_evals.py` | Offline planner in CI (the 6 combo cases are marked `live` and skipped there) |
