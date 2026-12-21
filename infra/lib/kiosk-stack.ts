@@ -6,7 +6,10 @@ import * as origins from "aws-cdk-lib/aws-cloudfront-origins";
 import * as dynamodb from "aws-cdk-lib/aws-dynamodb";
 import * as iam from "aws-cdk-lib/aws-iam";
 import * as lambda from "aws-cdk-lib/aws-lambda";
+import * as acm from "aws-cdk-lib/aws-certificatemanager";
 import * as logs from "aws-cdk-lib/aws-logs";
+import * as route53 from "aws-cdk-lib/aws-route53";
+import * as targets from "aws-cdk-lib/aws-route53-targets";
 import * as s3 from "aws-cdk-lib/aws-s3";
 import * as s3deploy from "aws-cdk-lib/aws-s3-deployment";
 import type { Construct } from "constructs";
@@ -128,7 +131,17 @@ export class KioskStack extends cdk.Stack {
 }`,
       ),
     });
+    // Optional custom domain, off by default: -c domain=kiosk.example.com -c certificateArn=<us-east-1 ACM cert>
+    // -c hostedZoneId=Z... -c hostedZoneName=example.com
+    const domain = this.node.tryGetContext("domain") as string | undefined;
+    const certificateArn = this.node.tryGetContext("certificateArn") as string | undefined;
+    const hostedZoneId = this.node.tryGetContext("hostedZoneId") as string | undefined;
+    const hostedZoneName = this.node.tryGetContext("hostedZoneName") as string | undefined;
+    const customDomain = domain && certificateArn;
     const distribution = new cloudfront.Distribution(this, "Cdn", {
+      ...(customDomain
+        ? { domainNames: [domain], certificate: acm.Certificate.fromCertificateArn(this, "DomainCert", certificateArn) }
+        : {}),
       priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
       defaultRootObject: "index.html",
       defaultBehavior: {
@@ -142,6 +155,14 @@ export class KioskStack extends cdk.Stack {
       additionalBehaviors: { "/v1/*": noCache },
       errorResponses: [{ httpStatus: 403, responseHttpStatus: 404, responsePagePath: "/404.html" }],
     });
+
+    if (customDomain && hostedZoneId && hostedZoneName) {
+      const zone = route53.HostedZone.fromHostedZoneAttributes(this, "Zone", { hostedZoneId, zoneName: hostedZoneName });
+      const target = route53.RecordTarget.fromAlias(new targets.CloudFrontTarget(distribution));
+      new route53.ARecord(this, "AliasA", { zone, recordName: domain, target });
+      new route53.AaaaRecord(this, "AliasAaaa", { zone, recordName: domain, target });
+      new cdk.CfnOutput(this, "CustomUrl", { value: `https://${domain}` });
+    }
 
     if (!props.skipAssets) {
       new s3deploy.BucketDeployment(this, "SiteFiles", {
