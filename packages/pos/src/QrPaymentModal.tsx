@@ -26,13 +26,28 @@ export function QrPaymentModal({
   useEffect(() => {
     let active = true;
     api
-      .createQrPayment(order.orderId, role)
+      .createQrPayment(order.orderId, role, window.location.origin)
       .then((next) => active && setQr(next))
       .catch((reason: Error) => active && setError(reason.message));
     return () => {
       active = false;
     };
   }, [api, order.orderId, role]);
+
+  // The customer pays on their own phone; watch the order until it flips to paid.
+  useEffect(() => {
+    if (!qr) return undefined;
+    const timer = setInterval(() => {
+      api
+        .listOrders(role)
+        .then((orders) => {
+          const current = orders.find((candidate) => candidate.orderId === order.orderId);
+          if (current && current.paymentStatus === "paid") onPaid(current);
+        })
+        .catch(() => undefined);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [api, qr, role, order.orderId, onPaid]);
 
   const simulate = async () => {
     if (!qr) return;
@@ -65,10 +80,11 @@ export function QrPaymentModal({
             <img src={qr.qrImageUrl} alt="Scan to pay with GCash or Maya" className="mx-auto w-64 rounded-2xl border p-2" />
             <p className="text-3xl font-black">{formatMoney(qr.amount)}</p>
             <p className="text-xs text-neutral-500">
-              Demo QR. In production this is PayMongo QR Ph; payment.paid arrives by webhook.
+              Scan with a phone camera. The pay page opens and this screen updates when it is paid. The
+              provider is a demo; PayMongo QR Ph replaces it for real money.
             </p>
             <Button size="lg" className="w-full" disabled={busy} onClick={() => void simulate()}>
-              {busy ? "Confirming…" : "Simulate payment (demo)"}
+              {busy ? "Confirming…" : "Mark as paid (demo, no phone)"}
             </Button>
           </>
         ) : (

@@ -47,8 +47,8 @@ export const posApi: PosApi = {
       headers: { "X-Actor-Role": role, "X-Actor-Id": `${role}-pos` },
       body: JSON.stringify({ tenders, expectedVersion }),
     }),
-  createQrPayment: (orderId: string, role: Role) =>
-    request<QrPayment>(`/v1/orders/${orderId}/payments/qr`, {
+  createQrPayment: (orderId: string, role: Role, origin?: string) =>
+    request<QrPayment>(`/v1/orders/${orderId}/payments/qr${origin ? `?origin=${encodeURIComponent(origin)}` : ""}`, {
       method: "POST",
       headers: { "X-Actor-Role": role, "X-Actor-Id": `${role}-pos` },
     }),

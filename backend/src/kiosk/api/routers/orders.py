@@ -22,7 +22,7 @@ from kiosk.domain.orders.models import OrderStatus, PaymentStatus
 from kiosk.domain.orders.service import OrderService
 from kiosk.domain.orders.state_machine import Actor, Role
 from kiosk.domain.payments import PaymentMethod, PaymentTender
-from kiosk.domain.payments_qr import QrPayment, create_fake_qr
+from kiosk.domain.payments_qr import QrPayment, create_fake_qr, verify_intent
 
 router = APIRouter(prefix="/v1/orders", tags=["orders"])
 OrderServiceDep = Annotated[OrderService, Depends(get_order_service)]
@@ -123,6 +123,7 @@ def record_payment(
 def create_qr_payment(
     order_id: str,
     service: OrderServiceDep,
+    origin: str | None = None,
 ) -> QrPayment:
     """Create a demo GCash/Maya QR intent for an unpaid order."""
     order = service.get(order_id)
@@ -130,7 +131,15 @@ def create_qr_payment(
         raise HTTPException(status_code=409, detail="Order is already paid")
     if order.status is OrderStatus.CANCELLED:
         raise HTTPException(status_code=409, detail="Order is cancelled")
-    return create_fake_qr(order.order_id, order.pricing.total, datetime.now(UTC))
+    secret = get_settings().order_token_secret
+    return create_fake_qr(
+        order.order_id,
+        order.pricing.total,
+        datetime.now(UTC),
+        secret,
+        origin=origin or "https://demo.paymongo.local",
+        order_number=order.order_number_display,
+    )
 
 
 @router.post("/{order_id}/payments/qr/simulate", response_model=OrderView)
@@ -142,7 +151,11 @@ def simulate_qr_payment(
     """Local-only fake of the PayMongo payment.paid webhook."""
     if not get_settings().payments_fake_enabled:
         raise HTTPException(status_code=404, detail="Not found")
+    if not verify_intent(order_id, body.intent_id, get_settings().order_token_secret):
+        raise HTTPException(status_code=403, detail="Invalid payment link")
     order = service.get(order_id)
+    if order.payment_status is PaymentStatus.PAID:
+        return OrderView.from_order(order)
     paid = service.record_payment(
         order_id=order_id,
         tenders=[

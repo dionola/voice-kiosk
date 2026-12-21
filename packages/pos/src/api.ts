@@ -28,6 +28,6 @@ export interface PosApi {
     expectedVersion: number,
     role: Role,
   ): Promise<OrderView>;
-  createQrPayment(orderId: string, role: Role): Promise<QrPayment>;
+  createQrPayment(orderId: string, role: Role, origin?: string): Promise<QrPayment>;
   simulateQrPayment(orderId: string, intentId: string, role: Role): Promise<OrderView>;
 }

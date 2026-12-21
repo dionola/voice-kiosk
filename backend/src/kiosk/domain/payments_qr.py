@@ -7,13 +7,15 @@ PayMongo adapter replaces this module without changing the order flow.
 from __future__ import annotations
 
 import base64
+import hashlib
+import hmac
 import io
 from datetime import datetime, timedelta
+from urllib.parse import urlencode
 
 import qrcode  # type: ignore[import-untyped]
 import qrcode.image.svg  # type: ignore[import-untyped]
 
-from kiosk.adapters.ids import new_id
 from kiosk.domain.base import CamelModel
 
 
@@ -25,9 +27,28 @@ class QrPayment(CamelModel):
     expires_at: datetime
 
 
-def create_fake_qr(order_id: str, amount: int, now: datetime) -> QrPayment:
-    intent_id = new_id("pi")
-    payload = f"https://demo.paymongo.local/qr/{intent_id}?order={order_id}&amount={amount}"
+def intent_for(order_id: str, secret: str) -> str:
+    """A payment intent id only the server can mint for this order (pay links cannot be forged)."""
+    digest = hmac.new(secret.encode(), f"qr:{order_id}".encode(), hashlib.sha256).hexdigest()
+    return f"pi_{digest[:24]}"
+
+
+def verify_intent(order_id: str, intent_id: str, secret: str) -> bool:
+    return hmac.compare_digest(intent_for(order_id, secret), intent_id)
+
+
+def create_fake_qr(
+    order_id: str,
+    amount: int,
+    now: datetime,
+    secret: str,
+    origin: str = "https://demo.paymongo.local",
+    order_number: str = "",
+) -> QrPayment:
+    """The QR opens the demo pay page on this deployment; paying there marks the order paid."""
+    intent_id = intent_for(order_id, secret)
+    query = urlencode({"order": order_id, "intent": intent_id, "amount": amount, "n": order_number})
+    payload = f"{origin.rstrip('/')}/pay/?{query}"
     image = qrcode.make(payload, image_factory=qrcode.image.svg.SvgPathImage)
     buffer = io.BytesIO()
     image.save(buffer)
