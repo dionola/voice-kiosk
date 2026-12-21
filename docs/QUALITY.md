@@ -1,8 +1,9 @@
 # Quality gates
 
-Results below were produced on branch `clean/portfolio-2026` on 2026-12-21 by running each command
-locally. "Not run" means exactly that; nothing here is inferred. CI (`.github/workflows/ci.yml`)
-runs the same gates on every push and pull request, but that workflow has not yet executed on GitHub.
+Results below were produced on 2026-12-21 by running each command locally and, for CI, on GitHub
+Actions. "Not run" means exactly that; nothing here is inferred. CI (`.github/workflows/ci.yml`) runs
+the same gates on every push and pull request; all seven jobs (Backend, Web, Conventional, E2E
+(Playwright), Infra, Evals, Security) passed on `main` at `c69f51a`.
 
 ## Code quality
 
@@ -15,13 +16,13 @@ runs the same gates on every push and pull request, but that workflow has not ye
 | Python tests + coverage | `cd backend && uv run pytest` | pass, 156 tests, 93.9% coverage (gate 90%; was 86.6%) |
 | Web lint | `pnpm --filter web lint` | pass, 0 warnings |
 | Web types | `pnpm --filter web typecheck` | pass |
-| Web tests + coverage | `pnpm --filter web coverage` | pass, 11 tests, 100% lines (threshold 85% branches met) |
+| Web tests + coverage | `pnpm --filter web coverage` | pass, 41 tests; coverage covers `packages/ui` plus the kiosk cart panel and order confirmation, the POS order card, offline queue and error type, and the board polling logic (97% statements, 96% branches, 100% functions and lines) |
 | Web build (static export) | `pnpm --filter web build` | pass |
 | Conventional lint / types | `pnpm --filter conventional lint` / `typecheck` | pass, 0 warnings |
 | Conventional tests | `pnpm --filter conventional test` | pass, 40 tests |
 | Conventional build | `pnpm --filter conventional build` | pass (Next.js compiled; no database needed to build) |
 | Infra types / tests | `pnpm --filter infra typecheck` / `test` | pass, 3 tests |
-| Text evals (offline planner) | `cd backend && uv run python ../evals/run_text_evals.py` | pass: cart match 1.00, task success 0.967 |
+| Text evals (offline planner) | `cd backend && uv run python ../evals/run_text_evals.py` | pass: cart match 1.00, task success 1.00 (60 cases) |
 | Voice evals (simulated ASR) | `cd backend && uv run python ../evals/run_voice_evals.py` | pass: cart match 0.929 |
 
 Changes made to reach this: `llm.py` was split (prompt and tool schemas moved to `llm_prompt.py`),
@@ -38,7 +39,49 @@ planner on model failure) and `tests/handlers/test_voice_api.py`.
 Eval fixtures: 10 cases referenced removed per-size drink ids (`coke-regular`, `coke-medium`,
 `sprite-large`, ...). They now expect the base item (`coke`, `sprite`, ...), and the offline planner
 learned to read a trailing size word ("coke medium") and select the matching size option.
-Live-model evals were not run.
+
+
+## Real-model evals (Amazon Nova 2 Lite on Bedrock)
+
+Run with `cd backend && EVAL_AGENT=bedrock AWS_PROFILE=default uv run python ../evals/run_text_evals.py`
+(and `run_voice_evals.py`). The runner creates the Bedrock client before moto starts, so only DynamoDB is
+mocked and the model calls are real. It meters tokens, latency and an estimated cost (Nova 2 Lite list
+price, $0.33 in / $2.75 out per 1M tokens) and writes `evals/results/latest-bedrock.json`. `EVAL_ONLY=id,id`
+re-runs single cases. The "voice" cases use a simulated ASR hypothesis (no audio fixtures), so they exercise
+the same agent path as text; Amazon Transcribe itself is not part of the eval.
+
+| Run | Prompt | Text cart match | Task success | Clarification recall / precision | Voice cart match | Est. cost |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pass 1 (60 text) | original | 0.80 | 0.783 | 0.00 / 0.00 | not run | $0.194 |
+| Pass 2 (60 text + 14 voice) | after fixes below | 0.95 | 0.933 | 0.80 / 0.57 | 0.714 (mean WER 0.137, simulated) | $0.217 text + $0.051 voice |
+
+Pass 2 per category (task success): bulk 30/30, quantity 6/6, multi 2/2, remove 2/2, note 2/2, view 1/1,
+clarify 4/5, simple 8/10, unknown 1/2. Latency per model call p50 0.66 s, p95 0.94 s; about 3 calls and
+10k input tokens per case. Total estimated Bedrock spend for this work, including a handful of single-case
+re-runs and debugging calls: about $0.57 (two full passes, per-pass cost $0.19 to $0.27).
+
+What pass 1 found and what was changed in `llm_prompt.py`:
+
+- "2 Jolly Spaghetti Family Pan", "2 3 Spicy Tuna Pie" and similar were added with quantity 1: the
+  piece-count rules were being over-applied. A leading number is now explicitly the quantity.
+- Bare family names ("chickenjoy", "burger", "fries", "spag") were guessed (the model added a default item)
+  instead of asking. The prompt now requires `ask_clarification` unless the name matches one item exactly.
+- Notes came back in Tagalog ("walang sibuyas") where the cases expect English; the prompt now asks for short English notes.
+- "ano nasa cart" was saved as a note on an item; cart questions now change nothing.
+
+Still failing after the fixes (honest list): "isang Chickenjoy" and "isang spag" are added instead of
+clarified, "dalawang chicken joy" is read as a 2-pc item, "pizza" triggers a clarification question instead
+of a plain decline, and the first version of the clarify rule over-fired on exact names ("Palabok",
+"Chocolate Sundae" asked which one: simple-008, simple-013, voice-004, voice-007). That last problem was
+fixed after pass 2 with an exact-name rule and checked only on those utterances plus chickenjoy, spag,
+fries and burger, not with a third full pass (the pass limit was two). The live gates (0.9 clarification
+precision, 0.9 voice cart match) are therefore not met by pass 2; the CI gates apply to the deterministic
+offline planner only.
+
+`unknown-027` / `unknown-028` (sushi, pizza): the offline planner declined correctly and the cart matched,
+but the task-success rule counted any decline message ("couldn't find") as a failure unless a clarification
+was expected. Declining an out-of-menu item is the right behaviour, and a wrongly unrecognised in-menu item
+already fails the cart match, so that clause was removed (task success 0.967 to 1.00). No expectation was changed.
 
 ## Security and supply chain
 
@@ -71,17 +114,25 @@ TLS minimum (AVD-AWS-0013), S3 AWS-managed keys instead of a CMK (AVD-AWS-0132),
 point-in-time recovery or access logging (all cost), seeded demo staff accounts with documented
 passwords, no rate limiting on the Bedrock and Transcribe routes.
 
+## Deployment
+
+`Dionola-Kiosk` was redeployed from this branch on 2026-12-21 (`cdk diff` showed only the Lambda code and the
+site assets changing; the two secrets were read from the live Lambda configuration and left unchanged, so staff
+cookies and QR links keep working). Smoke tests against the live site: kiosk, login, board, pay and status
+pages load (200); the menu has 94 items, all with images, and an image fetches; a text order through
+`/v1/agent/chat` ("2 yumburger") priced at 92.00 and became order 011; a QR payment intent was created for it; the
+cashier demo account logged in and listed orders; `/v1/board` returned the board; `/v1/voice/transcribe` is
+reachable (a sub-minimum body returns an empty transcript without calling Transcribe, so a real transcription
+was not re-run in this pass). The smoke order 011 remains on the demo board.
+
 ## Known gaps
 
-- The GitHub Actions workflow has not run on GitHub yet; the commands in it were run locally.
-- Playwright end-to-end tests (Postgres track) were not run here (they need Postgres and a browser).
-  There are no browser end-to-end tests for the serverless track.
-- No live-model eval. The Bedrock agent is covered by unit tests with a fake client and was verified
-  manually on the deployed stack (see `docs/deploy/aws-demo.md`).
-- Two text eval cases (`unknown-027`, `unknown-028`) do not count as task successes even though the cart matches
-  (task success 0.967, above the 0.90 gate); the cause was not investigated.
+- Real-model eval scores are from two passes with the prompt changed between them; the last prompt change was
+  not re-run end to end (see above). Voice evals use simulated ASR text, not audio, so Transcribe accuracy is unmeasured.
+- There are no browser end-to-end tests for the serverless track; Playwright covers the Postgres (conventional) track.
 - Anonymous cost-abuse is possible on the public demo (Bedrock/Transcribe) until a WAF or auth is added.
-- Frontend code coverage is only measured for `packages/ui`; the feature packages have no unit tests.
+- Frontend coverage covers `packages/ui` and the core logic files listed above; the remaining feature-package
+  components (menu grid, customizer, voice overlay, payment modals, reports, admin screens) have no unit tests.
 - Dev-only deprecation warnings remain (`eslint` 9.36, `@testing-library/jest-dom`, `@esbuild-kit`).
 - The CloudFormation stack is still named `Dionola-Kiosk` in the deployed account; renaming it needs a
   redeploy, so the runbook keeps the real name.

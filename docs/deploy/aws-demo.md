@@ -83,8 +83,7 @@ the account owner (set via the budget alert email).
 
 ## Not done yet
 
-- **Evals.** Not run against the model. Cost estimate is below. Three text cases and one voice case reference
-  the removed `coke-regular` id and need new expected ids (`coke` plus a size option).
+- **Evals.** Run against the model on 2026-12-21: see `docs/QUALITY.md` (about $0.27 per full 74-case pass).
 - **Lambda concurrency cap.** The account quota is 10, which leaves no room to reserve any. A runaway client can
   run up Bedrock calls until the budget alert fires. Add API throttling or a CloudFront WAF rate rule if the URL is
   shared widely.
