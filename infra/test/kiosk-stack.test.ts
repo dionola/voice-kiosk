@@ -4,13 +4,25 @@ import { describe, expect, it } from "vitest";
 
 import { KioskStack } from "../lib/kiosk-stack";
 
-describe("KioskStack", () => {
-  it("synthesizes with no resources before phase 1", () => {
-    const app = new App();
-    const stack = new KioskStack(app, "TestStack", {
+const template = () =>
+  Template.fromStack(
+    new KioskStack(new App(), "TestStack", {
       env: { account: "123456789012", region: "ap-southeast-1" },
+      skipAssets: true,
+    }),
+  );
+
+describe("KioskStack", () => {
+  it("bills nothing while idle: on-demand table, no NAT, no always-on compute", () => {
+    const t = template();
+    t.hasResourceProperties("AWS::DynamoDB::Table", { BillingMode: "PAY_PER_REQUEST" });
+    expect(Object.keys(t.findResources("AWS::EC2::NatGateway"))).toHaveLength(0);
+    expect(Object.keys(t.findResources("AWS::RDS::DBCluster"))).toHaveLength(0);
+  });
+
+  it("serves the API under /v1 from the same CloudFront origin as the site", () => {
+    template().hasResourceProperties("AWS::CloudFront::Distribution", {
+      DistributionConfig: { CacheBehaviors: [{ PathPattern: "/v1/*" }] },
     });
-    const template = Template.fromStack(stack).toJSON();
-    expect(Object.keys(template.Resources ?? {})).toHaveLength(0);
   });
 });
