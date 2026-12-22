@@ -51,7 +51,7 @@ export function OrderStatusApp({
     };
   }, [api, orderId, token]);
 
-  if (error) {
+  if (error && !order) {
     return (
       <main className="mx-auto flex min-h-screen max-w-xl items-center justify-center p-6 text-center text-red-700">
         {error}
@@ -77,6 +77,12 @@ export function OrderStatusApp({
           {order.tableId ? ` · Table ${order.tableId}` : ""}
         </p>
       </header>
+
+      {error && (
+        <p role="status" className="rounded-2xl bg-neutral-100 p-3 text-center text-sm font-semibold text-neutral-600">
+          Reconnecting. This is the last update we received.
+        </p>
+      )}
 
       {order.status === "cancelled" ? (
         <p className="rounded-2xl bg-red-50 p-4 font-semibold text-red-800">

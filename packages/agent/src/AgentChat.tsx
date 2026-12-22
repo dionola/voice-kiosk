@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { VoiceApi } from "@kiosk/voice";
 import type { AgentReply } from "@kiosk/contracts";
 import { Button, formatMoney } from "@kiosk/ui";
@@ -13,9 +13,20 @@ interface Message {
 }
 
 const GREETING = "Kumusta! Tell me what you'd like to order — English, Tagalog, or Taglish.";
+// The pre-built page has no microphone, so voice controls appear once the browser takes over.
+const noChanges = () => () => undefined;
+const useInBrowser = () =>
+  useSyncExternalStore(
+    noChanges,
+    () => true,
+    () => false,
+  );
+
 const QUICK_PROMPTS = ["1 chickenjoy", "2 yumburger", "jolly spaghetti", "ano nasa cart"];
 
-export function AgentChat({ api, voice }: { api: AgentApi; voice?: VoiceApi }) {
+export function AgentChat({ api, voice: browserVoice }: { api: AgentApi; voice?: VoiceApi }) {
+  const inBrowser = useInBrowser();
+  const voice = inBrowser ? browserVoice : undefined;
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([{ role: "agent", text: GREETING }]);
   const [latest, setLatest] = useState<AgentReply | null>(null);
@@ -185,7 +196,7 @@ export function AgentChat({ api, voice }: { api: AgentApi; voice?: VoiceApi }) {
               value={input}
               onChange={(event) => setInput(event.target.value)}
               placeholder="e.g. dalawang chickenjoy at isang spag"
-              className="min-h-11 flex-1 rounded-xl border border-neutral-300 px-3"
+              className="min-h-11 min-w-0 flex-1 rounded-xl border border-neutral-300 px-3"
             />
             <Button type="submit" disabled={busy || !sessionId}>
               {busy ? "Sending…" : "Send"}

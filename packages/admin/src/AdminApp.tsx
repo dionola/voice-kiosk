@@ -212,7 +212,7 @@ export function AdminApp({ api }: { api: AdminApi }) {
                 </td>
                 <td className="px-4 py-3 tabular-nums">{formatMoney(item.price)}</td>
                 <td className="px-4 py-3 text-right">
-                  <div className="flex justify-end gap-2">
+                  <div className="flex flex-wrap justify-end gap-2">
                     <Button size="md" variant="ghost" onClick={() => setEditing(item)}>
                       Edit
                     </Button>

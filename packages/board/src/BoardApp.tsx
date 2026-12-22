@@ -80,11 +80,11 @@ function Column({
               key={order.orderId}
               className={
                 tone === "ready"
-                  ? "rounded-2xl bg-green-500 p-5 text-white shadow-md"
-                  : "rounded-2xl bg-brand-yellow p-5 text-brand-ink shadow-md"
+                  ? "rounded-2xl bg-green-500 p-3 sm:p-5 text-white shadow-md"
+                  : "rounded-2xl bg-brand-yellow p-3 sm:p-5 text-brand-ink shadow-md"
               }
             >
-              <span className="block text-5xl font-black tabular-nums">#{order.orderNumberDisplay}</span>
+              <span className="block text-3xl font-black tabular-nums sm:text-5xl">#{order.orderNumberDisplay}</span>
             </li>
           ))}
         </ul>

@@ -83,6 +83,8 @@ export function PosApp({ api, realtime }: { api: PosApi; realtime?: RealtimeApi 
   const [conflicts, setConflicts] = useState<string[]>([]);
   const [retryTick, setRetryTick] = useState(0);
   const replayingRef = useRef(false);
+  const mountedRef = useRef(true);
+  const refreshRef = useRef<() => Promise<void>>(async () => undefined);
 
   const refresh = useCallback(async () => {
     try {
@@ -92,6 +94,17 @@ export function PosApp({ api, realtime }: { api: PosApi; realtime?: RealtimeApi 
       setError(reason instanceof Error ? reason.message : "Could not load orders");
     }
   }, [api, role]);
+
+  useEffect(() => {
+    refreshRef.current = refresh;
+  }, [refresh]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     setQueue(loadQueue());
@@ -122,35 +135,31 @@ export function PosApp({ api, realtime }: { api: PosApi; realtime?: RealtimeApi 
     if (!online || replayingRef.current) return;
     const pending = loadQueue();
     if (pending.length === 0) return;
+    // One run at a time, to the end: a role change or a retry must not leave it half done.
     replayingRef.current = true;
-    let cancelled = false;
     setReplaying(true);
     void (async () => {
-      const remaining = [...pending];
       const failed: string[] = [];
       for (const item of pending) {
-        if (cancelled) break;
+        if (!mountedRef.current) break;
         try {
           await replayMutation(api, item);
         } catch (error) {
           if (error instanceof ApiError && error.network) break;
           failed.push(`${item.kind} · ${item.orderId}: ${error instanceof Error ? error.message : "failed"}`);
         }
-        remaining.shift();
-        saveQueue([...remaining]);
-        setQueue([...remaining]);
+        // Read again: the cashier may have queued more while this one was sending.
+        const left = loadQueue().filter((queued) => queued.id !== item.id);
+        saveQueue(left);
+        setQueue(left);
       }
-      if (!cancelled) {
-        setConflicts(failed);
-        setReplaying(false);
-        replayingRef.current = false;
-        await refresh();
-      }
+      replayingRef.current = false;
+      if (!mountedRef.current) return;
+      setConflicts(failed);
+      setReplaying(false);
+      await refreshRef.current();
     })();
-    return () => {
-      cancelled = true;
-    };
-  }, [online, retryTick, api, refresh]);
+  }, [online, retryTick, api]);
 
   useEffect(() => {
     if (!online || queue.length === 0) return;

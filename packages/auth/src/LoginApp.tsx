@@ -58,7 +58,7 @@ export function LoginApp({ api }: { api: AuthApi }) {
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-red">Jollibee</p>
         <h1 className="text-3xl font-black tracking-tight">Staff sign in</h1>
         <p className="text-sm text-neutral-500">
-          Local adapter now; Cognito replaces it in AWS. Try manager@jollibee.test / manager123.
+          This is a demo. The manager login is filled in for you.
         </p>
       </header>
 
@@ -130,7 +130,7 @@ export function LoginApp({ api }: { api: AuthApi }) {
       )}
 
       <p className="text-xs text-neutral-400">
-        Seed accounts: manager@jollibee.test / manager123 · cashier@jollibee.test / cashier123.
+        Demo accounts: manager@jollibee.test / manager123 · cashier@jollibee.test / cashier123.
       </p>
     </main>
   );

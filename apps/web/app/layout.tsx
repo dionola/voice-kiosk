@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Jollibee — Serverless",
+  title: { default: "Voice kiosk demo", template: "%s | Voice kiosk demo" },
   description: "Serverless restaurant ordering demo: kiosk, phone, POS, kitchen, board, admin.",
 };
 
