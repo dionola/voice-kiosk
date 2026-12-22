@@ -3,7 +3,7 @@
 [![CI](https://github.com/dionola/voice-kiosk/actions/workflows/ci.yml/badge.svg)](https://github.com/dionola/voice-kiosk/actions/workflows/ci.yml)
 
 A fast-food kiosk you can tap or talk to, plus the counter, kitchen, pickup board and manager screens behind it.
-**[Live demo](https://kiosk.dionola.com/kiosk/)** | **[Case study with recordings](https://portfolio.dionola.com/kiosk/index.html)**
+**[Case study with recordings](https://portfolio.dionola.com/kiosk/index.html)** | Live demo on request
 
 **Built with** Next.js, React and TypeScript; FastAPI on AWS Lambda; DynamoDB; Amazon Bedrock (Nova 2 Lite, tool use);
 Amazon Transcribe; S3 and CloudFront; AWS CDK; GitHub Actions.
@@ -18,6 +18,8 @@ The first prompt scored 80% on 60 of those orders; fixing the failures took them
 were added later. These are typed orders, not speech. Method and full results: [`docs/QUALITY.md`](docs/QUALITY.md).
 
 ## Live demo
+
+The demo is switched off between reviews to save cost. [Email me](mailto:stephen@dionola.com) and I will turn it on.
 
 - **https://kiosk.dionola.com** (custom domain on CloudFront with an ACM certificate; the default
   https://d17ylz2z7wbp2f.cloudfront.net also works), AWS Singapore.
@@ -151,7 +153,7 @@ Full runbook, costs and teardown: [`docs/deploy/aws-demo.md`](docs/deploy/aws-de
   triggered for real; see `SECURITY.md`).
 - Server-sent events do not stream through Lambda function URLs, so the AWS build polls every 3 s.
 - Browser end-to-end tests in CI cover the Postgres track; the serverless track is covered by API and unit
-  tests plus the weekly or manual live smoke run.
+  tests plus the manual live smoke run.
 - Seeded demo staff accounts exist for reviewers and must be disabled for anything real.
 
 Open work is tracked in [`TODO.md`](TODO.md).

@@ -9,8 +9,6 @@ on:
         description: Deployed URL to test
         required: false
         default: https://d17ylz2z7wbp2f.cloudfront.net
-  schedule:
-    - cron: "17 2 * * 1" # Mondays 02:17 UTC
 
 permissions:
   contents: read
