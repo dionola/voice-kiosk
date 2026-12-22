@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import Depends, Header
 
 from kiosk.adapters.clock import Clock, SystemClock
+from kiosk.adapters.dynamodb.ai_budget import AiBudget
 from kiosk.adapters.dynamodb.audit_repository import AuditRepository
 from kiosk.adapters.dynamodb.cart_repository import CartRepository
 from kiosk.adapters.dynamodb.counter_repository import CounterRepository
@@ -51,6 +52,10 @@ def get_catalog() -> Catalog:
 
 def get_clock() -> Clock:
     return SystemClock()
+
+
+def get_ai_budget(clock: Annotated[Clock, Depends(get_clock)]) -> AiBudget:
+    return AiBudget(get_table(), get_settings(), clock)
 
 
 def get_cart_service(
@@ -126,11 +131,13 @@ def get_agent_service(
     catalog: Annotated[Catalog, Depends(get_catalog)],
     carts: Annotated[CartService, Depends(get_cart_service)],
     orders: Annotated[OrderService, Depends(get_order_service)],
+    budget: Annotated[AiBudget, Depends(get_ai_budget)],
 ) -> AgentService:
+    """Past the monthly AI budget the agent runs without a model: orders still work."""
     settings = get_settings()
     llm = (
-        LlmAgent(catalog, carts, orders, settings.agent_model_id)
-        if settings.agent_provider == "bedrock"
+        LlmAgent(catalog, carts, orders, settings.agent_model_id, budget.record_chat)
+        if settings.agent_provider == "bedrock" and budget.available()
         else None
     )
     return AgentService(carts, orders, catalog, llm)

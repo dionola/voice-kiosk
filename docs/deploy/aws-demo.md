@@ -119,6 +119,20 @@ that, an AWS Budgets action (stack `Dionola-Budget`, kept outside this repo) att
 Transcribe to the Lambda roles when actual spend passes 90% of the $10 monthly budget. It has not fired for real.
 Details and how to lift it: `SECURITY.md`, "Cost abuse controls".
 
+**Monthly AI budget.** The app also counts what each paid call costs, in dollars, and stops at its own limit
+(default $2.00 per calendar month, Manila time; chat and voice together). Past it, chat uses the built-in order
+parser and voice asks people to type. If the counter cannot be read, AI stays off. Calls already running when the
+limit is reached still finish, so the total can end a cent or so over. To see or change it:
+
+```bash
+cd backend
+KIOSK_TABLE_NAME=<table> uv run python scripts/ai_budget.py         # spending this month
+KIOSK_TABLE_NAME=<table> uv run python scripts/ai_budget.py 2.50    # new limit; 0 turns AI off
+```
+
+The numbers are estimates from token counts, audio seconds and list prices (`backend/src/kiosk/config.py`), so the
+AWS budget action stays as the outer guard.
+
 ## Cost
 
 | Item | Cost |

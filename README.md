@@ -144,7 +144,9 @@ Full runbook, costs and teardown: [`docs/deploy/aws-demo.md`](docs/deploy/aws-de
 - No real-money payments. Stripe and PayMongo run in test mode only; PayMongo live needs activation.
 - Real-device microphone testing with recorded human speech is still open (see [`TODO.md`](TODO.md)).
 - The public demo has no WAF; the Bedrock and Transcribe routes are anonymous and rate limited in the app:
-  chat 12/min per IP, 100/hour per IP, 300/day site-wide; voice 8/min, 50/hour, 100/day. As a backstop, an AWS
+  chat 12/min per IP, 100/hour per IP, 300/day site-wide; voice 8/min, 50/hour, 100/day. The app also keeps
+  its own monthly AI budget in dollars ($2.00 by default): past it, chat falls back to the built-in parser and
+  voice is off until next month. As a backstop, an AWS
   Budgets action attaches a deny policy for Bedrock and Transcribe at 90% of the $10 monthly budget (never
   triggered for real; see `SECURITY.md`).
 - Server-sent events do not stream through Lambda function URLs, so the AWS build polls every 3 s.

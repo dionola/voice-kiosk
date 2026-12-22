@@ -10,6 +10,8 @@ from amazon_transcribe.handlers import TranscriptResultStreamHandler
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel
 
+from kiosk.adapters.dynamodb.ai_budget import AiBudget
+from kiosk.api.deps import get_ai_budget
 from kiosk.api.rate_limit import rate_limited
 
 router = APIRouter(prefix="/v1/voice", tags=["voice"])
@@ -68,6 +70,7 @@ async def _transcribe(audio: bytes, language: str, region: str) -> str:
 )
 async def transcribe(
     request: Request,
+    budget: Annotated[AiBudget, Depends(get_ai_budget)],
     lang: Annotated[str, Query()] = "tl-PH",
 ) -> Transcript:
     """Transcribe one utterance. Body is raw signed 16-bit little-endian PCM at 16 kHz, mono."""
@@ -78,5 +81,11 @@ async def transcribe(
         return Transcript(text="")
     if len(audio) > MAX_BYTES:
         raise HTTPException(status_code=413, detail="Audio too long")
+    if not budget.available():
+        raise HTTPException(
+            status_code=429,
+            detail="Voice ordering is resting until next month. Please type or use the touch menu.",
+        )
+    budget.record_voice(len(audio))  # before the call: a failed stream is still billed
     region = request.app.state.settings.aws_region
     return Transcript(text=await _transcribe(audio, lang, region))

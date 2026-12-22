@@ -11,6 +11,7 @@ import json
 import re
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, ClassVar
 
@@ -415,12 +416,18 @@ class LlmAgent:
     """Plans with Bedrock tool use, applies through the real cart and order services."""
 
     def __init__(
-        self, catalog: Catalog, carts: CartService, orders: OrderService, model_id: str
+        self,
+        catalog: Catalog,
+        carts: CartService,
+        orders: OrderService,
+        model_id: str,
+        on_usage: Callable[[int, int], None] | None = None,
     ) -> None:
         self._catalog = catalog
         self._carts = carts
         self._orders = orders
         self._model_id = model_id
+        self._on_usage = on_usage  # (input tokens, output tokens) after every model call
         self._client: Any = None
 
     # preview and apply are two requests; the plan made at preview is reused on confirm
@@ -455,6 +462,10 @@ class LlmAgent:
             )
         return out
 
+    def _count(self, usage: dict[str, int]) -> None:
+        if self._on_usage:
+            self._on_usage(usage.get("inputTokens", 0), usage.get("outputTokens", 0))
+
     def _think(self, session_id: str, message: str) -> _Plan:
         from kiosk.domain.agent.service import PreviewItem  # noqa: PLC0415 - circular import
 
@@ -476,6 +487,7 @@ class LlmAgent:
                 toolConfig=TOOLS,
                 inferenceConfig={"maxTokens": 700, "temperature": 0},
             )
+            self._count(response.get("usage") or {})
             content = response["output"]["message"]["content"]
             messages.append({"role": "assistant", "content": content})
             text = " ".join(b.get("text", "") for b in content).strip() or text

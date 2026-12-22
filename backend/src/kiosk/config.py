@@ -59,6 +59,12 @@ class Settings(BaseSettings):
     rate_voice_per_ip_minute: int = 8
     rate_voice_per_ip_hour: int = 50
     rate_voice_per_day: int = 100
+    # Monthly AI budget in dollars, chat and voice together (adapters/dynamodb/ai_budget.py). One
+    # saved with scripts/ai_budget.py wins. Prices: Singapore list prices, December 2026.
+    ai_monthly_budget_usd: float = Field(default=2.0, ge=0)
+    agent_price_input_per_mtok: float = 0.41
+    agent_price_output_per_mtok: float = 3.39
+    voice_price_per_second: float = 0.0001667
 
     @model_validator(mode="after")
     def _no_default_secrets_when_deployed(self) -> "Settings":
