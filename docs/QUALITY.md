@@ -16,7 +16,7 @@ the same gates on every push and pull request; all seven jobs (Backend, Web, Con
 | Python tests + coverage | `cd backend && uv run pytest` | pass, 156 tests, 93.9% coverage (gate 90%; was 86.6%) |
 | Web lint | `pnpm --filter web lint` | pass, 0 warnings |
 | Web types | `pnpm --filter web typecheck` | pass |
-| Web tests + coverage | `pnpm --filter web coverage` | pass, 41 tests; coverage covers `packages/ui` plus the kiosk cart panel and order confirmation, the POS order card, offline queue and error type, and the board polling logic (97% statements, 96% branches, 100% functions and lines) |
+| Web tests + coverage | `pnpm --filter web coverage` | pass, 137 tests (re-run 2026-12-22); 94.1% statements, 86.0% branches across the kiosk, chat, POS, kitchen, board, order status and admin screens |
 | Web build (static export) | `pnpm --filter web build` | pass |
 | Conventional lint / types | `pnpm --filter conventional lint` / `typecheck` | pass, 0 warnings |
 | Conventional tests | `pnpm --filter conventional test` | pass, 40 tests |

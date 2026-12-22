@@ -2,6 +2,21 @@
 
 [![CI](https://github.com/dionola/voice-kiosk/actions/workflows/ci.yml/badge.svg)](https://github.com/dionola/voice-kiosk/actions/workflows/ci.yml)
 
+A fast-food kiosk you can tap or talk to, plus the counter, kitchen, pickup board and manager screens behind it.
+**[Live demo](https://kiosk.dionola.com/kiosk/)** | **[Case study with recordings](https://portfolio.dionola.com/kiosk/index.html)**
+
+**Built with** Next.js, React and TypeScript; FastAPI on AWS Lambda; DynamoDB; Amazon Bedrock (Nova 2 Lite, tool use);
+Amazon Transcribe; S3 and CloudFront; AWS CDK; GitHub Actions.
+
+| Measured on the live model | Result |
+| --- | --- |
+| Typed orders with the correct cart (66, English and Taglish; items and quantities) | **97%** |
+| Asked a question when the order was unclear (5 of 5) | **100%** |
+| Typical model call | **0.73 s** |
+
+The first prompt scored 80% on 60 of those orders; fixing the failures took them to 100%, and six harder combo orders
+were added later. These are typed orders, not speech. Method and full results: [`docs/QUALITY.md`](docs/QUALITY.md).
+
 ## Live demo
 
 - **https://kiosk.dionola.com** (custom domain on CloudFront with an ACM certificate; the default
@@ -86,7 +101,7 @@ needed. Local staff logins and the Postgres track are described in `docs/referen
 | Gate | Where | What |
 | --- | --- | --- |
 | Backend | `cd backend && uv run pytest` | 90% coverage gate, ruff, mypy, function-length, bandit |
-| Frontend unit | `pnpm --filter web coverage` | 81 vitest tests, 90% line gate: kiosk menu/customizer/voice overlay, mic capture, payment modal, admin, reports |
+| Frontend unit | `pnpm --filter web coverage` | 137 vitest tests, 90% line gate: kiosk menu/customizer/voice overlay, mic capture, chat agent, POS with offline replay, kitchen and board, order status, payment modal, admin, reports |
 | Infra | `pnpm --filter infra test` | CDK assertions, synth |
 | Agent evals, text | `evals/run_text_evals.py` | Offline planner in CI (the 6 combo cases are marked `live` and skipped there) |
 | Agent evals, real audio | `evals/run_voice_real.py` | synthetic speech through Transcribe and Nova (manual, costs cents) |
